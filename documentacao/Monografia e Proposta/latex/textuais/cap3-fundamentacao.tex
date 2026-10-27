@@ -155,7 +155,7 @@ A Regressão Logística \cite{Cox1958Regression} modela o logaritmo da chance (\
 \end{equation}
 em que $\pi(\mathbf{x})$ é a probabilidade de doença, $\beta_0$ é o intercepto e $\beta_j$ é o coeficiente associado ao preditor $x_j$. A significância de cada coeficiente é avaliada pelo teste de Wald.
 
-A principal vantagem do modelo é a interpretação direta de seus coeficientes: mantidos constantes os demais preditores, o aumento de uma unidade em $x_j$ multiplica a chance de doença pela razão de chances $e^{\beta_j}$ \cite{Hosmer2005Applied}. Essa interpretação torna-se pouco confiável na presença de preditores fortemente correlacionados, cujos coeficientes são instáveis \cite{Dormann2013Collinearity} e podem inclusive apresentar sinais contrários ao esperado \cite{Bayman2021Multicollinearity}.
+A principal vantagem do modelo é a interpretação direta de seus coeficientes: mantidos constantes os demais preditores, o aumento de uma unidade em $x_j$ multiplica a chance de doença pela razão de chances $e^{\beta_j}$ \cite{Hosmer2005Applied}. Essa interpretação torna-se pouco confiável na presença de preditores fortemente correlacionados, cujos coeficientes são instáveis, de modo que pequenas alterações nos dados podem provocar grandes mudanças em seus valores \cite{Dormann2013Collinearity}.
 
 \subsection{Árvores de Decisão e Métodos de \textit{Ensemble}}
 \label{sec:fund_arvores}
