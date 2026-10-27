@@ -191,7 +191,7 @@ O \textit{Random Forest} \cite{Breiman2001RandomForests} aplica o \textit{baggin
 \subsection{XGBoost}
 \label{sec:fund_xgb}
 
-O XGBoost \cite{Chen2016XGBoost} é uma implementação regularizada do \textit{gradient boosting} \cite{Friedman2001Greedy}, método em que cada nova árvore é ajustada aos resíduos das previsões acumuladas até a iteração anterior. A previsão final é a soma das contribuições de todas as árvores, convertida em probabilidade pela função logística:
+O XGBoost \cite{Chen2016XGBoost} é uma implementação regularizada do \textit{gradient boosting} \cite{Friedman2001Greedy}, método em que cada nova árvore é ajustada ao gradiente negativo da função de perda calculado sobre as previsões acumuladas até a iteração anterior, os chamados pseudorresíduos, que correspondem aos resíduos usuais quando a perda é quadrática. A previsão final é a soma das contribuições de todas as árvores, convertida em probabilidade pela função logística:
 \begin{equation}
     F(\mathbf{x}) = \sum_{m=1}^{M} f_m(\mathbf{x}),
     \qquad
