@@ -205,7 +205,7 @@ Para controlar o sobreajuste, a taxa de aprendizado $\eta$ reduz a contribuiçã
 \subsection{LightGBM}
 \label{sec:fund_lgbm}
 
-O LightGBM \cite{Ke2017LightGBM} baseia-se no mesmo princípio de \textit{boosting} (Equação~\ref{eq:boosting}), com ênfase na eficiência computacional. O algoritmo discretiza os valores contínuos em intervalos e expande cada árvore a partir da folha que proporciona maior redução do erro (\textit{leaf-wise}), em vez de expandi-la nível a nível. Em bases pequenas, essa estratégia pode favorecer o sobreajuste, razão pela qual se recomenda limitar o número de folhas e estabelecer um número mínimo de observações por folha \cite{LightGBMDocsTuning}.
+O LightGBM \cite{Ke2017LightGBM} baseia-se no mesmo princípio de \textit{boosting} (Equação~\ref{eq:boosting}), com ênfase na eficiência computacional. O algoritmo discretiza os valores contínuos em intervalos \cite{Ke2017LightGBM} e expande cada árvore a partir da folha que proporciona maior redução do erro (\textit{leaf-wise}), em vez de expandi-la nível a nível. Em bases pequenas, essa estratégia pode favorecer o sobreajuste \cite{LightGBMDocsFeatures}, razão pela qual se recomenda limitar o número de folhas e estabelecer um número mínimo de observações por folha \cite{LightGBMDocsTuning}.
 
 \section{Treinamento, Validação e Avaliação}
 \label{sec:fund_validacao}
