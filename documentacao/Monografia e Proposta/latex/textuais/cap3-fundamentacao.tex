@@ -127,12 +127,12 @@ em que $x$ é o valor original e $x'$, o valor transformado. A transformação c
 
 A padronização (\textit{z-score}), definida por $z = (x - \bar{x})/s$, expressa cada valor em número de desvios-padrão em relação à média, de modo que todas as variáveis passam a ter média zero e desvio-padrão unitário. Como a média $\bar{x}$ e o desvio-padrão $s$ são estimados a partir dos dados, devem ser calculados apenas no conjunto de treino e, posteriormente, aplicados ao conjunto de teste.
 
-Ambas as operações são relevantes principalmente para a Regressão Logística: a padronização torna os coeficientes comparáveis entre si, pois cada um passa a expressar o efeito de um desvio-padrão \cite{Hosmer2005Applied}, e a transformação logarítmica reduz a influência das observações extremas sobre o ajuste. Para os modelos baseados em árvores de decisão, o efeito é reduzido, uma vez que as divisões dependem apenas da ordem dos valores, preservada por transformações monotônicas \cite{elementsofstatiscal}.
+Ambas as operações são relevantes principalmente para a Regressão Logística: a padronização faz com que cada coeficiente expresse o efeito de um aumento de um desvio-padrão no preditor, uma vez que a razão de chances associada a uma variação de $c$ unidades é $e^{c\beta_j}$ \cite{Hosmer2005Applied}, o que facilita a comparação entre coeficientes de variáveis medidas em escalas distintas, e a transformação logarítmica reduz a influência das observações extremas sobre o ajuste. Para os modelos baseados em árvores de decisão, o efeito é reduzido, uma vez que as divisões dependem apenas da ordem dos valores, preservada por transformações monotônicas \cite{elementsofstatiscal}.
 
 \subsection{Desbalanceamento de Classes e SMOTE}
 \label{sec:fund_smote}
 
-Em bases desbalanceadas, um classificador pode obter acurácia elevada prevendo sempre a classe majoritária \cite{FAWCETT2006861}. No ILPD, em que 71\% dos pacientes pertencem à classe ``doente'', esse classificador trivial apresentaria acurácia de 71\% sem identificar nenhum paciente saudável.
+Em bases desbalanceadas, um classificador pode obter acurácia elevada prevendo sempre a classe majoritária, uma vez que a acurácia depende da distribuição das classes \cite{FAWCETT2006861}. No ILPD, em que 71\% dos pacientes pertencem à classe ``doente'', esse classificador trivial apresentaria acurácia de 71\% sem identificar nenhum paciente saudável.
 
 O SMOTE (\textit{Synthetic Minority Over-sampling Technique}) \cite{smote} é uma técnica de sobreamostragem que gera observações sintéticas da classe minoritária. Para cada observação dessa classe, seleciona-se aleatoriamente um de seus $k$ vizinhos mais próximos da mesma classe, e a nova observação é gerada em um ponto sorteado do segmento que une as duas. Em variáveis binárias, como o sexo, essa interpolação produz valores sem significado, limitação tratada pela variante SMOTE-NC \cite{smote}.
 
