@@ -367,7 +367,7 @@ Para cada modelo explicado, foram realizadas as seguintes análises, com o pacot
 \begin{enumerate}
     \item \textit{Importância global}: média dos valores SHAP absolutos de cada variável e sua participação percentual na importância total;
     \item \textit{Beeswarm}: distribuição dos valores SHAP de cada variável, com os pontos coloridos segundo o valor da variável;
-    \item \textit{Direção do efeito}: correlação entre o valor de cada variável e seu valor SHAP, classificada como positiva (acima de 0,3), negativa (abaixo de $-0{,}3$) ou fraca, ponto de corte de caráter convencional \cite{Schober2018Correlation};
+    \item \textit{Direção do efeito}: correlação entre o valor de cada variável e seu valor SHAP, classificada como positiva (acima de 0,3), negativa (abaixo de $-0{,}3$) ou fraca, ponto de corte de caráter convencional, uma vez que os limiares usados para classificar a intensidade de uma correlação são arbitrários \cite{Schober2018Correlation};
     \item \textit{Gráfico de dependência}: forma do efeito da variável mais importante de cada modelo;
     \item \textit{Waterfall}: decomposição da previsão de dois pacientes, o verdadeiro positivo com maior probabilidade prevista e o falso negativo com menor probabilidade prevista, que representa o erro mais grave no contexto de triagem.
 \end{enumerate}
