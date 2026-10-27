@@ -258,7 +258,7 @@ Adotou-se a validação cruzada estratificada com $k = 5$, repetida três vezes 
 
 A escolha de $k = 5$ em detrimento de $k = 10$ considerou o reduzido número de pacientes saudáveis: com cinco partições, cada partição de validação contém cerca de 26 pacientes saudáveis, ao passo que, com dez, conteria cerca de 13, o que tornaria a estimativa de AUC-ROC em cada partição mais instável.
 
-A semente aleatória foi redefinida para 42 antes do treinamento de cada modelo, de modo que os quatro modelos fossem avaliados exatamente nas mesmas 15 partições. Desse modo, a comparação entre os modelos é pareada, pois as diferenças de desempenho são calculadas sobre os mesmos conjuntos de treino e validação \cite{Dietterich1998Approximate}. Em cada iteração, o SMOTE foi aplicado apenas à partição de treino correspondente (Seção~\ref{sec:balanceamento}).
+A semente aleatória foi redefinida para 42 antes do treinamento de cada modelo, de modo que os quatro modelos fossem avaliados exatamente nas mesmas 15 partições. Desse modo, as diferenças de desempenho entre os modelos são observadas sobre os mesmos conjuntos de treino e validação, de modo que não decorrem de partições distintas \cite{Dietterich1998Approximate}. Em cada iteração, o SMOTE foi aplicado apenas à partição de treino correspondente (Seção~\ref{sec:balanceamento}).
 
 \subsection{Otimização de Hiperparâmetros}
 \label{sec:otimizacao_hiperparametros}
