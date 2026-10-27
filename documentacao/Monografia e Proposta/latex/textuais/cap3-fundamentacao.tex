@@ -90,7 +90,7 @@ O coeficiente de assimetria (\textit{skewness}) quantifica esse comportamento: a
 \subsection{Correlação e Multicolinearidade}
 \label{sec:fund_correlacao}
 
-O coeficiente de correlação de Pearson ($r$) mede o grau de associação linear entre duas variáveis e varia de $-1$ a $+1$; valores próximos de zero indicam ausência de associação linear, e valores absolutos superiores a 0,7 costumam indicar correlação forte \cite{Dormann2013Collinearity}. O coeficiente de correlação de Spearman é calculado sobre os postos, isto é, sobre as posições dos valores ordenados, e é menos sensível a valores extremos \cite{Schober2018Correlation}.
+O coeficiente de correlação de Pearson ($r$) mede o grau de associação linear entre duas variáveis e varia de $-1$ a $+1$; valores próximos de zero indicam ausência de associação linear \cite{Schober2018Correlation}. Entre preditores, valores absolutos superiores a 0,7 costumam ser adotados como indicativo de colinearidade elevada \cite{Dormann2013Collinearity}. O coeficiente de correlação de Spearman é calculado sobre os postos, isto é, sobre as posições dos valores ordenados, e é menos sensível a valores extremos \cite{Schober2018Correlation}.
 
 Quando preditores são fortemente correlacionados entre si, ocorre multicolinearidade: as variáveis carregam informação semelhante, o que afeta principalmente a interpretação dos modelos, e não sua capacidade preditiva \cite{Strobl2008Conditional, Dormann2013Collinearity}. É o que ocorre com as bilirrubinas total e direta, cuja variação conjunta impede que o modelo atribua a cada uma, isoladamente, sua contribuição para a previsão.
 
@@ -155,7 +155,7 @@ A Regressão Logística \cite{Cox1958Regression} modela o logaritmo da chance (\
 \end{equation}
 em que $\pi(\mathbf{x})$ é a probabilidade de doença, $\beta_0$ é o intercepto e $\beta_j$ é o coeficiente associado ao preditor $x_j$. A significância de cada coeficiente é avaliada pelo teste de Wald.
 
-A principal vantagem do modelo é a interpretação direta de seus coeficientes: mantidos constantes os demais preditores, o aumento de uma unidade em $x_j$ multiplica a chance de doença pela razão de chances $e^{\beta_j}$ \cite{Hosmer2005Applied}. Essa interpretação torna-se pouco confiável na presença de preditores fortemente correlacionados, cujos coeficientes são instáveis e podem inclusive apresentar sinal oposto ao esperado \cite{Dormann2013Collinearity}.
+A principal vantagem do modelo é a interpretação direta de seus coeficientes: mantidos constantes os demais preditores, o aumento de uma unidade em $x_j$ multiplica a chance de doença pela razão de chances $e^{\beta_j}$ \cite{Hosmer2005Applied}. Essa interpretação torna-se pouco confiável na presença de preditores fortemente correlacionados, cujos coeficientes são instáveis \cite{Dormann2013Collinearity} e podem inclusive apresentar sinais opostos aos efeitos reais das variáveis \cite{Kalnins2018Multicollinearity}.
 
 \subsection{Árvores de Decisão e Métodos de \textit{Ensemble}}
 \label{sec:fund_arvores}

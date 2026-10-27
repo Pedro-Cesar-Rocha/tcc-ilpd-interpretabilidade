@@ -144,7 +144,7 @@ AG\_Ratio                   & 0,91   & 1,03  \\
 
 Para identificar variáveis com informação redundante, calculou-se a matriz de correlação de Pearson entre as variáveis numéricas (Figura~\ref{fig:eda_correlacao}). Coeficientes superiores a 0,7 em valor absoluto foram considerados indicativos de correlação forte \cite{Dormann2013Collinearity, Mukaka2012Statistics} (Seção~\ref{sec:fund_correlacao}).
 
-Apesar da presença de pares fortemente correlacionados, todas as variáveis foram mantidas, por três motivos. Primeiro, modelos baseados em árvores tendem a manter bom desempenho preditivo na presença de variáveis correlacionadas, desde que a estrutura de correlação seja a mesma no treino e no teste \cite{Dormann2013Collinearity}. Segundo, a exclusão de exames contrariaria o objetivo do trabalho, que é compreender como os modelos utilizam as variáveis disponíveis. Terceiro, o principal efeito da multicolinearidade recai sobre a interpretação, e não sobre a capacidade preditiva \cite{Strobl2008Conditional}, aspecto considerado na discussão dos resultados (Seção~\ref{sec:fund_dependencia}).
+Apesar da presença de pares fortemente correlacionados, todas as variáveis foram mantidas, por três motivos. Primeiro, a colinearidade compromete sobretudo a predição quando a estrutura de correlação difere entre os dados usados no ajuste e aqueles em que o modelo é aplicado \cite{Dormann2013Collinearity}, situação que não se espera na divisão aleatória entre treino e teste adotada neste trabalho. Segundo, a exclusão de exames contrariaria o objetivo do trabalho, que é compreender como os modelos utilizam as variáveis disponíveis. Terceiro, o principal efeito da multicolinearidade recai sobre a interpretação, e não sobre a capacidade preditiva \cite{Strobl2008Conditional}, aspecto considerado na discussão dos resultados (Seção~\ref{sec:fund_dependencia}).
 
 \begin{figure}[htbp]
 \centering
@@ -217,7 +217,7 @@ Todos os modelos receberam os mesmos dez preditores e estimam a probabilidade de
 
 A Regressão Logística foi ajustada em sua forma usual (Equação~\ref{eq:logit}), sem penalização dos coeficientes e, portanto, sem hiperparâmetros a otimizar. Foram extraídos os coeficientes, as razões de chances ($e^{\hat{\beta}_j}$) e os valores-$p$ do teste de Wald \cite{Hosmer2005Applied}. Como os preditores foram padronizados, cada razão de chances expressa o efeito do aumento de um desvio-padrão na variável correspondente, o que permite a comparação entre os coeficientes (Seção~\ref{sec:fund_lr}).
 
-Duas ressalvas orientam a interpretação desses valores. A primeira é que a correlação entre preditores torna os coeficientes instáveis, podendo inclusive inverter o sinal esperado \cite{Dormann2013Collinearity}. A segunda é que as observações sintéticas geradas pelo SMOTE não são independentes, o que tende a subestimar os erros-padrão; por isso, os valores-$p$ foram tratados como indicativos.
+Duas ressalvas orientam a interpretação desses valores. A primeira é que a correlação entre preditores torna os coeficientes instáveis \cite{Dormann2013Collinearity}, podendo inclusive produzir sinais opostos aos efeitos reais das variáveis \cite{Kalnins2018Multicollinearity}. A segunda é que as observações sintéticas geradas pelo SMOTE não são independentes, o que tende a subestimar os erros-padrão; por isso, os valores-$p$ foram tratados como indicativos.
 
 \subsection{\textit{Random Forest}}
 \label{sec:random_forest}
