@@ -22,4 +22,4 @@ Obs.: o `xgboost` precisa ficar na versão 1.7.8.1 (as versões 2.x não funcion
 - `UtilsPipeline.R`: funções usadas por vários scripts
 - `data/`: a base original e os dados intermediários
 - `models/`, `results/`, `plots/`, `logs/`: saídas geradas pelo código
-- `latex/`: a monografia
+- `documentacao/TCC/`: a proposta e a monografia em LaTeX
