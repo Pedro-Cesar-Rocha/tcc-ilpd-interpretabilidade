@@ -185,7 +185,7 @@ Aspartate\_Aminotransferase & 10,50 & 1,24 \\
 \subsection{Divisão Treino/Teste}
 \label{sec:divisao_treino_teste}
 
-Os 570 pacientes foram divididos em um conjunto de treino, com 80\% dos dados (457 pacientes), utilizado no ajuste dos modelos, e um conjunto de teste, com 20\% (113 pacientes), reservado para a avaliação final. A divisão foi estratificada pela variável-alvo, de modo a preservar a proporção de doentes nos dois conjuntos, e realizada com a função \texttt{createDataPartition} do pacote \texttt{caret}. A semente aleatória foi fixada em 42, o que garante a reprodutibilidade da partição \cite{Pineau2020Improving}.
+Os 570 pacientes foram divididos em um conjunto de treino, com 80\% dos dados (457 pacientes), utilizado no ajuste dos modelos, e um conjunto de teste, com 20\% (113 pacientes), reservado para a avaliação final. A divisão foi estratificada pela variável-alvo, de modo a preservar a proporção de doentes nos dois conjuntos, e realizada com a função \texttt{createDataPartition} do pacote \texttt{caret}. A semente aleatória foi fixada em 42, de modo que a mesma partição seja obtida em cada execução, o que contribui para a reprodutibilidade dos resultados (Seção~\ref{sec:fund_kdd}).
 
 A divisão foi realizada antes da imputação e da padronização, pois essas etapas dependem de parâmetros que devem ser estimados exclusivamente no conjunto de treino \cite{KaufmanScharRosset2012}.
 
@@ -244,7 +244,7 @@ No XGBoost, foram otimizados sete hiperparâmetros (Tabela~\ref{tab:espaco_busca
 
 Utilizou-se o modo de \textit{boosting} padrão da biblioteca \cite{Ke2017LightGBM}. Como o crescimento das árvores por folha pode favorecer o sobreajuste em bases pequenas (Seção~\ref{sec:fund_lgbm}), a busca incluiu os hiperparâmetros que limitam a complexidade das árvores, o número máximo de folhas (\texttt{num\_leaves}) e o número mínimo de observações por folha (\texttt{min\_data\_in\_leaf}), além da taxa de aprendizado (\texttt{learning\_rate}), do número de iterações (\texttt{nrounds}) e da fração de variáveis por árvore (\texttt{feature\_fraction}) (Tabela~\ref{tab:espaco_busca}).
 
-Como o pacote \texttt{caret} não oferece suporte nativo ao LightGBM, implementou-se uma especificação de modelo customizada, que permitiu treiná-lo com as mesmas partições, a mesma métrica de seleção e o mesmo procedimento de reamostragem dos demais modelos. Para garantir a reprodutibilidade, o treinamento foi executado com uma única linha de execução (\textit{thread}) e semente aleatória 42 \cite{Pineau2020Improving}.
+Como o pacote \texttt{caret} não oferece suporte nativo ao LightGBM, implementou-se uma especificação de modelo customizada, que permitiu treiná-lo com as mesmas partições, a mesma métrica de seleção e o mesmo procedimento de reamostragem dos demais modelos. Para que o treinamento produzisse os mesmos resultados em cada execução, ele foi executado com uma única linha de execução (\textit{thread}) e semente aleatória 42.
 
 \section{Treinamento e Validação Cruzada}
 \label{sec:treinamento_validacao}
@@ -258,7 +258,7 @@ Adotou-se a validação cruzada estratificada com $k = 5$, repetida três vezes 
 
 A escolha de $k = 5$ em detrimento de $k = 10$ considerou o reduzido número de pacientes saudáveis: com cinco partições, cada partição de validação contém cerca de 26 pacientes saudáveis, ao passo que, com dez, conteria cerca de 13, o que tornaria a estimativa de AUC-ROC em cada partição mais instável.
 
-A semente aleatória foi redefinida para 42 antes do treinamento de cada modelo, de modo que os quatro modelos fossem avaliados exatamente nas mesmas 15 partições, condição necessária para uma comparação justa \cite{Pineau2020Improving}. Em cada iteração, o SMOTE foi aplicado apenas à partição de treino correspondente (Seção~\ref{sec:balanceamento}).
+A semente aleatória foi redefinida para 42 antes do treinamento de cada modelo, de modo que os quatro modelos fossem avaliados exatamente nas mesmas 15 partições e as diferenças de desempenho entre eles não decorressem de partições distintas. Em cada iteração, o SMOTE foi aplicado apenas à partição de treino correspondente (Seção~\ref{sec:balanceamento}).
 
 \subsection{Otimização de Hiperparâmetros}
 \label{sec:otimizacao_hiperparametros}
