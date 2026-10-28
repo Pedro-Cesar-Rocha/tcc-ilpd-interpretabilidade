@@ -3,48 +3,14 @@
 %		basta apenas colocar o seu texto, e as palavras-chave
 %		observando as normas ABNT
 %--------------------------------------------------------------------------
-\chapter*{RESUMO} 
+\chapter*{RESUMO}
 \thispagestyle{empty}
-O resumo é um elemento obrigatório, e segundo a norma NBR6028:2003, ``Consiste na apresentação concisa do trabalho'', \cite[p.~1]{NBR6028:2003}. Deve descrever de forma clara e sintética a natureza do trabalho, o objetivo, o método, os resultados e as conclusões, visando fornecer elementos para o leitor decidir sobre a consulta do trabalho no todo. O resumo deve destacar: o assunto do trabalho; o objetivo do texto; as conclusões do trabalho. Deve ser redigido em linguagem clara e objetiva; ser inteligível por si mesmo (dispensar a consulta ao trabalho), evitar repetição de frases inteiras do trabalho, respeitar a ordem em que as ideias ou fatos são apresentados, empregar verbos na voz passiva, utilizar de preferência a 3ª pessoa do singular, evitar o uso de frases negativas, abreviaturas, fórmulas, quadros, equações, etc.
-Para teses e dissertações, monografias, relatórios e TCCs o resumo deve ser
-de 150 a 500 palavras. Deve ser redigido em parágrafo único, com frases completas,
-sem sequência de itens/tópicos. Seguidas do resumo, as palavras-chave e descritores devem ser representativas ao conteúdo do trabalho, sendo as palavras-chave separadas entre si por ponto e finalizadas também por ponto. 
- 
- 
+Os trabalhos que aplicam aprendizado de máquina ao \textit{Indian Liver Patient Dataset} (ILPD) priorizam a acurácia e, quando empregam técnicas de interpretabilidade, explicam apenas o modelo de melhor desempenho, sem verificar se modelos de desempenho semelhante se apoiam nas mesmas variáveis. Este trabalho comparou o desempenho preditivo e a interpretabilidade de três modelos de caixa-preta, o \textit{Random Forest}, o XGBoost e o LightGBM, e da Regressão Logística, adotada como modelo interpretável de referência, na classificação de pacientes com doença hepática. Os modelos foram treinados sob o mesmo protocolo de validação cruzada, com o pré-processamento e o balanceamento das classes ajustados apenas com os dados de treino, e avaliados em 113 pacientes não utilizados no treinamento, no limiar padrão e em um limiar de triagem, definido nos dados de treino para assegurar sensibilidade mínima de 90\%. As diferenças de área sob a curva ROC (AUC-ROC) foram avaliadas pelo teste de DeLong, o desempenho foi analisado separadamente para cada sexo, os modelos de caixa-preta foram explicados por valores SHAP, e os rankings de importância foram comparados pela correlação de Spearman. O \textit{Random Forest} obteve a maior AUC-ROC (0,787), e a Regressão Logística, a menor (0,736), mas nenhuma das diferenças foi estatisticamente significativa. A acurácia, entre 0,68 e 0,73, ficou próxima à do classificador que atribui a classe doente a todos os pacientes (0,717), e, no limiar de triagem, a especificidade caiu para valores entre 0,19 e 0,31. Nos modelos de caixa-preta, ao menos uma das bilirrubinas e a fosfatase alcalina figuraram entre as variáveis mais importantes, e o sexo ocupou as últimas posições em todos os rankings. A distribuição da importância, contudo, variou conforme o modelo: os rankings do LightGBM e do \textit{Random Forest} foram praticamente idênticos (correlação de 0,96), o do XGBoost apresentou baixa concordância com ambos (0,36), e o da Regressão Logística correlacionou-se negativamente com todos. Entre os sexos, os rankings foram muito semelhantes (0,988), mas o conjunto de teste incluiu apenas 17 mulheres doentes, número insuficiente para avaliar disparidades de desempenho. Conclui-se que, nessa base, os modelos de caixa-preta não apresentaram ganho de desempenho comprovado em relação ao modelo interpretável e que a importância atribuída às variáveis depende do algoritmo e de seus hiperparâmetros, o que reforça a necessidade de avaliar esses modelos além da acurácia.
+
 %--------------------------------------------------------------------------
 \vspace{2cm}
 {\Large \textbf{Palavras-chave:}}
 \vspace{0.4cm}
 %--------------------------------------------------------------------------
 
-Latex. Modelos em latex. Monografia. 
-%MAIS DICAS
-%
-%Passo 1: O que é (contexto)
-%
-%Para iniciar o resumo e abstract, apresente ao leitor do que se trata seu trabalho, ou seja, qual problema você está investigando e a sua relevância.
-%
-%Logo aqui, nas primeiras linhas, você precisa criar um contexto que desperte a curiosidade e o interesse para a leitura.
-%
-%Passo 2: Por quê? (Descreva o objetivo do trabalho)
-%
-%Com base no problema ou situação investigada, seu trabalho já precisa dizer a que veio. A forma de descrever um objetivo varia de acordo com o estudo realizado.
-%
-%Seu trabalho pode se propor a analisar diferentes aspectos de um mesmo problema, a compreender um fenômeno, ou então, a “apresentar uma solução para reduzir a produção de energia não renovável”, por exemplo. Em resumo, você conta o porquê do seu TCC existir.
-%
-%Passo 3: Como? (Método utilizado)
-%
-%Você deve explicar rapidamente como seu trabalho foi feito, qual metodologia utilizou. Conte ao seu leitor se você realizou um estudo de caso, um experimento, uma pesquisa quantitativa e/ou pesquisa qualitativa etc.
-%
-%Passo 4: Resultados
-%
-%Apresente os resultados mais relevantes do seu estudo, sejam eles positivos ou negativos. Descreva-os de forma sucinta, e que despertem curiosidade e interesse em quem lê.
-%
-%Passo 5: Conclui-se que…
-%
-%Por fim, seu resumo deve trazer as principais conclusões sobre tudo o que você leu, pesquisou e desenvolveu.
-%
-%Aqui, também é possível mencionar como o seu trabalho poderá contribuir para o entendimento do objeto ou fenômeno estudado, ou como servirá de base para pesquisas futuras.
-%\vspace{-1cm}
-
-
+Aprendizado de máquina. Interpretabilidade. SHAP. Doença hepática. Viés algorítmico.
