@@ -1,26 +1,34 @@
-\chapter*{CONCLUSÃO} 
-\addcontentsline{toc}{chapter}{CONCLUSÃO}
+\chapter*{Conclusão}
+\addcontentsline{toc}{chapter}{Conclusão}
 \thispagestyle{plain}
 
-Nesta seção são descritas claramente as conclusões retiradas das
-discussões e dos experimentos realizados no decorrer da pesquisa, e finalizada a parte textual do trabalho. A Conclusão deve dialogar com a Introdução, melhor dizendo, apontar ou sugerir questões e problemas decorrentes do assunto apresentado, mostrando se os objetivos foram atingidos ou não e se as hipóteses foram ou não confirmadas. Também deve trazer recomendações e uma breve explanação sobre trabalhos futuros.
+Este trabalho comparou o desempenho preditivo e a interpretabilidade de três modelos de caixa-preta, o \textit{Random Forest}, o XGBoost e o LightGBM, e da Regressão Logística, adotada como modelo interpretável de referência, na classificação de pacientes com doença hepática a partir do ILPD. Os modelos foram treinados sob o mesmo protocolo de validação cruzada, avaliados em pacientes não utilizados no treinamento, no conjunto completo e separadamente por sexo, e explicados por meio de valores SHAP, cujos rankings de importância foram comparados entre os modelos e entre os sexos. O objetivo geral foi, portanto, atingido, e os resultados permitem responder às duas questões formuladas na Seção~\ref{sec:int_problema}.
 
-%MAIS DICAS
-%
-%Sua conclusão pode apresentar uma estrutura como a seguinte:
-%Este trabalho apresentou .... De uma maneira geral a 
-%
-%A primeira etapa foi ..
-%
-%
-%Para a segunda etapa, que é a ... O algoritmo que separa em regiões foi adaptado ao processamento morfológico resultando em .. 
-%
-%A terceira e última etapa, que é a ... 
-%
-%
-%
-%
-%Portanto, as principais contribuições do presente trabalho são: ...
-%
-%
-%E como trabalhos futuros, será implementado um novo método baseado em \textit{roughness index 3D}; serão desenvolvidas redes convolucionais para ..
+Os objetivos específicos foram cumpridos ao longo das etapas do trabalho. A análise exploratória caracterizou a base e identificou o desbalanceamento das classes, a ampla sobreposição entre as distribuições de doentes e saudáveis e a redundância entre os exames, aspectos que orientaram as decisões metodológicas. O \textit{pipeline} de pré-processamento removeu os registros duplicados antes da divisão entre treino e teste e restringiu a imputação, a padronização e o SMOTE aos dados de treino, de modo a evitar o vazamento de informação. Os quatro modelos foram avaliados nas mesmas partições de validação cruzada e, no conjunto de teste, nos limiares padrão e de triagem, com teste estatístico das diferenças de AUC-ROC; o desempenho foi avaliado separadamente para cada sexo; e os modelos de caixa-preta foram explicados em nível global e individual, com a medição da concordância entre os rankings de importância.
+
+Quanto à primeira questão, os modelos de caixa-preta não apresentaram desempenho superior ao da Regressão Logística. No conjunto de teste, o \textit{Random Forest} obteve a maior AUC-ROC (0,787), e a Regressão Logística, a menor (0,736), mas nenhuma das seis comparações pelo teste de DeLong foi estatisticamente significativa, e a ordenação dos modelos foi praticamente inversa à observada na validação cruzada, na qual a Regressão Logística apresentou a maior AUC-ROC média (0,753). A complexidade adicional dos modelos de \textit{ensemble} não resultou, portanto, em ganho de desempenho comprovado, resultado coerente com a revisão sistemática que não identificou benefício do aprendizado de máquina em relação à Regressão Logística em modelos de predição clínica \cite{Christodoulou2019Systematic}. Trata-se, contudo, de ausência de evidência de superioridade, e não de equivalência demonstrada, uma vez que, com 81 doentes e 32 saudáveis, o conjunto de teste dificilmente permitiria detectar diferenças de AUC-ROC da magnitude observada.
+
+A avaliação além da AUC-ROC mostrou limitações que essa métrica não revela. A acurácia dos modelos, entre 0,68 e 0,73, praticamente não superou a do classificador que atribui a classe ``doente'' a todos os pacientes (0,717), e cerca de um em cada quatro pacientes doentes foi classificado como saudável no limiar padrão. No limiar orientado à triagem, a busca por sensibilidade de 90\% reduziu a especificidade a valores entre 0,19 e 0,31, e os modelos passaram a acrescentar pouca informação em relação ao encaminhamento de todos os pacientes para investigação (Seção~\ref{sec:res_limiar}). Com os atributos disponíveis no ILPD, os modelos alcançaram, assim, capacidade de discriminação moderada, o que limita sua utilidade como instrumento de triagem. Verificou-se, ainda, que as acurácias entre 91\% e 94\% relatadas para essa base não são diretamente comparáveis às obtidas neste trabalho, em que a imputação, a padronização e o SMOTE foram ajustados apenas com os dados de treino (Seção~\ref{sec:res_teste}).
+
+Quanto à segunda questão, os modelos de desempenho semelhante apoiaram-se apenas parcialmente nas mesmas variáveis. Nos três modelos de \textit{ensemble}, ao menos uma das bilirrubinas e a fosfatase alcalina figuraram entre as variáveis mais importantes; o sexo ocupou as últimas posições nos quatro rankings, incluindo o da Regressão Logística; e os sentidos dos efeitos estimados pelo SHAP foram coerentes com o conhecimento clínico sobre os marcadores hepáticos. A distribuição da importância entre as variáveis, entretanto, diferiu substancialmente: os rankings do LightGBM e do \textit{Random Forest} foram praticamente idênticos (correlação de Spearman de 0,96), o do XGBoost apresentou baixa concordância com ambos (0,36), e o da Regressão Logística correlacionou-se negativamente com todos (Seção~\ref{sec:res_comparacao_importancias}).
+
+As discordâncias concentraram-se nas variáveis correlacionadas e decorreram, em grande parte, da configuração de cada modelo. O XGBoost, ajustado com poucas árvores e forte restrição a novas divisões, utilizou a bilirrubina total em detrimento da direta e deixou de utilizar a albumina, ao passo que o LightGBM e o \textit{Random Forest} repartiram a importância entre as variáveis correlacionadas. Na Regressão Logística, os maiores coeficientes corresponderam às proteínas, cujos efeitos se compensaram mutuamente, de modo que mesmo o modelo considerado interpretável exigiu cautela na leitura de seus coeficientes. A importância atribuída a uma variável dependeu, assim, do algoritmo e de seus hiperparâmetros, e não apenas dos dados, e a seleção de um único modelo pela métrica de desempenho implica a escolha de uma entre várias explicações possíveis. Somente os resultados que se repetiram entre os modelos, e não a posição exata de cada variável, podem ser afirmados com maior segurança, o que reforça a recomendação de analisar conjuntamente modelos de desempenho semelhante \cite{Kobylinska2023Exploration}.
+
+Entre os sexos, os modelos apoiaram-se essencialmente nas mesmas variáveis: a correlação de Spearman entre os rankings de importância de homens e mulheres foi de 0,988 nos três modelos explicados. O XGBoost e o LightGBM não utilizaram a variável sexo, e, no \textit{Random Forest}, sua contribuição média foi inferior a meio ponto percentual de probabilidade. No desempenho, as diferenças de AUC-ROC entre os sexos foram pequenas, e a maior taxa de falsos negativos entre as mulheres, relatada por \citeonline{investigatingbiashealth} para essa base, ocorreu apenas no XGBoost. No limiar de triagem, contudo, a meta de sensibilidade não foi atingida simultaneamente nos dois grupos, o que indica que o cumprimento da meta no conjunto completo não assegura seu cumprimento em cada subgrupo. Esses resultados não constituem evidência de equidade, uma vez que o conjunto de teste incluiu apenas 17 mulheres doentes, número insuficiente para confirmar ou descartar disparidades da magnitude relatada (Seção~\ref{sec:res_sexo}).
+
+As explicações individuais contribuíram para a compreensão da origem dos erros mais graves. Nos falsos negativos de pior erro do XGBoost e do LightGBM, a albumina, reduzida nesses pacientes, teve pouca ou nenhuma influência sobre a previsão, por não ser utilizada pelo XGBoost e ser pouco utilizada pelo LightGBM; no \textit{Random Forest}, o erro ocorreu em um paciente com exames compatíveis com os de um indivíduo saudável. A análise permitiu, assim, distinguir erros decorrentes das escolhas do modelo de erros que nenhum modelo evitaria com os atributos disponíveis, distinção que as métricas de desempenho não possibilitam (Seção~\ref{sec:res_shap_local}).
+
+Em conjunto, os resultados indicam que a avaliação de modelos para o ILPD não deve se limitar à acurácia. A comparação com um modelo interpretável sob o mesmo protocolo, a análise do desempenho no limiar de interesse clínico, a avaliação por subgrupos e a comparação das explicações entre modelos de desempenho semelhante revelaram aspectos que a acurácia e a AUC-ROC, isoladamente, não mostram: a ausência de ganho comprovado dos modelos de caixa-preta, a utilidade limitada no regime de triagem e a dependência das explicações em relação ao modelo escolhido. Como contribuição adicional, o código desenvolvido foi disponibilizado publicamente, o que permite a reprodução dos resultados e sua aplicação a outras bases.
+
+Os resultados devem ser considerados diante das limitações do trabalho. O conjunto de teste é pequeno e resulta de uma única divisão dos dados, o que torna as estimativas imprecisas e reduz o poder dos testes estatísticos, sobretudo no subgrupo feminino. A calibração das probabilidades e a utilidade clínica dos modelos não foram avaliadas formalmente, e o balanceamento com SMOTE tende a fazer com que as probabilidades previstas subestimem a chance de doença. Os valores SHAP foram estimados pelo TreeSHAP no XGBoost e no LightGBM e por simulação de Monte Carlo no \textit{Random Forest}, abordagens que tratam de forma distinta as variáveis correlacionadas, de modo que parte das divergências entre os rankings pode decorrer do método de estimação (Seção~\ref{sec:fund_estimacao}). Por fim, o ILPD provém de uma única região da Índia, registra a doença hepática de forma agregada, sem distinção entre patologias, e contém apenas a idade, o sexo e exames laboratoriais, o que restringe a generalização dos resultados e limita a identificação de pacientes doentes cujos exames se mantêm dentro da normalidade.
+
+Como trabalhos futuros, sugerem-se:
+
+\begin{enumerate}
+    \item a validação externa dos modelos em bases de outras populações, a fim de verificar se o desempenho e as explicações se mantêm;
+    \item a substituição da divisão única por esquemas de reamostragem repetida na avaliação final, que permitam estimar a variabilidade tanto das métricas de desempenho quanto dos rankings de importância;
+    \item a avaliação da calibração e da utilidade clínica dos modelos e a comparação com modelos treinados sem balanceamento das classes, com ajuste apenas do limiar de decisão;
+    \item a estimação dos valores SHAP por uma mesma abordagem em todos os modelos e o agrupamento das variáveis correlacionadas, de modo a separar o efeito do algoritmo do efeito da correlação entre as variáveis;
+    \item a análise de múltiplos modelos de desempenho semelhante para cada algoritmo, a fim de quantificar a variabilidade das explicações;
+    \item a auditoria de viés em amostras com maior número de pacientes do sexo feminino, com poder estatístico suficiente para detectar disparidades da magnitude relatada na literatura.
+\end{enumerate}
