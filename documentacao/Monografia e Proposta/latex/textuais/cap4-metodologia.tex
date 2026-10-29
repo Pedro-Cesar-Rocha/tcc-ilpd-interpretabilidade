@@ -2,7 +2,7 @@
 
 Este capítulo descreve os procedimentos adotados no trabalho, as escolhas realizadas em cada etapa do \textit{pipeline}, os parâmetros utilizados e a forma de avaliação dos resultados. Os conceitos empregados foram apresentados no Capítulo~\ref{cap:fundamentacao}, e as seções seguem a ordem das etapas do processo de descoberta de conhecimento (Seção~\ref{sec:fund_kdd}) \cite{Fayyad1996KDD}.
 
-Inicialmente, descrevem-se a base de dados (Seção~\ref{sec:base_dados}) e a análise exploratória (Seção~\ref{sec:aed}). Em seguida, apresentam-se o pré-processamento (Seção~\ref{sec:preprocessamento}), os modelos comparados (Seção~\ref{sec:modelos_preditivos}), o protocolo de treinamento e validação (Seção~\ref{sec:treinamento_validacao}) e a avaliação no conjunto de teste (Seção~\ref{sec:avaliacao_desempenho}). Por fim, descrevem-se a análise de interpretabilidade com SHAP (Seção~\ref{sec:shap}) e as ferramentas computacionais utilizadas (Seção~\ref{sec:ferramentas}). Em todas as etapas, a ordem das operações foi definida de modo a evitar o vazamento de dados \cite{KaufmanScharRosset2012, KAPOOR2023100804}. Os resultados obtidos são apresentados no Capítulo~\ref{cap:resultados}.
+Inicialmente, descrevem-se a base de dados (Seção~\ref{sec:base_dados}) e a análise exploratória (Seção~\ref{sec:aed}). Em seguida, apresentam-se o pré-processamento (Seção~\ref{sec:preprocessamento}), os modelos comparados (Seção~\ref{sec:modelos_preditivos}), o protocolo de treinamento e validação (Seção~\ref{sec:treinamento_validacao}) e a avaliação no conjunto de teste (Seção~\ref{sec:avaliacao_desempenho}). Por fim, descrevem-se a análise de interpretabilidade com SHAP (Seção~\ref{sec:shap}) e as ferramentas computacionais utilizadas (Seção~\ref{sec:ferramentas}). Em todas as etapas, a ordem das operações foi definida de modo a evitar o vazamento de dados \cite{Kaufman2012Leakage, Kapoor2023Leakage}. Os resultados obtidos são apresentados no Capítulo~\ref{cap:resultados}.
 
 \section{Base de Dados}
 \label{sec:base_dados}
@@ -10,7 +10,7 @@ Inicialmente, descrevem-se a base de dados (Seção~\ref{sec:base_dados}) e a an
 \subsection{Caracterização da Base}
 \label{sec:caracterizacao_base}
 
-Foi utilizada a base \textit{Indian Liver Patient Dataset} (ILPD) \cite{ramana2022ilpd}, disponível publicamente no repositório de aprendizado de máquina da Universidade da Califórnia em Irvine (UCI). A base reúne 583 pacientes, descritos por dez atributos preditores, que correspondem à idade, ao sexo e a oito exames laboratoriais relacionados à função hepática, e por uma variável-alvo que indica a presença ou a ausência de diagnóstico de doença hepática. As variáveis estão descritas na Tabela~\ref{tab:variaveis}.
+Foi utilizada a base \textit{Indian Liver Patient Dataset} (ILPD) \cite{Ramana2022ILPD}, disponível publicamente no repositório de aprendizado de máquina da Universidade da Califórnia em Irvine (UCI). A base reúne 583 pacientes, descritos por dez atributos preditores, que correspondem à idade, ao sexo e a oito exames laboratoriais relacionados à função hepática, e por uma variável-alvo que indica a presença ou a ausência de diagnóstico de doença hepática. As variáveis estão descritas na Tabela~\ref{tab:variaveis}.
 
 \begin{table}[htbp]
 \centering
@@ -47,23 +47,23 @@ A base apresenta, ainda, limitações que restringem o alcance das conclusões. 
 \section{Análise Exploratória de Dados}
 \label{sec:aed}
 
-A AED \cite{exploratorydataanalysis} foi a primeira etapa do trabalho, realizada sobre a base completa e antes de qualquer transformação. Seu objetivo foi caracterizar os dados quanto à qualidade, à distribuição das classes e do sexo, ao comportamento de cada exame e às relações entre eles. As decisões de pré-processamento descritas na Seção~\ref{sec:preprocessamento} foram fundamentadas nos achados dessa análise.
+A AED \cite{Tukey1977Exploratory} foi a primeira etapa do trabalho, realizada sobre a base completa e antes de qualquer transformação. Seu objetivo foi caracterizar os dados quanto à qualidade, à distribuição das classes e do sexo, ao comportamento de cada exame e às relações entre eles. As decisões de pré-processamento descritas na Seção~\ref{sec:preprocessamento} foram fundamentadas nos achados dessa análise.
 
 A AED teve caráter exclusivamente descritivo. Nenhuma estatística nela calculada foi utilizada para transformar os dados empregados no ajuste dos modelos, a fim de evitar o vazamento de informação do conjunto de teste (Seção~\ref{sec:fund_vazamento}).
 
 \subsection{Qualidade dos Dados}
 \label{sec:qualidade_dados}
 
-O arquivo original não contém cabeçalho, e os nomes das colunas foram atribuídos conforme a documentação do repositório UCI \cite{ramana2022ilpd}. A variável-alvo, denominada \textit{Selector} nessa documentação, foi renomeada para \textit{Diagnostico}.
+O arquivo original não contém cabeçalho, e os nomes das colunas foram atribuídos conforme a documentação do repositório UCI \cite{Ramana2022ILPD}. A variável-alvo, denominada \textit{Selector} nessa documentação, foi renomeada para \textit{Diagnostico}.
 
 Em seguida, verificou-se a correspondência entre o número de observações e de atributos e o documentado, bem como o tipo de cada variável. Verificaram-se também a quantidade de valores ausentes e a presença de registros duplicados, isto é, de linhas idênticas em todas as variáveis. Nesta etapa, essas ocorrências foram apenas identificadas; seu tratamento é descrito na Seção~\ref{sec:preprocessamento}.
 
 \subsection{Distribuição da Variável-Alvo e do Sexo}
 \label{sec:distribuicao_alvo_sexo}
 
-Calculou-se a frequência de cada classe da variável-alvo (Figura~\ref{fig:eda_distribuicao_alvo}). O desbalanceamento observado fundamentou três decisões: a divisão estratificada entre treino e teste (Seção~\ref{sec:divisao_treino_teste}), o balanceamento das classes apenas no conjunto de treino (Seção~\ref{sec:balanceamento}) e o uso de métricas menos sensíveis ao desbalanceamento do que a acurácia, como a AUC-ROC, a sensibilidade e a especificidade \cite{FAWCETT2006861}.
+Calculou-se a frequência de cada classe da variável-alvo (Figura~\ref{fig:eda_distribuicao_alvo}). O desbalanceamento observado fundamentou três decisões: a divisão estratificada entre treino e teste (Seção~\ref{sec:divisao_treino_teste}), o balanceamento das classes apenas no conjunto de treino (Seção~\ref{sec:balanceamento}) e o uso de métricas menos sensíveis ao desbalanceamento do que a acurácia, como a AUC-ROC, a sensibilidade e a especificidade \cite{Fawcett2006Introduction}.
 
-Construiu-se também uma tabela de contingência entre o sexo e o diagnóstico. Cerca de 76\% dos pacientes são do sexo masculino, e a sub-representação de um grupo pode resultar em desempenho inferior do modelo para esse grupo \cite{Rajkomar2018Ensuring, investigatingbiashealth} (Seção~\ref{sec:fund_vies}). Por esse motivo, a avaliação de desempenho e a análise de interpretabilidade foram realizadas também de forma estratificada por sexo.
+Construiu-se também uma tabela de contingência entre o sexo e o diagnóstico. Cerca de 76\% dos pacientes são do sexo masculino, e a sub-representação de um grupo pode resultar em desempenho inferior do modelo para esse grupo \cite{Rajkomar2018Ensuring, Straw2022Investigating} (Seção~\ref{sec:fund_vies}). Por esse motivo, a avaliação de desempenho e a análise de interpretabilidade foram realizadas também de forma estratificada por sexo.
 
 \begin{figure}[htbp]
 \centering
@@ -100,9 +100,9 @@ AG\_Ratio\textsuperscript{a} & 0,95  & 0,32   & 0,3  & 0,93 & 2,8   & 0,99 \\
 \label{tab:descritivas}
 \end{table}
 
-Adotou-se como critério de assimetria acentuada um coeficiente superior a 2 em valor absoluto, convenção utilizada na literatura \cite[p.~26]{curran1996robustness}. Cinco variáveis ultrapassaram esse valor: as duas bilirrubinas, a fosfatase alcalina e as duas aminotransferases, com coeficientes entre 3,20 e 10,49. As demais apresentaram coeficientes inferiores a 1,0 em valor absoluto, de modo que a seleção das variáveis a serem transformadas não depende do valor exato do critério.
+Adotou-se como critério de assimetria acentuada um coeficiente superior a 2 em valor absoluto, convenção utilizada na literatura \cite[p.~26]{Curran1996Robustness}. Cinco variáveis ultrapassaram esse valor: as duas bilirrubinas, a fosfatase alcalina e as duas aminotransferases, com coeficientes entre 3,20 e 10,49. As demais apresentaram coeficientes inferiores a 1,0 em valor absoluto, de modo que a seleção das variáveis a serem transformadas não depende do valor exato do critério.
 
-Os valores extremos (\textit{outliers}) dessas variáveis não foram removidos. Eles são compatíveis com a manifestação laboratorial da doença (Seção~\ref{sec:fund_figado}), e sua exclusão implicaria descartar justamente os casos clinicamente mais informativos \cite[p.~17--18]{Aggarwal2015}.
+Os valores extremos (\textit{outliers}) dessas variáveis não foram removidos. Eles são compatíveis com a manifestação laboratorial da doença (Seção~\ref{sec:fund_figado}), e sua exclusão implicaria descartar justamente os casos clinicamente mais informativos \cite[p.~17--18]{Aggarwal2015Data}.
 
 \subsection{Comparação entre Classes}
 \label{sec:comparacao_classes}
@@ -156,14 +156,14 @@ Apesar da presença de pares fortemente correlacionados, todas as variáveis for
 \section{Pré-processamento}
 \label{sec:preprocessamento}
 
-O pré-processamento seguiu o princípio de que toda operação dependente de parâmetros estimados a partir dos dados deve ser realizada após a divisão entre treino e teste, com parâmetros estimados exclusivamente no conjunto de treino \cite{KAPOOR2023100804}.
+O pré-processamento seguiu o princípio de que toda operação dependente de parâmetros estimados a partir dos dados deve ser realizada após a divisão entre treino e teste, com parâmetros estimados exclusivamente no conjunto de treino \cite{Kapoor2023Leakage}.
 
 \subsection{Remoção de Duplicatas e Transformação Logarítmica}
 \label{sec:preproc_duplicatas}
 
-Os 13 registros duplicados identificados na AED foram removidos, e a base passou de 583 para 570 pacientes. A remoção foi realizada antes da divisão entre treino e teste, para evitar que um registro e sua duplicata fossem alocados em conjuntos diferentes, o que tornaria a avaliação artificialmente favorável \cite{KAPOOR2023100804} (Seção~\ref{sec:fund_vazamento}).
+Os 13 registros duplicados identificados na AED foram removidos, e a base passou de 583 para 570 pacientes. A remoção foi realizada antes da divisão entre treino e teste, para evitar que um registro e sua duplicata fossem alocados em conjuntos diferentes, o que tornaria a avaliação artificialmente favorável \cite{Kapoor2023Leakage} (Seção~\ref{sec:fund_vazamento}).
 
-Às cinco variáveis assimétricas aplicou-se a transformação logarítmica $x' = \ln(1 + x)$ \cite{logtransformation} (Seção~\ref{sec:fund_log}), cujo efeito foi verificado pelo recálculo do coeficiente de assimetria (Tabela~\ref{tab:assimetria_log}). Por depender apenas do valor de cada observação, sem utilizar informações de outras observações nem da variável-alvo, a transformação foi aplicada antes da divisão sem ocasionar vazamento \cite{KaufmanScharRosset2012}, e de forma idêntica para os quatro modelos.
+Às cinco variáveis assimétricas aplicou-se a transformação logarítmica $x' = \ln(1 + x)$ \cite{Feng2014Log} (Seção~\ref{sec:fund_log}), cujo efeito foi verificado pelo recálculo do coeficiente de assimetria (Tabela~\ref{tab:assimetria_log}). Por depender apenas do valor de cada observação, sem utilizar informações de outras observações nem da variável-alvo, a transformação foi aplicada antes da divisão sem ocasionar vazamento \cite{Kaufman2012Leakage}, e de forma idêntica para os quatro modelos.
 
 \begin{table}[htbp]
 \centering
@@ -187,7 +187,7 @@ Aspartate\_Aminotransferase & 10,50 & 1,24 \\
 
 Os 570 pacientes foram divididos em um conjunto de treino, com 80\% dos dados (457 pacientes), utilizado no ajuste dos modelos, e um conjunto de teste, com 20\% (113 pacientes), reservado para a avaliação final. A divisão foi estratificada pela variável-alvo, de modo a preservar a proporção de doentes nos dois conjuntos, e realizada com a função \texttt{createDataPartition} do pacote \texttt{caret} \cite{Kuhn2008Building}. A semente aleatória foi fixada em 42, de modo que a mesma partição seja obtida em cada execução, uma vez que a aleatoriedade inerente ao procedimento de análise é um dos obstáculos à reprodutibilidade de modelos de aprendizado de máquina em saúde \cite{Beam2020Challenges} e que, em amostras pequenas, diferentes divisões aleatórias entre treino e teste podem produzir estimativas de desempenho distintas \cite{An2021Radiomics}.
 
-A divisão foi realizada antes da imputação e da padronização, pois essas etapas dependem de parâmetros que devem ser estimados exclusivamente no conjunto de treino \cite{KAPOOR2023100804}.
+A divisão foi realizada antes da imputação e da padronização, pois essas etapas dependem de parâmetros que devem ser estimados exclusivamente no conjunto de treino \cite{Kapoor2023Leakage}.
 
 \subsection{Imputação e Padronização}
 \label{sec:padronizacao}
@@ -199,11 +199,11 @@ Após a imputação, todos os preditores foram padronizados pelo \textit{z-score
 \subsection{Reamostragem com SMOTE}
 \label{sec:balanceamento}
 
-Para reduzir o desbalanceamento entre as classes, aplicou-se o SMOTE \cite{smote}, com cinco vizinhos mais próximos (Seção~\ref{sec:fund_smote}). O número de observações sintéticas foi definido automaticamente pelo pacote \texttt{smotefamily}: cada observação da classe minoritária dá origem a um número de observações sintéticas igual à parte inteira da razão entre a diferença de tamanho entre as classes e o tamanho da classe minoritária \cite{Siriseriwan2024smotefamily}. Como esse número é arredondado para baixo, o desbalanceamento é reduzido, mas não necessariamente eliminado.
+Para reduzir o desbalanceamento entre as classes, aplicou-se o SMOTE \cite{Chawla2002SMOTE}, com cinco vizinhos mais próximos (Seção~\ref{sec:fund_smote}). O número de observações sintéticas foi definido automaticamente pelo pacote \texttt{smotefamily}: cada observação da classe minoritária dá origem a um número de observações sintéticas igual à parte inteira da razão entre a diferença de tamanho entre as classes e o tamanho da classe minoritária \cite{Siriseriwan2024smotefamily}. Como esse número é arredondado para baixo, o desbalanceamento é reduzido, mas não necessariamente eliminado.
 
 A reamostragem foi aplicada exclusivamente aos dados de treino. Durante a validação cruzada, o SMOTE foi executado dentro de cada iteração, apenas sobre a partição de treino correspondente, de modo que observações sintéticas não contaminassem a partição de validação \cite{Santos2018CrossValidation}. No ajuste final de cada modelo, foi aplicado sobre todo o conjunto de treino. O conjunto de teste não foi reamostrado e manteve a distribuição original das classes.
 
-Como a interpolação pode produzir valores intermediários para a variável binária sexo, cada observação sintética recebeu a categoria da observação de origem mais próxima. A solução é análoga à da variante SMOTE-NC, que atribui às variáveis nominais o valor mais frequente entre os $k$ vizinhos mais próximos, em vez de interpolá-las \cite{smote}.
+Como a interpolação pode produzir valores intermediários para a variável binária sexo, cada observação sintética recebeu a categoria da observação de origem mais próxima. A solução é análoga à da variante SMOTE-NC, que atribui às variáveis nominais o valor mais frequente entre os $k$ vizinhos mais próximos, em vez de interpolá-las \cite{Chawla2002SMOTE}.
 
 \section{Modelos Preditivos}
 \label{sec:modelos_preditivos}
@@ -215,7 +215,7 @@ Todos os modelos receberam os mesmos dez preditores e estimam a probabilidade de
 \subsection{Regressão Logística}
 \label{sec:regressao_logistica}
 
-A Regressão Logística foi ajustada em sua forma usual (Equação~\ref{eq:logit}), sem penalização dos coeficientes e, portanto, sem hiperparâmetros a otimizar. Foram extraídos os coeficientes, as razões de chances ($e^{\hat{\beta}_j}$) e os valores-$p$ do teste de Wald \cite{Hosmer2005Applied}. Como os preditores foram padronizados, cada razão de chances expressa o efeito do aumento de um desvio-padrão na variável correspondente, o que permite a comparação entre os coeficientes (Seção~\ref{sec:fund_lr}).
+A Regressão Logística foi ajustada em sua forma usual (Equação~\ref{eq:logit}), sem penalização dos coeficientes e, portanto, sem hiperparâmetros a otimizar. Foram extraídos os coeficientes, as razões de chances ($e^{\hat{\beta}_j}$) e os valores-$p$ do teste de Wald \cite{Hosmer2013Applied}. Como os preditores foram padronizados, cada razão de chances expressa o efeito do aumento de um desvio-padrão na variável correspondente, o que permite a comparação entre os coeficientes (Seção~\ref{sec:fund_lr}).
 
 Duas ressalvas orientam a interpretação desses valores. A primeira é que a correlação entre preditores torna os coeficientes instáveis, de modo que pequenas alterações nos dados podem provocar grandes mudanças em seus valores \cite{Dormann2013Collinearity}. A segunda é que as observações sintéticas geradas pelo SMOTE não são independentes, e tratá-las como observações genuínas aumenta artificialmente o tamanho amostral \cite{Lazic2020Bayesian}, o que tende a subestimar os erros-padrão e a inflar o poder dos testes \cite{ElEmam2024Evaluation}; por isso, os valores-$p$ foram tratados como indicativos.
 
@@ -254,7 +254,7 @@ Os quatro modelos foram treinados com o pacote \texttt{caret} \cite{Kuhn2008Buil
 \subsection{Validação Cruzada Repetida}
 \label{sec:validacao_cruzada}
 
-Adotou-se a validação cruzada estratificada com $k = 5$, repetida três vezes com partições distintas (Seção~\ref{sec:fund_cv}) \cite{elementsofstatiscal, Kim2009Estimating}, totalizando 15 ajustes e avaliações para cada combinação de hiperparâmetros. O desempenho de cada combinação corresponde à média dessas 15 avaliações.
+Adotou-se a validação cruzada estratificada com $k = 5$, repetida três vezes com partições distintas (Seção~\ref{sec:fund_cv}) \cite{Hastie2009Elements, Kim2009Estimating}, totalizando 15 ajustes e avaliações para cada combinação de hiperparâmetros. O desempenho de cada combinação corresponde à média dessas 15 avaliações.
 
 A escolha de $k = 5$ em detrimento de $k = 10$ considerou o reduzido número de pacientes saudáveis: com cinco partições, cada partição de validação contém cerca de 26 pacientes saudáveis, ao passo que, com dez, conteria cerca de 13, o que tornaria a estimativa de AUC-ROC em cada partição mais instável.
 
@@ -317,7 +317,7 @@ Dessa forma, os modelos foram selecionados pela capacidade de discriminação, e
 \section{Avaliação de Desempenho}
 \label{sec:avaliacao_desempenho}
 
-Os modelos finais foram avaliados nos 113 pacientes do conjunto de teste, dos quais 81 doentes e 32 saudáveis, que não participaram do treinamento, da seleção de hiperparâmetros nem do balanceamento. O conjunto de teste preservou a distribuição original das classes, condição para que as métricas reflitam o desempenho esperado em uma população com composição semelhante à da base \cite{FAWCETT2006861}.
+Os modelos finais foram avaliados nos 113 pacientes do conjunto de teste, dos quais 81 doentes e 32 saudáveis, que não participaram do treinamento, da seleção de hiperparâmetros nem do balanceamento. O conjunto de teste preservou a distribuição original das classes, condição para que as métricas reflitam o desempenho esperado em uma população com composição semelhante à da base \cite{Fawcett2006Introduction}.
 
 \subsection{Métricas e Curva ROC}
 \label{sec:metricas}
@@ -389,10 +389,10 @@ Discordâncias entre os rankings podem refletir tanto diferenças nos padrões a
 \section{Ferramentas Computacionais}
 \label{sec:ferramentas}\label{sec:fund_ferramentas}
 
-O \textit{pipeline} foi implementado na linguagem R \cite{linguagemr}, voltada à computação estatística e à análise de dados, cujas funcionalidades são estendidas por pacotes. Os principais pacotes utilizados, por etapa, foram:
+O \textit{pipeline} foi implementado na linguagem R \cite{RCoreTeam2025R}, voltada à computação estatística e à análise de dados, cujas funcionalidades são estendidas por pacotes. Os principais pacotes utilizados, por etapa, foram:
 
 \begin{itemize}
-    \item \textit{exploração e preparação dos dados}: \texttt{tidyverse} \cite{tidyverse}, para manipulação e visualização de dados; \texttt{corrplot} \cite{corrplot2024}, para matrizes de correlação; e \texttt{smotefamily} \cite{Siriseriwan2024smotefamily}, para a aplicação do SMOTE;
+    \item \textit{exploração e preparação dos dados}: \texttt{tidyverse} \cite{Wickham2019Welcome}, para manipulação e visualização de dados; \texttt{corrplot} \cite{Wei2024corrplot}, para matrizes de correlação; e \texttt{smotefamily} \cite{Siriseriwan2024smotefamily}, para a aplicação do SMOTE;
     \item \textit{treinamento e validação}: \texttt{caret} \cite{Kuhn2008Building}, que oferece uma interface unificada para a divisão dos dados, o treinamento dos algoritmos, a validação cruzada e a busca de hiperparâmetros; e os pacotes que implementam os algoritmos, \texttt{randomForest} \cite{Liaw2002Classification}, \texttt{xgboost} \cite{Chen2016XGBoost} e \texttt{lightgbm} \cite{Ke2017LightGBM};
     \item \textit{avaliação}: \texttt{pROC} \cite{Robin2011pROC}, para curvas ROC, AUC-ROC, intervalos de confiança e teste de DeLong;
     \item \textit{interpretação}: \texttt{fastshap} \cite{Greenwell2024fastshap}, para a estimação de valores SHAP por Monte Carlo, e \texttt{shapviz} \cite{Mayer2026shapviz}, para a organização dos valores SHAP e a produção dos gráficos descritos na Seção~\ref{sec:fund_visualizacoes}.
