@@ -206,7 +206,7 @@ LightGBM               & 56 & 25 & 21 & 11 \\
 
 Nenhuma das seis comparações pelo teste de DeLong foi estatisticamente significativa. A maior diferença, de 0,051 entre o \textit{Random Forest} e a Regressão Logística, apresentou valor-$p$ de 0,090, que passou a 0,541 após a correção de Bonferroni. Não há, portanto, evidência de que algum modelo apresente capacidade de discriminação superior à dos demais, e a complexidade adicional dos modelos de \textit{ensemble} não resultou em ganho comprovado em relação à Regressão Logística. Esse resultado é coerente com revisões sistemáticas que, em dados clínicos tabulares, não identificaram vantagem dos métodos de aprendizado de máquina sobre a regressão logística \cite{Christodoulou2019Systematic, Nusinovici2020Logistic}.
 
-Esse resultado não deve, contudo, ser interpretado como evidência de equivalência entre os modelos. Com 81 doentes e 32 saudáveis, o conjunto de teste está abaixo do mínimo de aproximadamente 100 eventos e 100 não eventos recomendado para estudos de validação \cite{Vergouwe2005Substantial}, e diferenças de AUC-ROC entre 0,01 e 0,05, como as observadas, dificilmente seriam detectadas. As curvas ROC (Figura~\ref{fig:res_roc}) cruzam-se em diversos pontos, sem que nenhum modelo apresente desempenho superior em toda a faixa de limiares.
+Esse resultado não deve, contudo, ser interpretado como evidência de equivalência entre os modelos. Com 81 doentes e 32 saudáveis, o conjunto de teste está abaixo do mínimo de aproximadamente 100 eventos e 100 não eventos sugerido para amostras de validação externa de modelos de predição, e diferenças de AUC-ROC entre 0,01 e 0,05, como as observadas, dificilmente seriam detectadas, uma vez que mesmo uma redução de 0,10 na AUC-ROC exigiu entre 81 e 106 eventos para ser detectada com poder de 80\% \cite{Vergouwe2005Substantial}. As curvas ROC (Figura~\ref{fig:res_roc}) cruzam-se em diversos pontos, sem que nenhum modelo apresente desempenho superior em toda a faixa de limiares.
 
 \begin{figure}[htbp]
 \centering
@@ -222,7 +222,7 @@ Os limiares clínicos, definidos na validação cruzada para assegurar sensibili
 
 A meta de 90\% de sensibilidade manteve-se no conjunto de teste para a Regressão Logística, o \textit{Random Forest} e o LightGBM, que identificaram 73 dos 81 doentes, mas não para o XGBoost, cuja sensibilidade foi de 0,840. O custo dessa sensibilidade, entretanto, é elevado: a especificidade reduziu-se para valores entre 0,19 e 0,31, o que corresponde ao reconhecimento de apenas 6 a 10 dos 32 pacientes saudáveis.
 
-Nesse regime de alta sensibilidade, característico da triagem, os modelos acrescentam pouca informação em relação ao encaminhamento de todos os pacientes para investigação. A precisão, entre 0,74 e 0,77, supera em apenas 2 a 5 pontos percentuais a prevalência de 0,717, que corresponderia à precisão do classificador trivial. Essa constatação, não evidenciada pelas métricas resumidas da Tabela~\ref{tab:res_teste}, reforça que a avaliação de modelos clínicos não deve restringir-se à AUC-ROC ou à acurácia \cite{VanCalster2025Evaluation}.
+Nesse regime de alta sensibilidade, característico da triagem, os modelos acrescentam pouca informação em relação ao encaminhamento de todos os pacientes para investigação, alternativa com a qual o uso de um modelo de predição deve ser comparado \cite{Vickers2006Decision}. A precisão, entre 0,74 e 0,77, supera em apenas 2 a 5 pontos percentuais a prevalência de 0,717, que corresponderia à precisão do classificador trivial. Essa constatação, não evidenciada pelas métricas resumidas da Tabela~\ref{tab:res_teste}, reforça que a avaliação de modelos clínicos não deve restringir-se à AUC-ROC ou à acurácia \cite{VanCalster2025Evaluation}.
 
 \begin{table}[htbp]
 \centering
@@ -543,7 +543,7 @@ Os principais resultados deste capítulo podem ser sintetizados nos seguintes po
     \item \textit{Explicações locais}: a análise dos falsos negativos permitiu distinguir erros decorrentes das escolhas do modelo, como o descarte da albumina pelo XGBoost e o uso reduzido das proteínas pelo LightGBM, de erros inevitáveis com os atributos disponíveis.
 \end{enumerate}
 
-A interpretação desses resultados deve considerar as seguintes limitações. O conjunto de teste é pequeno e resulta de uma única divisão dos dados, o que torna as estimativas imprecisas \cite{Vergouwe2005Substantial}; a calibração das probabilidades e a utilidade clínica dos modelos não foram avaliadas \cite{Vickers2006Decision}; e os valores SHAP do \textit{Random Forest} são aproximações obtidas por amostragem.
+A interpretação desses resultados deve considerar as seguintes limitações. O conjunto de teste é pequeno e resulta de uma única divisão dos dados, o que torna as estimativas imprecisas \cite{Vergouwe2005Substantial, An2021Radiomics}; a calibração das probabilidades \cite{VanCalster2025Evaluation} e a utilidade clínica dos modelos \cite{Vickers2006Decision} não foram avaliadas; e os valores SHAP do \textit{Random Forest} são aproximações obtidas por amostragem.
 
 \section{Considerações Finais do Capítulo}
 \label{sec:res_consideracoes}
