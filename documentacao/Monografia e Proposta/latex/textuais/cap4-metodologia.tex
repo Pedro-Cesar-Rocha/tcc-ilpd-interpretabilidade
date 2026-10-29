@@ -42,7 +42,7 @@ O rótulo \textit{Diagnostico} = 2 indica apenas a ausência de diagnóstico de 
 
 A base é desbalanceada, com 416 pacientes doentes (71,4\%) e 167 saudáveis (28,6\%), o que corresponde a uma razão de aproximadamente 2,5:1 entre as classes. Nessas condições, um classificador que atribuísse a classe ``doente'' a todos os pacientes obteria acurácia superior a 70\% sem nenhuma capacidade de discriminação (Seção~\ref{sec:fund_smote}), aspecto que orientou diversas decisões metodológicas descritas a seguir.
 
-A base apresenta, ainda, limitações que restringem o alcance das conclusões. Os dados provêm de uma única região da Índia, o nordeste do estado de Andhra Pradesh; a doença hepática é registrada de forma agregada, sem distinção entre patologias; e o tamanho amostral é reduzido. Por essas razões, os resultados não podem ser generalizados diretamente para outras populações.
+A base apresenta, ainda, limitações que restringem o alcance das conclusões. Os dados provêm de uma única região da Índia, o nordeste do estado de Andhra Pradesh \cite{Rani2025Enhancing}; a doença hepática é registrada de forma agregada, sem distinção entre patologias; e o tamanho amostral é reduzido. Por essas razões, os resultados não podem ser generalizados diretamente para outras populações.
 
 \section{Análise Exploratória de Dados}
 \label{sec:aed}
@@ -156,7 +156,7 @@ Apesar da presença de pares fortemente correlacionados, todas as variáveis for
 \section{Pré-processamento}
 \label{sec:preprocessamento}
 
-O pré-processamento seguiu o princípio de que toda operação dependente de parâmetros estimados a partir dos dados deve ser realizada após a divisão entre treino e teste, com parâmetros estimados exclusivamente no conjunto de treino.
+O pré-processamento seguiu o princípio de que toda operação dependente de parâmetros estimados a partir dos dados deve ser realizada após a divisão entre treino e teste, com parâmetros estimados exclusivamente no conjunto de treino \cite{KAPOOR2023100804}.
 
 \subsection{Remoção de Duplicatas e Transformação Logarítmica}
 \label{sec:preproc_duplicatas}
@@ -185,7 +185,7 @@ Aspartate\_Aminotransferase & 10,50 & 1,24 \\
 \subsection{Divisão Treino/Teste}
 \label{sec:divisao_treino_teste}
 
-Os 570 pacientes foram divididos em um conjunto de treino, com 80\% dos dados (457 pacientes), utilizado no ajuste dos modelos, e um conjunto de teste, com 20\% (113 pacientes), reservado para a avaliação final. A divisão foi estratificada pela variável-alvo, de modo a preservar a proporção de doentes nos dois conjuntos, e realizada com a função \texttt{createDataPartition} do pacote \texttt{caret}. A semente aleatória foi fixada em 42, de modo que a mesma partição seja obtida em cada execução, uma vez que a aleatoriedade inerente ao procedimento de análise é um dos obstáculos à reprodutibilidade de modelos de aprendizado de máquina em saúde \cite{Beam2020Challenges} e que, em amostras pequenas, diferentes divisões aleatórias entre treino e teste podem produzir estimativas de desempenho distintas \cite{An2021Radiomics}.
+Os 570 pacientes foram divididos em um conjunto de treino, com 80\% dos dados (457 pacientes), utilizado no ajuste dos modelos, e um conjunto de teste, com 20\% (113 pacientes), reservado para a avaliação final. A divisão foi estratificada pela variável-alvo, de modo a preservar a proporção de doentes nos dois conjuntos, e realizada com a função \texttt{createDataPartition} do pacote \texttt{caret} \cite{Kuhn2008Building}. A semente aleatória foi fixada em 42, de modo que a mesma partição seja obtida em cada execução, uma vez que a aleatoriedade inerente ao procedimento de análise é um dos obstáculos à reprodutibilidade de modelos de aprendizado de máquina em saúde \cite{Beam2020Challenges} e que, em amostras pequenas, diferentes divisões aleatórias entre treino e teste podem produzir estimativas de desempenho distintas \cite{An2021Radiomics}.
 
 A divisão foi realizada antes da imputação e da padronização, pois essas etapas dependem de parâmetros que devem ser estimados exclusivamente no conjunto de treino \cite{KAPOOR2023100804}.
 
@@ -199,7 +199,7 @@ Após a imputação, todos os preditores foram padronizados pelo \textit{z-score
 \subsection{Reamostragem com SMOTE}
 \label{sec:balanceamento}
 
-Para reduzir o desbalanceamento entre as classes, aplicou-se o SMOTE \cite{smote}, com cinco vizinhos mais próximos (Seção~\ref{sec:fund_smote}). O número de observações sintéticas foi definido automaticamente pelo pacote \texttt{smotefamily}.
+Para reduzir o desbalanceamento entre as classes, aplicou-se o SMOTE \cite{smote}, com cinco vizinhos mais próximos (Seção~\ref{sec:fund_smote}). O número de observações sintéticas foi definido automaticamente pelo pacote \texttt{smotefamily} \cite{Siriseriwan2024smotefamily}.
 
 A reamostragem foi aplicada exclusivamente aos dados de treino. Durante a validação cruzada, o SMOTE foi executado dentro de cada iteração, apenas sobre a partição de treino correspondente, de modo que observações sintéticas não contaminassem a partição de validação \cite{Santos2018CrossValidation}. No ajuste final de cada modelo, foi aplicado sobre todo o conjunto de treino. O conjunto de teste não foi reamostrado e manteve a distribuição original das classes.
 
@@ -317,12 +317,12 @@ Dessa forma, os modelos foram selecionados pela capacidade de discriminação, e
 \section{Avaliação de Desempenho}
 \label{sec:avaliacao_desempenho}
 
-Os modelos finais foram avaliados nos 113 pacientes do conjunto de teste, dos quais 81 doentes e 32 saudáveis, que não participaram do treinamento, da seleção de hiperparâmetros nem do balanceamento. O conjunto de teste preservou a distribuição original das classes, condição para que as métricas reflitam o desempenho esperado em uma população com composição semelhante à da base.
+Os modelos finais foram avaliados nos 113 pacientes do conjunto de teste, dos quais 81 doentes e 32 saudáveis, que não participaram do treinamento, da seleção de hiperparâmetros nem do balanceamento. O conjunto de teste preservou a distribuição original das classes, condição para que as métricas reflitam o desempenho esperado em uma população com composição semelhante à da base \cite{FAWCETT2006861}.
 
 \subsection{Métricas e Curva ROC}
 \label{sec:metricas}
 
-Inicialmente, os pacientes foram classificados pela regra de decisão padrão de cada modelo: probabilidade de doença igual ou superior a 0,5 na Regressão Logística, no XGBoost e no LightGBM, e voto majoritário das árvores no \textit{Random Forest}. A partir dessas classificações, construiu-se a matriz de confusão (Tabela~\ref{tab:matriz_confusao}) e calcularam-se a acurácia, a sensibilidade, a especificidade e a precisão (Seção~\ref{sec:fund_matriz}).
+Inicialmente, os pacientes foram classificados pela regra de decisão padrão de cada modelo: probabilidade de doença igual ou superior a 0,5 na Regressão Logística, no XGBoost e no LightGBM, e voto majoritário das árvores no \textit{Random Forest} \cite{Liaw2002Classification}. A partir dessas classificações, construiu-se a matriz de confusão (Tabela~\ref{tab:matriz_confusao}) e calcularam-se a acurácia, a sensibilidade, a especificidade e a precisão (Seção~\ref{sec:fund_matriz}).
 
 Calculou-se também a AUC-ROC de cada modelo, acompanhada do intervalo de confiança de 95\% obtido pelo método de DeLong \cite{DeLong1988Comparing}. As curvas ROC dos quatro modelos foram sobrepostas em um mesmo gráfico. Esses cálculos foram realizados com o pacote \texttt{pROC} \cite{Robin2011pROC}.
 
@@ -392,7 +392,7 @@ Discordâncias entre os rankings podem refletir tanto diferenças nos padrões a
 O \textit{pipeline} foi implementado na linguagem R \cite{linguagemr}, voltada à computação estatística e à análise de dados, cujas funcionalidades são estendidas por pacotes. Os principais pacotes utilizados, por etapa, foram:
 
 \begin{itemize}
-    \item \textit{exploração e preparação dos dados}: \texttt{tidyverse} \cite{tidyverse}, para manipulação e visualização de dados; \texttt{corrplot} \cite{corrplot2024}, para matrizes de correlação; e \texttt{smotefamily}, para a aplicação do SMOTE;
+    \item \textit{exploração e preparação dos dados}: \texttt{tidyverse} \cite{tidyverse}, para manipulação e visualização de dados; \texttt{corrplot} \cite{corrplot2024}, para matrizes de correlação; e \texttt{smotefamily} \cite{Siriseriwan2024smotefamily}, para a aplicação do SMOTE;
     \item \textit{treinamento e validação}: \texttt{caret} \cite{Kuhn2008Building}, que oferece uma interface unificada para a divisão dos dados, o treinamento dos algoritmos, a validação cruzada e a busca de hiperparâmetros; e os pacotes que implementam os algoritmos, \texttt{randomForest} \cite{Liaw2002Classification}, \texttt{xgboost} \cite{Chen2016XGBoost} e \texttt{lightgbm} \cite{Ke2017LightGBM};
     \item \textit{avaliação}: \texttt{pROC} \cite{Robin2011pROC}, para curvas ROC, AUC-ROC, intervalos de confiança e teste de DeLong;
     \item \textit{interpretação}: \texttt{fastshap} \cite{Greenwell2024fastshap}, para a estimação de valores SHAP por Monte Carlo, e \texttt{shapviz} \cite{Mayer2026shapviz}, para a organização dos valores SHAP e a produção dos gráficos descritos na Seção~\ref{sec:fund_visualizacoes}.
