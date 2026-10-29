@@ -163,7 +163,7 @@ O pré-processamento seguiu o princípio de que toda operação dependente de pa
 
 Os 13 registros duplicados identificados na AED foram removidos, e a base passou de 583 para 570 pacientes. A remoção foi realizada antes da divisão entre treino e teste, para evitar que um registro e sua duplicata fossem alocados em conjuntos diferentes, o que tornaria a avaliação artificialmente favorável \cite{KAPOOR2023100804} (Seção~\ref{sec:fund_vazamento}).
 
-Às cinco variáveis assimétricas aplicou-se a transformação logarítmica $x' = \ln(1 + x)$ \cite{logtransformation} (Seção~\ref{sec:fund_log}), cujo efeito foi verificado pelo recálculo do coeficiente de assimetria (Tabela~\ref{tab:assimetria_log}). Por depender apenas do valor de cada observação, a transformação foi aplicada antes da divisão sem ocasionar vazamento \cite{KaufmanScharRosset2012}, e de forma idêntica para os quatro modelos.
+Às cinco variáveis assimétricas aplicou-se a transformação logarítmica $x' = \ln(1 + x)$ \cite{logtransformation} (Seção~\ref{sec:fund_log}), cujo efeito foi verificado pelo recálculo do coeficiente de assimetria (Tabela~\ref{tab:assimetria_log}). Por depender apenas do valor de cada observação, sem utilizar informações de outras observações nem da variável-alvo, a transformação foi aplicada antes da divisão sem ocasionar vazamento \cite{KaufmanScharRosset2012}, e de forma idêntica para os quatro modelos.
 
 \begin{table}[htbp]
 \centering
@@ -187,7 +187,7 @@ Aspartate\_Aminotransferase & 10,50 & 1,24 \\
 
 Os 570 pacientes foram divididos em um conjunto de treino, com 80\% dos dados (457 pacientes), utilizado no ajuste dos modelos, e um conjunto de teste, com 20\% (113 pacientes), reservado para a avaliação final. A divisão foi estratificada pela variável-alvo, de modo a preservar a proporção de doentes nos dois conjuntos, e realizada com a função \texttt{createDataPartition} do pacote \texttt{caret}. A semente aleatória foi fixada em 42, de modo que a mesma partição seja obtida em cada execução, uma vez que a aleatoriedade inerente ao procedimento de análise é um dos obstáculos à reprodutibilidade de modelos de aprendizado de máquina em saúde \cite{Beam2020Challenges} e que, em amostras pequenas, diferentes divisões aleatórias entre treino e teste podem produzir estimativas de desempenho distintas \cite{An2021Radiomics}.
 
-A divisão foi realizada antes da imputação e da padronização, pois essas etapas dependem de parâmetros que devem ser estimados exclusivamente no conjunto de treino \cite{KaufmanScharRosset2012}.
+A divisão foi realizada antes da imputação e da padronização, pois essas etapas dependem de parâmetros que devem ser estimados exclusivamente no conjunto de treino \cite{KAPOOR2023100804}.
 
 \subsection{Imputação e Padronização}
 \label{sec:padronizacao}
