@@ -11,22 +11,22 @@ Todos os valores foram extraídos dos arquivos gerados pela execução do \texti
 
 A base apresentou qualidade geral satisfatória. Apenas a razão albumina/globulina (\textit{AG\_Ratio}) apresentou valores ausentes, em 4 registros (0,69\% da base), e foram identificados 13 registros duplicados.
 
-Dos 583 pacientes, 416 são doentes (71,4\%) e 167 saudáveis (Figura~\ref{fig:eda_distribuicao_alvo}); quanto ao sexo, 441 são do sexo masculino (75,6\%) e 142 do sexo feminino. A proporção de doentes é maior entre os homens (73,5\%) do que entre as mulheres (64,8\%), de modo que métricas dependentes da prevalência, como a precisão, não podem ser comparadas diretamente entre os sexos.
+Dos 583 pacientes, 416 são doentes (71,4\%) e 167 saudáveis (Figura~\ref{fig:eda_distribuicao_alvo}); quanto ao sexo, 441 são do sexo masculino (75,6\%) e 142 do sexo feminino. A proporção de doentes é maior entre os homens (73,5\%) do que entre as mulheres (64,8\%), de modo que métricas dependentes da prevalência, como a precisão, não podem ser comparadas diretamente entre os sexos \cite{FAWCETT2006861}.
 
 As maiores diferenças entre as classes (Tabela~\ref{tab:medias_classe}) foram observadas nas bilirrubinas, com média cerca de 4,9 vezes maior nos doentes para a bilirrubina direta e 3,6 vezes maior para a total, e nas aminotransferases, com médias cerca de três vezes maiores. As proteínas totais apresentaram médias praticamente iguais nos dois grupos (6,46 e 6,54~g/dL).
 
 Os \textit{boxplots} (Figura~\ref{fig:eda_boxplots}), entretanto, evidenciam ampla sobreposição entre as distribuições de doentes e saudáveis em todas as variáveis. Embora os doentes apresentem valores mais elevados em média, nenhum exame isolado é capaz de separar adequadamente as classes, o que justifica o emprego de modelos multivariados.
 
-Observou-se correlação forte em três pares de variáveis (Figura~\ref{fig:eda_correlacao}): bilirrubina total e direta ($r = 0{,}874$), ALT e AST ($r = 0{,}792$) e proteínas totais e albumina ($r = 0{,}783$). Essas correlações têm explicação fisiológica (Seção~\ref{sec:fund_figado}): a bilirrubina direta é uma fração da bilirrubina total, a ALT e a AST elevam-se conjuntamente na lesão hepatocelular, e a albumina constitui a maior parte das proteínas plasmáticas.
+Observou-se correlação forte em três pares de variáveis (Figura~\ref{fig:eda_correlacao}): bilirrubina total e direta ($r = 0{,}874$), ALT e AST ($r = 0{,}792$) e proteínas totais e albumina ($r = 0{,}783$). Essas correlações têm explicação fisiológica (Seção~\ref{sec:fund_figado}): a bilirrubina direta é uma fração da bilirrubina total, a ALT e a AST elevam-se conjuntamente na lesão hepatocelular \cite{Kwo2016ACG}, e a albumina corresponde a mais da metade das proteínas séricas \cite{Busher1990Albumin}.
 
-Verificou-se, ainda, uma redundância entre as proteínas totais, a albumina e a razão albumina/globulina: como a globulina corresponde à diferença entre as proteínas totais e a albumina, quaisquer duas dessas variáveis determinam a terceira. Essa redundância é considerada na interpretação dos modelos (Seções~\ref{sec:res_coef_lr} e~\ref{sec:res_shap_global}).
+Verificou-se, ainda, uma redundância entre as proteínas totais, a albumina e a razão albumina/globulina: como a globulina corresponde à diferença entre as proteínas totais e a albumina \cite{Busher1990Albumin}, quaisquer duas dessas variáveis determinam a terceira. Essa redundância é considerada na interpretação dos modelos (Seções~\ref{sec:res_coef_lr} e~\ref{sec:res_shap_global}).
 
 % =============================================================================
 \section{Pré-processamento}
 \label{sec:res_preproc}
 % =============================================================================
 
-Após a remoção das duplicatas, a base passou a conter 570 pacientes, dos quais 406 doentes e 164 saudáveis. A transformação logarítmica reduziu os coeficientes de assimetria das cinco variáveis transformadas de valores entre 3,17 e 10,50 para valores entre 1,24 e 1,72 (Tabela~\ref{tab:assimetria_log}), todos inferiores ao critério de assimetria acentuada, embora ainda indicativos de assimetria moderada.
+Após a remoção das duplicatas, a base passou a conter 570 pacientes, dos quais 406 doentes e 164 saudáveis. A transformação logarítmica reduziu os coeficientes de assimetria das cinco variáveis transformadas de valores entre 3,17 e 10,50 para valores entre 1,24 e 1,72 (Tabela~\ref{tab:assimetria_log}), todos inferiores ao critério de assimetria acentuada (Seção~\ref{sec:estatisticas_descritivas_assimetria}), embora a assimetria não tenha sido eliminada.
 
 A divisão resultou em 457 pacientes no conjunto de treino e 113 no conjunto de teste, com proporções de doentes de 71,1\% e 71,7\%, respectivamente, o que confirma a efetividade da estratificação. O conjunto de teste contém 32 pacientes do sexo feminino e 81 do sexo masculino. Os quatro valores ausentes foram alocados no conjunto de treino e imputados com a mediana, igual a 1,00.
 
@@ -122,13 +122,13 @@ LightGBM               & 0,720 & 0,064 & 0,607 & 0,792 & 0,685 & 0,659 \\
 \subsection{Coeficientes da Regressão Logística}
 \label{sec:res_coef_lr}
 
-Sete variáveis apresentaram coeficiente significativo ao nível de 5\% (Tabela~\ref{tab:res_coef_lr}). A idade, a fosfatase alcalina e a ALT associaram-se ao aumento da chance de doença, conforme esperado; a razão de chances de 1,79 da ALT, por exemplo, indica que o aumento de um desvio-padrão nesse exame multiplica a chance de doença por aproximadamente 1,8.
+Sete variáveis apresentaram coeficiente significativo ao nível de 5\% (Tabela~\ref{tab:res_coef_lr}). A idade, a fosfatase alcalina e a ALT associaram-se ao aumento da chance de doença; a razão de chances de 1,79 da ALT, por exemplo, indica que o aumento de um desvio-padrão no logaritmo desse exame multiplica a chance de doença por aproximadamente 1,8.
 
 As duas bilirrubinas e a AST, embora estejam entre as variáveis com maiores diferenças de média entre as classes, não apresentaram coeficientes significativos. Esse resultado é característico de preditores fortemente correlacionados: como cada par carrega informação semelhante, o modelo não consegue separar o efeito individual de cada variável, e a variância das estimativas aumenta \cite{Dormann2013Collinearity}.
 
 O mesmo fenômeno explica os coeficientes das proteínas. As proteínas totais e a albumina receberam os maiores coeficientes em valor absoluto, com sinais opostos (razões de chances de 7,85 e 0,058), e a razão albumina/globulina apresentou razão de chances de 3,81, indicando aumento da chance de doença, embora seja menor nos doentes (Tabela~\ref{tab:medias_classe}). Como essas três variáveis são redundantes, seus coeficientes compensam-se mutuamente e somente sua combinação possui interpretação clara. Esse resultado evidencia que mesmo o modelo considerado interpretável exige cautela: a leitura isolada dos coeficientes, sem considerar a estrutura de correlação dos dados, conduziria a conclusões clinicamente incoerentes.
 
-Por fim, o coeficiente do sexo foi negativo (razão de chances de 0,81; $p = 0{,}037$), indicando que, entre pacientes com os mesmos valores de exames, a chance estimada de doença é ligeiramente menor para os homens. Esse resultado não contradiz a maior proporção de doentes entre os homens na base, uma vez que o coeficiente é condicional aos demais preditores, ao passo que a proporção geral não o é.
+Por fim, o coeficiente do sexo foi negativo (razão de chances de 0,81; $p = 0{,}037$), indicando que, entre pacientes com os mesmos valores de exames, a chance estimada de doença é ligeiramente menor para os homens. Esse resultado não contradiz a maior proporção de doentes entre os homens na base, uma vez que o coeficiente é condicional aos demais preditores, ao passo que a proporção geral não o é \cite[p.~67]{Hosmer2005Applied}.
 
 \begin{table}[htbp]
 \centering
@@ -164,7 +164,7 @@ AG\_Ratio                   & 1,338  & 3,809 & 0,002 \\
 
 As Tabelas~\ref{tab:res_teste} e~\ref{tab:res_confusao} apresentam o desempenho dos modelos no conjunto de teste. O \textit{Random Forest} obteve a maior AUC-ROC (0,787), seguido do LightGBM (0,761), do XGBoost (0,745) e da Regressão Logística (0,736). Uma AUC-ROC de 0,79 indica que, em um par formado por um paciente doente e um saudável sorteados ao acaso, o \textit{Random Forest} atribui maior probabilidade de doença ao paciente doente em cerca de 79\% dos casos \cite{Hanley1982Meaning}.
 
-Essa ordenação é praticamente inversa à observada na validação cruzada, na qual a Regressão Logística apresentou o melhor desempenho, o que sugere que as diferenças entre os modelos são pequenas em relação à incerteza das estimativas. De fato, os intervalos de confiança das quatro AUC-ROC sobrepõem-se amplamente e apresentam amplitude de cerca de 0,18, reflexo do reduzido número de pacientes saudáveis no conjunto de teste (32).
+Essa ordenação é praticamente inversa à observada na validação cruzada, na qual a Regressão Logística apresentou o melhor desempenho, o que sugere que as diferenças entre os modelos são pequenas em relação à incerteza das estimativas. De fato, os intervalos de confiança das quatro AUC-ROC sobrepõem-se amplamente e apresentam amplitude de cerca de 0,18, reflexo do reduzido número de pacientes saudáveis no conjunto de teste (32) \cite{Hanley1982Meaning}.
 
 As demais métricas evidenciam as limitações práticas dos modelos. A acurácia, entre 0,68 e 0,73, praticamente não supera a do classificador trivial que atribui a classe ``doente'' a todos os pacientes (0,717), o que confirma sua inadequação como métrica isolada \cite{FAWCETT2006861}. Além disso, os modelos deixaram de identificar entre 19 e 25 dos 81 doentes, o que corresponde a aproximadamente um em cada quatro pacientes doentes classificado como saudável.
 
@@ -204,9 +204,9 @@ LightGBM               & 56 & 25 & 21 & 11 \\
 \label{tab:res_confusao}
 \end{table}
 
-Nenhuma das seis comparações pelo teste de DeLong foi estatisticamente significativa. A maior diferença, de 0,051 entre o \textit{Random Forest} e a Regressão Logística, apresentou valor-$p$ de 0,090, que passou a 0,541 após a correção de Bonferroni. Não há, portanto, evidência de que algum modelo apresente capacidade de discriminação superior à dos demais, e a complexidade adicional dos modelos de \textit{ensemble} não resultou em ganho comprovado em relação à Regressão Logística. Esse resultado é coerente com revisões sistemáticas que, em dados clínicos tabulares, não identificaram vantagem dos métodos de aprendizado de máquina sobre a regressão logística \cite{Christodoulou2019Systematic, Nusinovici2020Logistic}.
+Nenhuma das seis comparações pelo teste de DeLong foi estatisticamente significativa. A maior diferença, de 0,051 entre o \textit{Random Forest} e a Regressão Logística, apresentou valor-$p$ de 0,090, que passou a 0,541 após a correção de Bonferroni. Não há, portanto, evidência de que algum modelo apresente capacidade de discriminação superior à dos demais, e a complexidade adicional dos modelos de \textit{ensemble} não resultou em ganho comprovado em relação à Regressão Logística. Esse resultado é coerente com a revisão sistemática de \citeonline{Christodoulou2019Systematic} e com o estudo de coorte de \citeonline{Nusinovici2020Logistic}, que, em dados clínicos tabulares, não identificaram vantagem de desempenho dos métodos de aprendizado de máquina sobre a regressão logística.
 
-Esse resultado não deve, contudo, ser interpretado como evidência de equivalência entre os modelos. Com 81 doentes e 32 saudáveis, o conjunto de teste está abaixo do mínimo de aproximadamente 100 eventos e 100 não eventos sugerido para amostras de validação externa de modelos de predição, e diferenças de AUC-ROC entre 0,01 e 0,05, como as observadas, dificilmente seriam detectadas, uma vez que mesmo uma redução de 0,10 na AUC-ROC exigiu entre 81 e 106 eventos para ser detectada com poder de 80\% \cite{Vergouwe2005Substantial}. As curvas ROC (Figura~\ref{fig:res_roc}) cruzam-se em diversos pontos, sem que nenhum modelo apresente desempenho superior em toda a faixa de limiares.
+Esse resultado não deve, contudo, ser interpretado como evidência de equivalência entre os modelos, uma vez que a ausência de diferença estatisticamente significativa não demonstra que a diferença seja nula \cite{Altman1995Absence}. Com 81 doentes e 32 saudáveis, o conjunto de teste está abaixo do mínimo de aproximadamente 100 eventos e 100 não eventos sugerido para amostras de validação externa de modelos de predição, e diferenças de AUC-ROC entre 0,01 e 0,05, como as observadas, dificilmente seriam detectadas, uma vez que mesmo uma redução de 0,10 na AUC-ROC exigiu entre 81 e 106 eventos para ser detectada com poder de 80\% \cite{Vergouwe2005Substantial}. As curvas ROC (Figura~\ref{fig:res_roc}) cruzam-se em diversos pontos, sem que nenhum modelo apresente desempenho superior em toda a faixa de limiares.
 
 \begin{figure}[htbp]
 \centering
@@ -240,7 +240,7 @@ LightGBM               & 0,360 & 0,901 & 0,281 & 0,760 \\
 \label{tab:res_limiares}
 \end{table}
 
-As probabilidades produzidas pelos modelos também não devem ser interpretadas como riscos reais de doença. Como o SMOTE aumentou a proporção de pacientes saudáveis apresentada aos modelos durante o treinamento, as probabilidades tendem a subestimar a chance de doença: no \textit{Random Forest}, a probabilidade média prevista no conjunto de teste foi de 0,654, inferior à proporção real de doentes, de 0,717. Estudos de simulação indicam que o balanceamento por reamostragem tende a comprometer a calibração dos modelos sem melhorar sua capacidade de discriminação \cite{vandenGoorbergh2022Harm, Carriero2025Harms}. A calibração das probabilidades não foi avaliada formalmente neste trabalho.
+As probabilidades produzidas pelos modelos também não devem ser interpretadas como riscos reais de doença. Estudos de simulação indicam que o balanceamento por reamostragem leva os modelos a superestimar a probabilidade de pertencer à classe minoritária, o que compromete a calibração, sem melhorar a capacidade de discriminação \cite{vandenGoorbergh2022Harm, Carriero2025Harms}. Como, neste trabalho, a classe minoritária é a dos pacientes saudáveis, as probabilidades tendem a subestimar a chance de doença: no \textit{Random Forest}, a probabilidade média prevista no conjunto de teste foi de 0,654, inferior à proporção real de doentes, de 0,717. A calibração das probabilidades não foi avaliada formalmente neste trabalho.
 
 % =============================================================================
 \section{Avaliação Estratificada por Sexo}
@@ -276,7 +276,7 @@ LightGBM               & F & 0,780 [0,618; 0,943] & 0,706 & 0,800 & 0,294 & 1,00
 \label{tab:res_sexo}
 \end{table}
 
-Esses resultados não reproduzem a disparidade relatada por \citeonline{investigatingbiashealth}, que observaram, na mesma base, taxas de falsos negativos cerca de 20 pontos percentuais maiores entre as mulheres. A explicação mais provável é o tamanho amostral: com apenas 17 mulheres doentes no conjunto de teste, este trabalho não dispõe de poder estatístico para confirmar ou descartar diferenças dessa magnitude. Por essa razão, a ausência de disparidade observada não deve ser interpretada como evidência de equidade entre os sexos \cite{Rajkomar2018Ensuring}.
+Esses resultados não reproduzem a disparidade relatada por \citeonline{investigatingbiashealth}, que, na mesma base, observaram taxas de falsos negativos maiores entre as mulheres em todos os classificadores avaliados, com diferenças de 21 e 24 pontos percentuais no \textit{Random Forest} e na Regressão Logística, respectivamente, em média sobre 100 divisões aleatórias dos dados. A divergência pode decorrer tanto das diferenças de protocolo entre os estudos quanto do tamanho amostral: com apenas 17 mulheres doentes no conjunto de teste, cada uma delas classificada incorretamente altera em cerca de 6 pontos percentuais a taxa de falsos negativos do grupo feminino, o que torna as estimativas desse grupo pouco precisas. Por essa razão, a ausência de disparidades consistentes não deve ser interpretada como evidência de equidade entre os sexos \cite{Altman1995Absence}.
 
 % =============================================================================
 \section{Interpretabilidade com SHAP}
@@ -329,7 +329,7 @@ A comparação com as médias por classe (Tabela~\ref{tab:medias_classe}) contri
 
 Os gráficos \textit{beeswarm} (Figura~\ref{fig:res_beeswarm}) e as correlações entre o valor de cada variável e seu valor SHAP (Tabela~\ref{tab:res_direcao}) indicam efeitos no mesmo sentido nos três modelos. Valores elevados de bilirrubinas, fosfatase alcalina, aminotransferases e idade aumentam a probabilidade prevista de doença, enquanto valores elevados da razão albumina/globulina, e da albumina no \textit{Random Forest}, a reduzem.
 
-Esses sentidos são coerentes com o conhecimento clínico: a elevação das aminotransferases indica lesão hepatocelular, a elevação da fosfatase alcalina indica colestase, a bilirrubina pode elevar-se em ambas as situações, e a redução da albumina indica comprometimento da função de síntese hepática \cite{Kwo2016ACG, Trebicka2025Controversies}. Essa coerência não demonstra que os modelos tenham aprendido relações causais, mas constitui indício de que não se apoiam em padrões espúrios.
+Esses sentidos são coerentes com o conhecimento clínico: a elevação das aminotransferases indica lesão hepatocelular, a elevação da fosfatase alcalina indica colestase, a bilirrubina pode elevar-se em ambas as situações, e a redução da albumina indica comprometimento da função de síntese hepática \cite{Kwo2016ACG, Trebicka2025Controversies}. Essa coerência não demonstra que os modelos tenham aprendido relações causais, uma vez que os valores SHAP descrevem a relação entre as variáveis e as previsões do modelo, e não entre as variáveis e o desfecho \cite{Wang2024Model}; constitui, contudo, indício de que os modelos não se apoiam em padrões espúrios.
 
 \begin{figure}[htbp]
 \centering
@@ -526,7 +526,7 @@ Gender                      & 9 & 10 & 10 & 10 \\
 
 Apesar das diferenças, alguns resultados repetem-se em todos os modelos: ao menos uma das bilirrubinas e a fosfatase alcalina figuram entre as variáveis mais importantes nos três modelos de \textit{ensemble}, e o sexo ocupa as últimas posições nos quatro rankings. São esses resultados estáveis, e não a posição exata de cada variável, que podem ser afirmados com maior segurança.
 
-De modo geral, os resultados desta seção mostram que modelos com desempenho estatisticamente indistinguível podem oferecer explicações substancialmente diferentes para os mesmos dados, fenômeno descrito na literatura como efeito Rashomon \cite{Biecek2024Performance}. A seleção de um modelo exclusivamente pela métrica de desempenho implica, portanto, a escolha implícita de uma entre várias explicações possíveis, e a interpretação de um único modelo não deve ser tomada como descrição definitiva da relação entre os exames e a doença.
+De modo geral, os resultados desta seção mostram que modelos com desempenho estatisticamente indistinguível podem oferecer explicações substancialmente diferentes para os mesmos dados, fenômeno descrito na literatura como efeito Rashomon \cite{Biecek2024Performance}. A seleção de um modelo exclusivamente pela métrica de desempenho implica, portanto, a escolha implícita de uma entre várias explicações possíveis, e a interpretação de um único modelo não deve ser tomada como descrição definitiva da relação entre os exames e a doença \cite{Wang2024Model}.
 
 % =============================================================================
 \section{Síntese dos Resultados}
@@ -536,7 +536,7 @@ De modo geral, os resultados desta seção mostram que modelos com desempenho es
 Os principais resultados deste capítulo podem ser sintetizados nos seguintes pontos:
 
 \begin{enumerate}
-    \item \textit{Desempenho}: nenhum modelo de \textit{ensemble} superou a Regressão Logística de forma estatisticamente significativa; as AUC-ROC, entre 0,74 e 0,79, indicam capacidade de discriminação moderada, com intervalos de confiança amplos.
+    \item \textit{Desempenho}: nenhum modelo de \textit{ensemble} superou a Regressão Logística de forma estatisticamente significativa; as AUC-ROC, entre 0,74 e 0,79, indicam capacidade de discriminação aceitável \cite[p.~177]{Hosmer2005Applied}, com intervalos de confiança amplos.
     \item \textit{Limiar}: a exigência de 90\% de sensibilidade reduz a especificidade a valores entre 0,19 e 0,31, e, nesse regime, os modelos acrescentam pouca informação em relação ao encaminhamento de todos os pacientes para investigação.
     \item \textit{Sexo}: não foram observadas disparidades consistentes de desempenho nem de utilização das variáveis entre os sexos, mas o subgrupo feminino é pequeno demais para descartá-las.
     \item \textit{Interpretabilidade}: os efeitos estimados pelo SHAP são coerentes com o conhecimento clínico, mas a importância atribuída a cada variável depende do modelo e de seus hiperparâmetros, sobretudo entre variáveis correlacionadas.
