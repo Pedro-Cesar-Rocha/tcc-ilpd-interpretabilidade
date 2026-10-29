@@ -203,7 +203,7 @@ Para reduzir o desbalanceamento entre as classes, aplicou-se o SMOTE \cite{smote
 
 A reamostragem foi aplicada exclusivamente aos dados de treino. Durante a validação cruzada, o SMOTE foi executado dentro de cada iteração, apenas sobre a partição de treino correspondente, de modo que observações sintéticas não contaminassem a partição de validação \cite{Santos2018CrossValidation}. No ajuste final de cada modelo, foi aplicado sobre todo o conjunto de treino. O conjunto de teste não foi reamostrado e manteve a distribuição original das classes.
 
-Como a interpolação pode produzir valores intermediários para a variável binária sexo, cada observação sintética recebeu a categoria da observação de origem mais próxima, solução análoga à adotada na variante SMOTE-NC \cite{smote}.
+Como a interpolação pode produzir valores intermediários para a variável binária sexo, cada observação sintética recebeu a categoria da observação de origem mais próxima. A solução é análoga à da variante SMOTE-NC, que atribui às variáveis nominais o valor mais frequente entre os $k$ vizinhos mais próximos, em vez de interpolá-las \cite{smote}.
 
 \section{Modelos Preditivos}
 \label{sec:modelos_preditivos}
