@@ -377,7 +377,7 @@ Para cada modelo explicado, foram realizadas as seguintes análises, com o pacot
 
 Como complemento à avaliação estratificada, a importância SHAP das variáveis foi recalculada separadamente para cada sexo. A concordância entre os rankings de importância dos dois grupos foi medida pela correlação de postos de Spearman \cite{Schober2018Correlation}, de modo que valores próximos de 1 indicam que o modelo se apoia essencialmente nas mesmas variáveis para ambos os sexos.
 
-Calculou-se, ainda, a contribuição média da variável sexo para as previsões de cada grupo. Uma contribuição sistematicamente positiva para um sexo e negativa para o outro indicaria que o modelo desloca as previsões com base no sexo do paciente, independentemente dos exames laboratoriais \cite{investigatingbiashealth}.
+Calculou-se, ainda, a contribuição média da variável sexo para as previsões de cada grupo. Uma contribuição sistematicamente positiva para um sexo e negativa para o outro indicaria que o modelo desloca as previsões com base no sexo do paciente, independentemente dos exames laboratoriais, uma vez que os valores SHAP permitem verificar se o modelo depende de um atributo sensível \cite{Chen2020TrueToModel} (Seção~\ref{sec:fund_vies}).
 
 \subsection{Comparação das Importâncias entre os Modelos}
 \label{sec:comparacao_importancias}
