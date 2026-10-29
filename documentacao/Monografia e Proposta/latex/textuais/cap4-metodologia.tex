@@ -199,7 +199,7 @@ Após a imputação, todos os preditores foram padronizados pelo \textit{z-score
 \subsection{Reamostragem com SMOTE}
 \label{sec:balanceamento}
 
-Para reduzir o desbalanceamento entre as classes, aplicou-se o SMOTE \cite{smote}, com cinco vizinhos mais próximos (Seção~\ref{sec:fund_smote}). O número de observações sintéticas foi definido automaticamente pelo pacote \texttt{smotefamily} \cite{Siriseriwan2024smotefamily}.
+Para reduzir o desbalanceamento entre as classes, aplicou-se o SMOTE \cite{smote}, com cinco vizinhos mais próximos (Seção~\ref{sec:fund_smote}). O número de observações sintéticas foi definido automaticamente pelo pacote \texttt{smotefamily}: cada observação da classe minoritária dá origem a um número de observações sintéticas igual à parte inteira da razão entre a diferença de tamanho entre as classes e o tamanho da classe minoritária \cite{Siriseriwan2024smotefamily}. Como esse número é arredondado para baixo, o desbalanceamento é reduzido, mas não necessariamente eliminado.
 
 A reamostragem foi aplicada exclusivamente aos dados de treino. Durante a validação cruzada, o SMOTE foi executado dentro de cada iteração, apenas sobre a partição de treino correspondente, de modo que observações sintéticas não contaminassem a partição de validação \cite{Santos2018CrossValidation}. No ajuste final de cada modelo, foi aplicado sobre todo o conjunto de treino. O conjunto de teste não foi reamostrado e manteve a distribuição original das classes.
 
