@@ -217,7 +217,7 @@ Todos os modelos receberam os mesmos dez preditores e estimam a probabilidade de
 
 A Regressão Logística foi ajustada em sua forma usual (Equação~\ref{eq:logit}), sem penalização dos coeficientes e, portanto, sem hiperparâmetros a otimizar. Foram extraídos os coeficientes, as razões de chances ($e^{\hat{\beta}_j}$) e os valores-$p$ do teste de Wald \cite{Hosmer2005Applied}. Como os preditores foram padronizados, cada razão de chances expressa o efeito do aumento de um desvio-padrão na variável correspondente, o que permite a comparação entre os coeficientes (Seção~\ref{sec:fund_lr}).
 
-Duas ressalvas orientam a interpretação desses valores. A primeira é que a correlação entre preditores torna os coeficientes instáveis, de modo que pequenas alterações nos dados podem provocar grandes mudanças em seus valores \cite{Dormann2013Collinearity}. A segunda é que as observações sintéticas geradas pelo SMOTE não são independentes, o que tende a subestimar os erros-padrão; por isso, os valores-$p$ foram tratados como indicativos.
+Duas ressalvas orientam a interpretação desses valores. A primeira é que a correlação entre preditores torna os coeficientes instáveis, de modo que pequenas alterações nos dados podem provocar grandes mudanças em seus valores \cite{Dormann2013Collinearity}. A segunda é que as observações sintéticas geradas pelo SMOTE não são independentes, e tratá-las como observações genuínas aumenta artificialmente o tamanho amostral \cite{Lazic2020Bayesian}, o que tende a subestimar os erros-padrão e a inflar o poder dos testes \cite{ElEmam2024Evaluation}; por isso, os valores-$p$ foram tratados como indicativos.
 
 \subsection{\textit{Random Forest}}
 \label{sec:random_forest}
