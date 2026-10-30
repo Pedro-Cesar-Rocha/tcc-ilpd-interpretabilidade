@@ -64,7 +64,7 @@ Interpretação dos modelos & Valores SHAP: importância das variáveis, sentido
 \section{Compreensão e Exploração dos Dados}
 \label{sec:fund_estatistica}
 
-A Análise Exploratória de Dados (AED) reúne resumos numéricos e representações gráficas empregados para caracterizar a estrutura e a qualidade das variáveis antes da modelagem \cite{Tukey1977Exploratory}. Nessa etapa, identificam-se valores ausentes, registros duplicados, valores extremos e variáveis redundantes, achados que orientam as decisões de preparação dos dados. A AED tem caráter exclusivamente descritivo: nenhuma estatística nela calculada deve ser utilizada para transformar os dados empregados no ajuste dos modelos (Seção~\ref{sec:fund_vazamento}).
+A Análise Exploratória de Dados (AED) reúne resumos numéricos e representações gráficas empregados para caracterizar a estrutura e a qualidade das variáveis antes da modelagem \cite{Tukey1977Exploratory}. Nessa etapa, identificam-se valores ausentes, registros duplicados, valores extremos e variáveis redundantes, achados que orientam as decisões de preparação dos dados. A AED tem caráter descritivo: nenhum parâmetro nela estimado, como a média ou a mediana de uma variável, deve ser utilizado para transformar os dados empregados no ajuste dos modelos (Seção~\ref{sec:fund_vazamento}).
 
 \subsection{Domínio do Problema: Doença Hepática e Marcadores Laboratoriais}
 \label{sec:fund_figado}
@@ -104,7 +104,7 @@ Quando diversos testes são realizados sobre os mesmos dados, aumenta a probabil
 \section{Preparação dos Dados}
 \label{sec:fund_preparacao}
 
-A preparação dos dados converte os dados brutos em uma representação adequada aos algoritmos e pode influenciar o resultado tanto quanto a escolha do modelo \cite{Kapoor2023Leakage}. Ela compreende o tratamento de valores ausentes e de registros duplicados, a transformação da escala das variáveis e o balanceamento das classes, sempre de modo a impedir que informação do conjunto de teste seja utilizada no treinamento.
+A preparação dos dados converte os dados brutos em uma representação adequada aos algoritmos e pode alterar as conclusões de uma comparação entre modelos: em um estudo de caso sobre a predição de guerras civis, a vantagem expressiva dos modelos de aprendizado de máquina sobre os modelos de regressão, relatada por diversos trabalhos, deixou de existir após a correção do vazamento de dados \cite{Kapoor2023Leakage} (Seção~\ref{sec:fund_vazamento}). Ela compreende o tratamento de valores ausentes e de registros duplicados, a transformação da escala das variáveis e o balanceamento das classes, sempre de modo a impedir que informação do conjunto de teste seja utilizada no treinamento.
 
 \subsection{Valores Ausentes, Registros Duplicados e Vazamento de Dados}
 \label{sec:fund_ausentes}
