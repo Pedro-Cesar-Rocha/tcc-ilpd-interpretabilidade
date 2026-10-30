@@ -254,6 +254,7 @@ Essas comparações devem, contudo, ser interpretadas como indicativas. As medid
 \begin{table}[htbp]
 \centering
 \small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{llccccc}
 \hline
 \textbf{Modelo} & \textbf{Versão} & \textbf{AUC-ROC [IC 95\%]} & \textbf{Prob. média} & \textbf{Intercepto} & \textbf{Inclinação} & \textbf{Brier} \\
@@ -291,6 +292,8 @@ Sob o protocolo adotado neste trabalho, a acurácia média nas 20 divisões vari
 
 \begin{table}[htbp]
 \centering
+\small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccccc}
 \hline
  & \multicolumn{2}{c}{\textbf{Correto}} & \multicolumn{2}{c}{\textbf{Com vazamento}} & \multicolumn{2}{c}{\textbf{Vazamento e duplicatas}} \\
@@ -597,13 +600,10 @@ Direct\_Bilirubin           & 9 & 2  & 2  & 5  & 6 \\
 Albumin                     & 9 & 8  & 8  & 1  & 1 \\
 Gender                      & 9 & 10 & 10 & 10 & 10 \\
 \hline
-\multicolumn{6}{l}{\footnotesize XGB: XGBoost; LGB: LightGBM; RF: \textit{Random Forest}; RL: Regressão Logística. Empates recebem o} \\
-\multicolumn{6}{l}{\footnotesize posto médio. Spearman entre os rankings SHAP [IC 95\% por \textit{bootstrap}]: XGB--LGB $= 0{,}362$ [0,325; 0,460];} \\
-\multicolumn{6}{l}{\footnotesize XGB--RF $= 0{,}362$ [0,288; 0,472]; LGB--RF $= 0{,}964$ [0,915; 1,000]; XGB--RL $= -0{,}190$ [$-0{,}276$; $-0{,}055$];} \\
-\multicolumn{6}{l}{\footnotesize LGB--RL $= -0{,}224$ [$-0{,}309$; $-0{,}139$]; RF--RL $= -0{,}152$ [$-0{,}248$; $-0{,}042$].} \\
 \end{tabular}
 \caption{Posição de cada variável nos rankings de importância SHAP dos quatro modelos e no ranking pelo valor absoluto dos coeficientes da Regressão Logística (1 = mais importante).}
 \label{tab:res_rankings}
+\par\vspace{2pt}{\footnotesize XGB: XGBoost; LGB: LightGBM; RF: \textit{Random Forest}; RL: Regressão Logística. Empates recebem o posto médio. Spearman entre os rankings SHAP [IC 95\% por \textit{bootstrap}]: XGB--LGB $= 0{,}362$ [0,325; 0,460]; XGB--RF $= 0{,}362$ [0,288; 0,472]; LGB--RF $= 0{,}964$ [0,915; 1,000]; XGB--RL $= -0{,}190$ [$-0{,}276$; $-0{,}055$]; LGB--RL $= -0{,}224$ [$-0{,}309$; $-0{,}139$]; RF--RL $= -0{,}152$ [$-0{,}248$; $-0{,}042$].}
 \end{table}
 
 Apesar das diferenças, alguns resultados repetem-se em todos os modelos: ao menos uma das bilirrubinas e a fosfatase alcalina figuram entre as variáveis mais importantes nos três modelos de \textit{ensemble}, e o sexo ocupa as últimas posições nos quatro rankings. São esses resultados estáveis, e não a posição exata de cada variável, que podem ser afirmados com maior segurança.
