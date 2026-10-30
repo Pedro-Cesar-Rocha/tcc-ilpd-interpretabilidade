@@ -175,7 +175,7 @@ p_cal <- ggplot(cal_df, aes(Prevista, Observada, colour = Versao, shape = Versao
   facet_wrap(~Modelo, ncol = 2) +
   coord_equal(xlim = c(0, 1), ylim = c(0, 1)) +
   scale_x_continuous(breaks = seq(0, 1, 0.25)) + scale_y_continuous(breaks = seq(0, 1, 0.25)) +
-  labs(x = "Probabilidade prevista (média do quintil)", y = "Proporção observada de doentes",
+  labs(x = "Probabilidade prevista (m\u00e9dia do quintil)", y = "Propor\u00e7\u00e3o observada de doentes",
        colour = NULL, shape = NULL) +
   tema_tcc()
 salvar_plot(p_cal, "plots/calibracao_com_sem_smote.png", width = 13, height = 13)
@@ -309,7 +309,7 @@ salvar_csv(maior_auc, "results/simulacao_maior_auc_por_divisao.csv")
 
 p_sim <- sim_df %>%
   mutate(Protocolo = factor(Protocolo, levels = protocolos,
-                            labels = c("Correto", "Pré-processamento e\nSMOTE antes da divisão",
+                            labels = c("Correto", "Pr\u00e9-processamento e\nSMOTE antes da divis\u00e3o",
                                        "Idem, com\nduplicatas mantidas")),
          Modelo = rotulo_modelo(Modelo)) %>%
   ggplot(aes(Acuracia, Protocolo)) +
@@ -318,7 +318,7 @@ p_sim <- sim_df %>%
   geom_point(position = position_jitter(height = 0.12, width = 0, seed = PIPELINE_SEED),
              size = 0.9, alpha = 0.6) +
   facet_wrap(~Modelo, ncol = 2) +
-  labs(x = sprintf("Acurácia no conjunto de teste (%d divisões)", N_REP), y = NULL) +
+  labs(x = sprintf("Acur\u00e1cia no conjunto de teste (%d divis\u00f5es)", N_REP), y = NULL) +
   tema_tcc()
 salvar_plot(p_sim, "plots/simulacao_vazamento.png", width = 16, height = 10)
 

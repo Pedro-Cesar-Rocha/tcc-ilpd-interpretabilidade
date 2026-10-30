@@ -27,7 +27,7 @@ Diversas etapas envolvem procedimentos aleatórios, como a divisão entre treino
 \node[itens, below=0.15cm of a, anchor=north] {\textbullet~Caracterização e qualidade da base\\ \textbullet~Estatísticas e assimetria\\ \textbullet~Comparação entre classes\\ \textbullet~Correlação};
 \node[itens, below=0.15cm of b, anchor=north] {\textbullet~Remoção de duplicatas\\ \textbullet~Transformação logarítmica\\ \textbullet~Divisão treino/teste\\ \textbullet~Imputação\\ \textbullet~Padronização\\ \textbullet~SMOTE (só no treino)};
 \node[itens, below=0.15cm of c, anchor=north] {\textbullet~Regressão Logística\\ \textbullet~\textit{Random Forest}\\ \textbullet~XGBoost\\ \textbullet~LightGBM};
-\node[itens, below=0.15cm of d, anchor=north] {\textbullet~Validação cruzada repetida\\ \textbullet~Busca aleatória de hiperparâmetros\\ \textbullet~Seleção pela AUC-ROC\\ \textbullet~Avaliação no teste e limiares\\ \textbullet~Comparação entre modelos};
+\node[itens, below=0.15cm of d, anchor=north] {\textbullet~Validação cruzada repetida\\ \textbullet~Busca aleatória de hiperparâmetros\\ \textbullet~Seleção pela AUC-ROC\\ \textbullet~Avaliação no teste e limiares\\ \textbullet~Comparação entre modelos\\ \textbullet~Análises de sensibilidade};
 \node[itens, below=0.15cm of e, anchor=north] {\textbullet~SHAP (TreeSHAP e Monte Carlo)\\ \textbullet~Importância global e local\\ \textbullet~Auditoria por sexo\\ \textbullet~Comparação de rankings};
 \draw[seta] (a) -- (b);
 \draw[seta] (b) -- (c);
@@ -52,8 +52,8 @@ A Tabela~\ref{tab:fund_kdd} apresenta a correspondência entre cada etapa do pro
 Compreensão e exploração dos dados & Escolha da base ILPD; verificação de qualidade, valores ausentes e duplicatas; estatísticas descritivas, assimetria, comparação entre doentes e saudáveis e correlação entre os exames. \\[0.1cm]
 Preparação dos dados & Remoção de duplicatas; transformação logarítmica dos exames assimétricos; divisão em treino e teste; imputação pela mediana; padronização; balanceamento com SMOTE apenas no treino. \\[0.1cm]
 Modelagem & Treinamento da Regressão Logística, do \textit{Random Forest}, do XGBoost e do LightGBM. \\[0.1cm]
-Treinamento, validação e avaliação & Validação cruzada repetida; busca aleatória de hiperparâmetros; avaliação no conjunto de teste com matriz de confusão, AUC e teste de DeLong; limiar clínico; avaliação por sexo. \\[0.1cm]
-Interpretação dos modelos & Valores SHAP: importância das variáveis, sentido e forma dos efeitos, explicação de pacientes individuais, auditoria por sexo e comparação entre modelos. \\
+Treinamento, validação e avaliação & Validação cruzada repetida; busca aleatória de hiperparâmetros; avaliação no conjunto de teste com matriz de confusão, AUC e teste de DeLong; limiar clínico; avaliação por sexo; análises de sensibilidade ao SMOTE, com avaliação da calibração, e ao protocolo de avaliação. \\[0.1cm]
+Interpretação dos modelos & Valores SHAP: importância das variáveis, sentido e forma dos efeitos, explicação de pacientes individuais, auditoria por sexo e comparação entre modelos, com intervalos de confiança por \textit{bootstrap}. \\
 \hline
 \end{tabular}
 \caption{Correspondência entre as etapas do processo de descoberta de conhecimento e os procedimentos deste trabalho.}
@@ -94,12 +94,14 @@ O coeficiente de correlação de Pearson ($r$) mede o grau de associação linea
 
 Quando preditores são fortemente correlacionados entre si, ocorre multicolinearidade: as variáveis carregam informação semelhante, o que afeta principalmente a interpretação dos modelos, e não sua capacidade preditiva \cite{Strobl2008Conditional, Dormann2013Collinearity}. É o que ocorre com as bilirrubinas total e direta, cuja variação conjunta impede que o modelo atribua a cada uma, isoladamente, sua contribuição para a previsão.
 
-\subsection{Testes de Hipótese e Comparações Múltiplas}
+\subsection{Testes de Hipótese, Comparações Múltiplas e \textit{Bootstrap}}
 \label{sec:fund_bonferroni}
 
 Um teste de hipótese avalia se os dados fornecem evidência contra uma hipótese nula, que em geral estabelece a ausência de diferença ou de efeito. O valor-$p$ corresponde à probabilidade de se observar um resultado ao menos tão extremo quanto o obtido, supondo verdadeira a hipótese nula. Rejeita-se a hipótese nula quando o valor-$p$ é inferior ao nível de significância adotado, convencionalmente 0,05 \cite{Hastie2009Elements}. Neste trabalho, testes de hipótese são empregados na avaliação dos coeficientes da Regressão Logística e na comparação do desempenho dos modelos.
 
 Quando diversos testes são realizados sobre os mesmos dados, aumenta a probabilidade de que algum resultado seja considerado significativo apenas por acaso \cite{Hastie2009Elements}. A correção de Bonferroni controla esse efeito dividindo o nível de significância pelo número de comparações realizadas \cite{Demsar2006Statistical}, o que equivale a multiplicar cada valor-$p$ por esse número, com limite superior igual a 1. Trata-se de uma correção conservadora, que reduz a ocorrência de falsos positivos à custa de menor capacidade de detectar diferenças reais \cite{Demsar2006Statistical}.
+
+Quando a distribuição de uma estatística não pode ser obtida analiticamente, sua precisão pode ser avaliada pelo \textit{bootstrap}: sorteiam-se, com reposição, $B$ amostras do mesmo tamanho da amostra original, a estatística é recalculada em cada uma delas, e a variabilidade dos $B$ valores obtidos expressa a incerteza da estimativa \cite{Hastie2009Elements}. Um intervalo de confiança de 95\% pode ser obtido pelos percentis de 2,5\% e 97,5\% desses valores \cite{Hastie2009Elements}.
 
 \section{Preparação dos Dados}
 \label{sec:fund_preparacao}
@@ -296,6 +298,13 @@ Por ser estimada a partir de uma amostra, a AUC-ROC está sujeita a incerteza, e
 O limiar de 0,5 minimiza o custo esperado dos erros apenas quando as probabilidades previstas são bem calibradas, isto é, correspondem às frequências observadas, e quando os dois tipos de erro têm o mesmo custo \cite{Elkan2001Foundations}. Na triagem clínica, avaliação inicial destinada a identificar os pacientes que necessitam de investigação adicional, os custos dos dois tipos de erro são, em geral, distintos: o falso negativo faz com que pacientes doentes deixem de ser identificados, ao passo que o falso positivo conduz à realização de exames diagnósticos subsequentes \cite{Habibzadeh2016Determining}. Nesse contexto, justifica-se a adoção de limiares inferiores a 0,5, que aumentam a sensibilidade à custa da especificidade \cite{Habibzadeh2016Determining}.
 
 Uma estratégia para priorizar a sensibilidade consiste em fixar uma meta mínima, como 90\%, e selecionar o maior limiar que a satisfaz, preservando a maior especificidade possível \cite{Habibzadeh2016Determining}. Essa escolha deve ser realizada em dados distintos daqueles utilizados na avaliação, pois o ajuste do limiar nas próprias previsões do conjunto de teste produziria estimativas otimistas \cite{Leeflang2008Bias}. A escolha a partir das previsões fora da partição da validação cruzada (Seção~\ref{sec:fund_cv}) preserva o conjunto de teste como estimativa independente.
+
+\subsection{Calibração}
+\label{sec:fund_calibracao}
+
+A calibração refere-se à confiabilidade das probabilidades previstas \cite{vandenGoorbergh2022Harm}: em um modelo bem calibrado, as probabilidades correspondem às proporções observadas do desfecho, e a curva de calibração, que relaciona umas às outras, acompanha a diagonal \cite{Carriero2025Harms}. A calibração é resumida por dois coeficientes, obtidos por regressão logística no conjunto de avaliação. O intercepto de calibração é o intercepto $a$ do modelo $\mathrm{logit}\,P(Y = 1) = a + \mathrm{LP}$, em que LP é o logito da probabilidade prevista, com coeficiente fixado em 1; valores negativos indicam que as probabilidades são, em média, superestimadas, e positivos, que são subestimadas. A inclinação de calibração é o coeficiente $b$ do modelo $\mathrm{logit}\,P(Y = 1) = a' + b\,\mathrm{LP}$; valores inferiores a 1 indicam probabilidades extremas demais, isto é, próximas de 0 ou de 1, e superiores a 1, probabilidades excessivamente concentradas em torno da proporção de eventos \cite{vandenGoorbergh2022Harm}. A calibração ideal corresponde a intercepto 0 e inclinação 1 \cite{Carriero2025Harms}.
+
+O escore de Brier, média dos quadrados das diferenças entre as probabilidades previstas e os desfechos observados, reflete simultaneamente a discriminação e a calibração e é igual a zero em um modelo perfeito \cite{Carriero2025Harms}.
 
 \section{Interpretabilidade de Modelos}
 \label{sec:fund_interpretabilidade}
