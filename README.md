@@ -18,7 +18,7 @@ Obs.: o `xgboost` precisa ficar na versão 1.7.8.1 (as versões 2.x não funcion
 
 ## Pastas e scripts
 
-- `0.InstalarPacotes.R` a `6.SHAP.R`: as etapas, na ordem (pacotes, carregamento e análise exploratória, pré-processamento, SMOTE, treino dos modelos, avaliação e SHAP)
+- `0.InstalarPacotes.R` a `7.Sensibilidade.R`: as etapas, na ordem (pacotes, carregamento e análise exploratória, pré-processamento, SMOTE, treino dos modelos, avaliação, SHAP e análises de sensibilidade)
 - `UtilsPipeline.R`: funções usadas por vários scripts
 - `data/`: a base original e os dados intermediários
 - `models/`, `results/`, `plots/`, `logs/`: saídas geradas pelo código

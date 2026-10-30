@@ -3,15 +3,27 @@
 # Explicabilidade com valores SHAP para os tres modelos de caixa-preta:
 #   - XGBoost  : TreeSHAP exato (predcontrib nativo, escala log-odds)
 #   - LightGBM : TreeSHAP exato (predcontrib nativo, escala log-odds)
-#   - Random Forest : SHAP amostral (fastshap, Monte Carlo, escala de probabilidade)
+#   - Random Forest : SHAP amostral (fastshap, Monte Carlo, escala de probabilidade),
+#                     com ajuste da soma (adjust = TRUE) para que as contribuicoes
+#                     somem a diferenca entre a previsao e o valor base
 # Para cada um:
 #   - importancia global (bar) e distribuicao dos efeitos (beeswarm)
 #   - grafico de dependencia da variavel mais importante
 #   - explicacao local (waterfall) do verdadeiro positivo de maior confianca e
 #     do falso negativo de pior erro
 #   - importancia SHAP estratificada por sexo (auditoria de vies)
-# Ao final, compara quatro rankings de importancia: SHAP do XGBoost, do LightGBM
-# e do Random Forest e |coeficiente padronizado| da Regressao Logistica.
+# Regressao Logistica: valores SHAP exatos do modelo linear, na escala do
+# logaritmo da chance: phi_j = beta_j * (x_j - media de x_j no treino).
+# Ao final:
+#   - compara quatro rankings de importancia SHAP (XGBoost, LightGBM, Random
+#     Forest e Regressao Logistica) pela correlacao de Spearman; o ranking pelo
+#     |coeficiente padronizado| da Regressao Logistica e mantido como referencia;
+#   - estima intervalos de confianca de 95% (bootstrap dos pacientes de teste)
+#     para as correlacoes entre rankings e a frequencia de cada variavel entre
+#     as tres mais importantes;
+#   - repete a comparacao com o MESMO metodo (Monte Carlo, escala de
+#     probabilidade) nos quatro modelos, para separar o efeito do algoritmo do
+#     efeito do metodo de estimacao.
 # Postos: calculados a partir dos valores SEM arredondar; empates recebem o
 # posto medio (rank com ties.method = "average").
 # =============================================================================
@@ -96,12 +108,24 @@ if (!requireNamespace("fastshap", quietly = TRUE)) {
       sv <- shapviz(modelo$finalModel$booster, X_pred = as.matrix(X_teste), X = X_teste)
       list(sv = sv, escala = "log-odds")
     } else {
-      log_info("Metodo: SHAP amostral (fastshap, Monte Carlo, nsim = 100) - escala de probabilidade.")
+      log_info("Metodo: SHAP amostral (fastshap, Monte Carlo, nsim = 100, adjust = TRUE) - escala de probabilidade.")
       set.seed(PIPELINE_SEED)
-      shap_values <- explain(object = modelo, X = X_teste, pred_wrapper = pfun, nsim = 100)
+      # adjust = TRUE: a diferenca entre f(x) - valor base e a soma das estimativas
+      # e redistribuida entre as variaveis, proporcionalmente a variancia de cada
+      # estimativa, de modo que a decomposicao aditiva (Eq. 2.5) seja exata.
+      shap_values <- explain(object = modelo, X = X_teste, pred_wrapper = pfun, nsim = 100,
+                             adjust = TRUE)
       sv <- shapviz(shap_values, X = X_teste, baseline = mean(pfun(modelo, X_teste)))
       list(sv = sv, escala = "probabilidade")
     }
+  }
+
+  # Verificacao da decomposicao aditiva: valor base + soma dos SHAP = previsao
+  # (na escala de cada modelo). Diferencas ~0 confirmam a eficiencia (2.6.1).
+  verificar_aditividade <- function(nome, sv, modelo) {
+    soma <- get_baseline(sv) + rowSums(get_shap_values(sv))
+    prev <- if (nome == "Random Forest") pfun(modelo, X_teste) else qlogis(pmin(pmax(pfun(modelo, X_teste), 1e-12), 1 - 1e-12))
+    log_info("Aditividade (%s): maior |valor base + soma SHAP - previsao| = %.2e", nome, max(abs(soma - prev)))
   }
 
   # --- Explicacao completa de um modelo ---------------------------------------
@@ -119,6 +143,7 @@ if (!requireNamespace("fastshap", quietly = TRUE)) {
     S   <- get_shap_values(sv)
     timer_end(ti, sprintf("Calculo SHAP (%s)", nome))
     log_info("Valor base (media das previsoes na escala %s): %.4f", res$escala, get_baseline(sv))
+    verificar_aditividade(nome, sv, modelo)
     # Rotulo da escala dos valores SHAP nos eixos dos graficos.
     esc <- if (res$escala == "log-odds") "log da chance" else "probabilidade"
 
@@ -246,17 +271,53 @@ if (!requireNamespace("fastshap", quietly = TRUE)) {
     salvar_plot(p_bee_sexo, sprintf("plots/shap_gender_por_sexo_%s.png", slug), width = 10.5, height = 7.5)
 
     # Importancia sem arredondar (postos calculados depois, com posto medio nos empates)
-    tibble(Variavel = names(imp), Imp = as.numeric(imp)) %>%
-      mutate(Imp = ifelse(Imp < 1e-12, 0, Imp)) %>%
-      rename_with(~paste0(.x, "_SHAP_", slug), Imp)
+    # e matriz de valores SHAP (usada no bootstrap e na comparacao entre metodos).
+    list(imp = tibble(Variavel = names(imp), Imp = as.numeric(imp)) %>%
+           mutate(Imp = ifelse(Imp < 1e-12, 0, Imp)) %>%
+           rename_with(~paste0(.x, "_SHAP_", slug), Imp),
+         S = S[, colnames(X_teste), drop = FALSE])
   }
 
-  importancias <- map(a_explicar, explicar)
-  names(importancias) <- a_explicar
+  explicacoes  <- map(a_explicar, explicar)
+  names(explicacoes) <- a_explicar
+  importancias <- map(explicacoes, "imp")
+  S_lista      <- map(explicacoes, "S")
+  names(S_lista) <- slugs[a_explicar]
+
+  # --- Regressao Logistica: valores SHAP exatos do modelo linear --------------
+  # [Fundamentação Teórica - 2.6.2 SHAP (sec:fund_shap)] para um modelo linear, o valor SHAP
+  #   de cada variavel e exato: phi_j = beta_j * (x_j - E[x_j]) (Lundberg e Lee, 2017),
+  #   na escala do logaritmo da chance, a mesma do XGBoost e do LightGBM.
+  # [Metodologia - 3.7.1 Modelos Explicados (sec:modelos_explicados)] referencia: o conjunto de
+  #   treino original (sem SMOTE), cujas medias sao zero apos a padronizacao.
+  log_subsection("SHAP - Regressao Logistica (exato, modelo linear)")
+  modelo_lr <- readRDS("models/modelo_lr.rds")
+  beta      <- coef(modelo_lr$finalModel)
+  X_ref_lr  <- readRDS("data/df_proc.rds") %>% select(-Diagnostico)
+  vars      <- colnames(X_teste)
+  stopifnot(all(vars %in% names(beta)), all(vars %in% colnames(X_ref_lr)))
+  medias_lr <- colMeans(X_ref_lr[, vars])
+  S_lr <- sweep(as.matrix(X_teste[, vars]), 2, medias_lr) %*% diag(beta[vars])
+  colnames(S_lr) <- vars
+  base_lr <- unname(beta["(Intercept)"] + sum(beta[vars] * medias_lr))
+  soma_lr <- base_lr + rowSums(S_lr)
+  prev_lr <- qlogis(pmin(pmax(pfun(modelo_lr, X_teste), 1e-12), 1 - 1e-12))
+  log_info("Valor base (log da chance): %.4f | aditividade: maior diferenca = %.2e", base_lr, max(abs(soma_lr - prev_lr)))
+  imp_lr <- colMeans(abs(S_lr))
+  imp_lr_df <- data.frame(Variavel = names(imp_lr), Importancia_SHAP = round(imp_lr, 4), row.names = NULL) %>%
+    arrange(desc(Importancia_SHAP)) %>%
+    mutate(Percentual = round(100 * Importancia_SHAP / sum(Importancia_SHAP), 1),
+           Acumulado  = cumsum(Percentual))
+  log_info("Importancia global (media de |SHAP|):")
+  log_table(imp_lr_df, digits = 4)
+  salvar_csv(imp_lr_df, "results/shap_importancia_lr.csv")
+  S_lista[["lr"]] <- S_lr
+  importancias[["Regressao Logistica"]] <- tibble(Variavel = names(imp_lr), Imp_SHAP_lr = as.numeric(imp_lr))
 
   # --- Comparacao dos rankings de importancia entre modelos -------------------
   # [Metodologia - 3.7.4 Comparacao das Importancias entre os Modelos (sec:comparacao_importancias)]
-  #   quatro rankings (SHAP XGB, SHAP LGB, SHAP RF, |coef| RL) e correlacao de Spearman.
+  #   quatro rankings de importancia SHAP (XGB, LGB, RF e RL) e correlacao de Spearman;
+  #   o ranking pelo |coeficiente padronizado| da RL e mantido como referencia.
   # [Fundamentação Teórica - 2.6.3 Estimacao dos Valores SHAP e Efeito da Correlacao (sec:fund_dependencia)]
   #   a correlacao entre variaveis afeta cada medida de importancia de modo distinto:
   #   SHAP e coeficientes da Regressao Logistica (2.4.1).
@@ -264,7 +325,7 @@ if (!requireNamespace("fastshap", quietly = TRUE)) {
   #   recebem o posto medio.
   log_subsection("Comparacao dos rankings de importancia entre modelos")
   comp <- reduce(importancias, full_join, by = "Variavel")
-  # Regressao logistica: ranking pelo |coeficiente padronizado| (baseline interpretavel).
+  # Regressao logistica: ranking pelo |coeficiente padronizado| (referencia).
   # Os coeficientes vem do CSV da etapa 4, ja arredondados a 4 casas (sem empates).
   coef_lr <- read.csv("results/coeficientes_regressao_logistica.csv") %>%
     filter(Variavel != "(Intercept)") %>%
@@ -277,19 +338,111 @@ if (!requireNamespace("fastshap", quietly = TRUE)) {
     x <- comp[[col]]
     x[is.na(x)] <- 0
     comp[[col]] <- x
-    nome_rank <- if (col == "Coef_abs_lr") "Rank_lr" else sub("^Imp_", "Rank_", col)
+    nome_rank <- if (col == "Coef_abs_lr") "Rank_coef_lr" else sub("^Imp_", "Rank_", col)
     comp[[nome_rank]] <- rank(-x, ties.method = "average")
   }
   comp <- comp %>% arrange(Rank_SHAP_xgb, desc(Imp_SHAP_xgb))
   log_table(comp)
+  log_info("Regressao Logistica: Spearman entre o ranking SHAP e o ranking por |coeficiente| = %.3f",
+           cor(comp$Rank_SHAP_lr, comp$Rank_coef_lr, method = "spearman"))
 
-  ranks <- comp %>% select(starts_with("Rank_")) %>% as.matrix()
+  ordem_rank <- c("Rank_SHAP_xgb", "Rank_SHAP_lgb", "Rank_SHAP_rf", "Rank_SHAP_lr")
+  ranks <- comp %>% select(all_of(ordem_rank)) %>% as.matrix()
   rho   <- round(cor(ranks, method = "spearman"), 3)
   log_info("Concordancia entre rankings (correlacao de Spearman):")
   log_table(rho, digits = 3)
   salvar_csv(comp %>% mutate(across(c(starts_with("Imp_"), Coef_abs_lr), ~round(.x, 4))),
              "results/comparacao_importancia_modelos.csv")
   salvar_csv(as.data.frame(rho) %>% rownames_to_column("Ranking"), "results/concordancia_rankings_spearman.csv")
+
+  # --- Incerteza dos rankings: bootstrap dos pacientes de teste ----------------
+  # [Metodologia - 3.7.4 (sec:comparacao_importancias)] os 113 pacientes sao reamostrados
+  #   com reposicao (B = 1000); em cada reamostra, recalculam-se a importancia SHAP
+  #   de cada modelo, os postos e as correlacoes de Spearman entre os pares. Os
+  #   modelos e os valores SHAP de cada paciente sao mantidos fixos, de modo que o
+  #   intervalo reflete a variabilidade decorrente da amostra de pacientes explicada.
+  log_subsection("Bootstrap dos rankings de importancia (B = 1000, IC 95% percentil)")
+  B_BOOT  <- 1000
+  modelos_slug <- c("xgb", "lgb", "rf", "lr")
+  postos_de <- function(S, idx) {
+    imp <- colMeans(abs(S[idx, vars, drop = FALSE]))
+    imp[imp < 1e-12] <- 0
+    rank(-imp, ties.method = "average")
+  }
+  pares_slug <- combn(modelos_slug, 2, simplify = FALSE)
+  set.seed(PIPELINE_SEED)
+  n_teste <- nrow(X_teste)
+  rho_boot <- matrix(NA_real_, nrow = B_BOOT, ncol = length(pares_slug),
+                     dimnames = list(NULL, map_chr(pares_slug, paste, collapse = "_")))
+  top3 <- setNames(lapply(modelos_slug, function(m) setNames(numeric(length(vars)), vars)), modelos_slug)
+  for (b in seq_len(B_BOOT)) {
+    idx <- sample(n_teste, n_teste, replace = TRUE)
+    postos <- lapply(S_lista[modelos_slug], postos_de, idx = idx)
+    for (k in seq_along(pares_slug)) {
+      p <- pares_slug[[k]]
+      rho_boot[b, k] <- suppressWarnings(cor(postos[[p[1]]], postos[[p[2]]], method = "spearman"))
+    }
+    for (m in modelos_slug) top3[[m]] <- top3[[m]] + (postos[[m]] <= 3)
+  }
+  ic_rho <- map_dfr(seq_along(pares_slug), function(k) {
+    p <- pares_slug[[k]]
+    data.frame(Modelo_A = p[1], Modelo_B = p[2],
+               Spearman = round(cor(comp[[paste0("Rank_SHAP_", p[1])]], comp[[paste0("Rank_SHAP_", p[2])]],
+                                    method = "spearman"), 3),
+               IC_inf = round(unname(quantile(rho_boot[, k], 0.025, na.rm = TRUE)), 3),
+               IC_sup = round(unname(quantile(rho_boot[, k], 0.975, na.rm = TRUE)), 3))
+  })
+  log_info("Correlacao de Spearman entre rankings, com IC 95%% (bootstrap percentil):")
+  log_table(ic_rho, digits = 3)
+  salvar_csv(ic_rho, "results/concordancia_rankings_bootstrap.csv")
+  top3_df <- map_dfr(modelos_slug, function(m)
+    data.frame(Modelo = m, Variavel = vars, Freq_top3 = round(top3[[m]] / B_BOOT, 3), row.names = NULL)) %>%
+    pivot_wider(names_from = Modelo, values_from = Freq_top3, names_prefix = "Top3_") %>%
+    arrange(desc(Top3_xgb + Top3_lgb + Top3_rf))
+  log_info("Frequencia, nas reamostras, com que cada variavel ficou entre as tres mais importantes:")
+  log_table(top3_df, digits = 3)
+  salvar_csv(top3_df, "results/estabilidade_top3_bootstrap.csv")
+
+  # --- Mesmo metodo de estimacao nos quatro modelos ---------------------------
+  # [Fundamentação Teórica - 2.6.3 (sec:fund_estimacao)] o TreeSHAP dependente do caminho aproxima
+  #   a abordagem condicional e o Monte Carlo corresponde a marginal. Para separar o
+  #   efeito do algoritmo do efeito do metodo, os valores SHAP do XGBoost, do
+  #   LightGBM e da Regressao Logistica sao reestimados pelo mesmo Monte Carlo do
+  #   Random Forest (fastshap, nsim = 100, adjust = TRUE, escala de probabilidade,
+  #   pacientes de teste como referencia), e os rankings sao comparados de novo.
+  # [Metodologia - 3.7.4 (sec:comparacao_importancias)] analise de sensibilidade ao metodo.
+  log_subsection("Sensibilidade ao metodo: Monte Carlo (marginal) nos quatro modelos")
+  arquivos_mc <- c(xgb = "models/modelo_xgb.rds", lgb = "models/modelo_lgb.rds", lr = "models/modelo_lr.rds")
+  imp_mc <- list(rf = colMeans(abs(S_lista[["rf"]])))
+  for (m in names(arquivos_mc)) {
+    ti  <- timer_start()
+    mod <- readRDS(arquivos_mc[[m]])
+    set.seed(PIPELINE_SEED)
+    S_mc <- explain(object = mod, X = X_teste, pred_wrapper = pfun, nsim = 100, adjust = TRUE)
+    S_mc <- as.matrix(S_mc)[, vars, drop = FALSE]
+    imp_mc[[m]] <- colMeans(abs(S_mc))
+    timer_end(ti, sprintf("Monte Carlo (%s)", m))
+  }
+  comp_mc <- map_dfr(modelos_slug, function(m)
+    data.frame(Modelo = m, Variavel = vars, Imp = as.numeric(imp_mc[[m]][vars]), row.names = NULL)) %>%
+    group_by(Modelo) %>%
+    mutate(Imp = ifelse(Imp < 1e-12, 0, Imp), Rank = rank(-Imp, ties.method = "average")) %>%
+    ungroup()
+  ranks_mc <- comp_mc %>% select(Modelo, Variavel, Rank) %>%
+    pivot_wider(names_from = Modelo, values_from = Rank, names_prefix = "Rank_MC_")
+  rho_mc <- round(cor(as.matrix(ranks_mc[, paste0("Rank_MC_", modelos_slug)]), method = "spearman"), 3)
+  log_info("Postos com o mesmo metodo (Monte Carlo, escala de probabilidade):")
+  log_table(ranks_mc %>% arrange(Rank_MC_rf))
+  log_info("Concordancia entre rankings com o mesmo metodo (Spearman):")
+  log_table(rho_mc, digits = 3)
+  rho_metodo <- map_dbl(c("xgb", "lgb", "lr"), function(m)
+    cor(comp[[paste0("Rank_SHAP_", m)]][match(ranks_mc$Variavel, comp$Variavel)], ranks_mc[[paste0("Rank_MC_", m)]],
+        method = "spearman"))
+  log_info("Spearman entre o ranking original e o ranking por Monte Carlo: XGB = %.3f | LGB = %.3f | RL = %.3f",
+           rho_metodo[1], rho_metodo[2], rho_metodo[3])
+  salvar_csv(comp_mc %>% mutate(Imp = round(Imp, 4)), "results/comparacao_importancia_mesmo_metodo.csv")
+  salvar_csv(as.data.frame(rho_mc) %>% rownames_to_column("Ranking"),
+             "results/concordancia_rankings_mesmo_metodo.csv")
 
   log_subsection("Como ler os resultados")
   log_info("shap_importancia_<m>.png          : quais variaveis mais pesam nas decisoes do modelo <m>, em media.")

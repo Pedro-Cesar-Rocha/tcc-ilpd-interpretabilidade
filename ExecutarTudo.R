@@ -14,6 +14,7 @@
 #   4.Modelos.R             -> Etapa 3, 2.4 Modelagem; Etapa 4, 2.5.1 e 2.5.2
 #   5.Avaliacao.R           -> Etapa 4, 2.5.3 a 2.5.5; e 2.7 Vies Algoritmico
 #   6.SHAP.R                -> Etapa 5, 2.6 Interpretabilidade; e 2.7 Vies Algoritmico
+#   7.Sensibilidade.R       -> 2.3.1 Vazamento de Dados e 2.3.3 SMOTE (analises de sensibilidade)
 #   UtilsPipeline.R         -> semente (2.1), SMOTE por fold (2.3.4) e LightGBM (2.4.5)
 # Dentro de cada script, comentarios no formato [Fundamentação Teórica - X.Y ...] indicam a secao
 # (ou equacao) da Fundamentacao em que o conceito usado naquele trecho e explicado.
@@ -28,6 +29,7 @@
 #                              Cruzada
 #   5.Avaliacao.R           -> 3.6 Avaliacao de Desempenho (3.6.1 a 3.6.4)
 #   6.SHAP.R                -> 3.7 Interpretabilidade com SHAP (3.7.1 a 3.7.4)
+#   7.Sensibilidade.R       -> 3.6.5 Analises de Sensibilidade
 #   UtilsPipeline.R         -> SMOTE por fold (3.3.4) e LightGBM (3.4.4)
 # Dentro de cada script, comentarios no formato [Metodologia - X.Y ...] indicam a secao da
 # Metodologia que descreve o que aquele trecho faz (entre parenteses, o \label;
@@ -52,7 +54,8 @@ scripts <- c(
   "3.Balanceamento.R",
   "4.Modelos.R",
   "5.Avaliacao.R",
-  "6.SHAP.R"
+  "6.SHAP.R",
+  "7.Sensibilidade.R"
 )
 
 tempos <- numeric(0)
