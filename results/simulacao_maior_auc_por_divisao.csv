@@ -1,0 +1,5 @@
+"Modelo","Divisoes_com_maior_AUC"
+"LightGBM",2
+"Random Forest",7
+"Regressao Logistica",7
+"XGBoost",4

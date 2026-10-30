@@ -1,0 +1,11 @@
+"Variavel","Top3_xgb","Top3_lgb","Top3_rf","Top3_lr"
+"Alkaline_Phosphotase",1,1,1,0
+"Total_Bilirubin",1,0.428,0.931,0
+"Direct_Bilirubin",0,1,0.994,0
+"Total_Proteins",0.838,0,0,1
+"Aspartate_Aminotransferase",0.088,0.572,0.006,0
+"Age",0.074,0,0,0
+"Alamine_Aminotransferase",0,0,0.069,0
+"Gender",0,0,0,0
+"Albumin",0,0,0,1
+"AG_Ratio",0,0,0,1

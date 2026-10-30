@@ -1,0 +1,13 @@
+"Protocolo","Modelo","Acuracia_media","Acuracia_dp","AUC_media","AUC_dp","Sensibilidade_media","Sensibilidade_dp","Especificidade_media","Especificidade_dp","n_teste_medio"
+"Correto","LightGBM",0.6912,0.0332,0.7577,0.034,0.6827,0.0354,0.7125,0.0763,113
+"Correto","Random Forest",0.7049,0.0381,0.7707,0.0453,0.7377,0.0498,0.6219,0.0918,113
+"Correto","Regressao Logistica",0.6841,0.0383,0.7768,0.0375,0.6611,0.0488,0.7422,0.0841,113
+"Correto","XGBoost",0.6991,0.0284,0.7638,0.0315,0.7012,0.0398,0.6938,0.0669,113
+"Pre-processamento e SMOTE antes da divisao","LightGBM",0.7099,0.025,0.7684,0.0268,0.6574,0.0467,0.7754,0.0309,146
+"Pre-processamento e SMOTE antes da divisao","Random Forest",0.7572,0.0341,0.8633,0.0254,0.7025,0.047,0.8254,0.0576,146
+"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.7014,0.0285,0.7708,0.028,0.6451,0.0344,0.7715,0.0524,146
+"Pre-processamento e SMOTE antes da divisao","XGBoost",0.6918,0.0289,0.7565,0.0295,0.6685,0.0516,0.7208,0.0565,146
+"Idem, com duplicatas mantidas","LightGBM",0.7138,0.0359,0.7854,0.0326,0.6614,0.0599,0.7795,0.0452,149
+"Idem, com duplicatas mantidas","Random Forest",0.7805,0.0366,0.8764,0.0265,0.7283,0.0494,0.8462,0.0394,149
+"Idem, com duplicatas mantidas","Regressao Logistica",0.7081,0.0271,0.7771,0.0292,0.6645,0.0518,0.7629,0.044,149
+"Idem, com duplicatas mantidas","XGBoost",0.7034,0.0294,0.7664,0.0287,0.688,0.044,0.7227,0.0536,149

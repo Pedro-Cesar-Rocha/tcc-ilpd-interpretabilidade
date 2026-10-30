@@ -1,0 +1,241 @@
+"Repeticao","Protocolo","Modelo","Acuracia","AUC","Sensibilidade","Especificidade","n_teste","n_saudaveis_teste"
+1,"Correto","Regressao Logistica",0.7522,0.7905,0.7531,0.75,113,32
+1,"Correto","Random Forest",0.7434,0.7907,0.8148,0.5625,113,32
+1,"Correto","XGBoost",0.7611,0.8148,0.7654,0.75,113,32
+1,"Correto","LightGBM",0.7257,0.7859,0.7407,0.6875,113,32
+1,"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.7603,0.8274,0.6667,0.8769,146,65
+1,"Pre-processamento e SMOTE antes da divisao","Random Forest",0.7534,0.8663,0.716,0.8,146,65
+1,"Pre-processamento e SMOTE antes da divisao","XGBoost",0.7055,0.7691,0.6296,0.8,146,65
+1,"Pre-processamento e SMOTE antes da divisao","LightGBM",0.7329,0.799,0.7037,0.7692,146,65
+1,"Idem, com duplicatas mantidas","Regressao Logistica",0.7383,0.8125,0.759,0.7121,149,66
+1,"Idem, com duplicatas mantidas","Random Forest",0.8456,0.9159,0.8072,0.8939,149,66
+1,"Idem, com duplicatas mantidas","XGBoost",0.7383,0.8134,0.759,0.7121,149,66
+1,"Idem, com duplicatas mantidas","LightGBM",0.7584,0.8519,0.747,0.7727,149,66
+2,"Correto","Regressao Logistica",0.6637,0.8171,0.6296,0.75,113,32
+2,"Correto","Random Forest",0.6814,0.7537,0.7037,0.625,113,32
+2,"Correto","XGBoost",0.6726,0.749,0.6667,0.6875,113,32
+2,"Correto","LightGBM",0.6637,0.7222,0.642,0.7188,113,32
+2,"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.6849,0.7347,0.5926,0.8,146,65
+2,"Pre-processamento e SMOTE antes da divisao","Random Forest",0.726,0.8403,0.6173,0.8615,146,65
+2,"Pre-processamento e SMOTE antes da divisao","XGBoost",0.6233,0.7106,0.5309,0.7385,146,65
+2,"Pre-processamento e SMOTE antes da divisao","LightGBM",0.6712,0.7307,0.5679,0.8,146,65
+2,"Idem, com duplicatas mantidas","Regressao Logistica",0.7383,0.8012,0.6747,0.8182,149,66
+2,"Idem, com duplicatas mantidas","Random Forest",0.7315,0.8576,0.7108,0.7576,149,66
+2,"Idem, com duplicatas mantidas","XGBoost",0.6779,0.7665,0.6747,0.6818,149,66
+2,"Idem, com duplicatas mantidas","LightGBM",0.7047,0.804,0.6747,0.7424,149,66
+3,"Correto","Regressao Logistica",0.6018,0.7037,0.5802,0.6562,113,32
+3,"Correto","Random Forest",0.6726,0.7704,0.6914,0.625,113,32
+3,"Correto","XGBoost",0.6726,0.7404,0.679,0.6562,113,32
+3,"Correto","LightGBM",0.6637,0.7371,0.6543,0.6875,113,32
+3,"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.6986,0.7816,0.6914,0.7077,146,65
+3,"Pre-processamento e SMOTE antes da divisao","Random Forest",0.8014,0.8953,0.7531,0.8615,146,65
+3,"Pre-processamento e SMOTE antes da divisao","XGBoost",0.6986,0.78,0.7284,0.6615,146,65
+3,"Pre-processamento e SMOTE antes da divisao","LightGBM",0.7397,0.8153,0.7037,0.7846,146,65
+3,"Idem, com duplicatas mantidas","Regressao Logistica",0.6779,0.751,0.6386,0.7273,149,66
+3,"Idem, com duplicatas mantidas","Random Forest",0.7584,0.8782,0.6988,0.8333,149,66
+3,"Idem, com duplicatas mantidas","XGBoost",0.7383,0.7647,0.7349,0.7424,149,66
+3,"Idem, com duplicatas mantidas","LightGBM",0.698,0.7762,0.6386,0.7727,149,66
+4,"Correto","Regressao Logistica",0.6726,0.7269,0.6667,0.6875,113,32
+4,"Correto","Random Forest",0.6814,0.7396,0.7037,0.625,113,32
+4,"Correto","XGBoost",0.708,0.7658,0.7037,0.7188,113,32
+4,"Correto","LightGBM",0.708,0.7743,0.6914,0.75,113,32
+4,"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.6849,0.7632,0.6049,0.7846,146,65
+4,"Pre-processamento e SMOTE antes da divisao","Random Forest",0.7945,0.8984,0.6914,0.9231,146,65
+4,"Pre-processamento e SMOTE antes da divisao","XGBoost",0.726,0.7991,0.642,0.8308,146,65
+4,"Pre-processamento e SMOTE antes da divisao","LightGBM",0.7192,0.7581,0.642,0.8154,146,65
+4,"Idem, com duplicatas mantidas","Regressao Logistica",0.698,0.785,0.6145,0.803,149,66
+4,"Idem, com duplicatas mantidas","Random Forest",0.7987,0.9,0.7229,0.8939,149,66
+4,"Idem, com duplicatas mantidas","XGBoost",0.7248,0.7819,0.6747,0.7879,149,66
+4,"Idem, com duplicatas mantidas","LightGBM",0.698,0.7747,0.6506,0.7576,149,66
+5,"Correto","Regressao Logistica",0.6991,0.7967,0.679,0.75,113,32
+5,"Correto","Random Forest",0.7257,0.8117,0.7531,0.6562,113,32
+5,"Correto","XGBoost",0.7168,0.8177,0.7037,0.75,113,32
+5,"Correto","LightGBM",0.7434,0.7946,0.716,0.8125,113,32
+5,"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.6575,0.7221,0.6049,0.7231,146,65
+5,"Pre-processamento e SMOTE antes da divisao","Random Forest",0.7671,0.8517,0.716,0.8308,146,65
+5,"Pre-processamento e SMOTE antes da divisao","XGBoost",0.6507,0.732,0.642,0.6615,146,65
+5,"Pre-processamento e SMOTE antes da divisao","LightGBM",0.7055,0.7686,0.6667,0.7538,146,65
+5,"Idem, com duplicatas mantidas","Regressao Logistica",0.7114,0.7826,0.6145,0.8333,149,66
+5,"Idem, com duplicatas mantidas","Random Forest",0.7785,0.8828,0.7229,0.8485,149,66
+5,"Idem, com duplicatas mantidas","XGBoost",0.7248,0.7706,0.6627,0.803,149,66
+5,"Idem, com duplicatas mantidas","LightGBM",0.7383,0.8058,0.6265,0.8788,149,66
+6,"Correto","Regressao Logistica",0.6814,0.7539,0.6914,0.6562,113,32
+6,"Correto","Random Forest",0.7345,0.7784,0.7901,0.5938,113,32
+6,"Correto","XGBoost",0.6814,0.7448,0.7284,0.5625,113,32
+6,"Correto","LightGBM",0.6549,0.7488,0.679,0.5938,113,32
+6,"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.6918,0.7388,0.6296,0.7692,146,65
+6,"Pre-processamento e SMOTE antes da divisao","Random Forest",0.7055,0.8215,0.6173,0.8154,146,65
+6,"Pre-processamento e SMOTE antes da divisao","XGBoost",0.6507,0.6878,0.6049,0.7077,146,65
+6,"Pre-processamento e SMOTE antes da divisao","LightGBM",0.6781,0.6915,0.5802,0.8,146,65
+6,"Idem, com duplicatas mantidas","Regressao Logistica",0.6577,0.7442,0.6386,0.6818,149,66
+6,"Idem, com duplicatas mantidas","Random Forest",0.745,0.8574,0.6988,0.803,149,66
+6,"Idem, com duplicatas mantidas","XGBoost",0.6242,0.734,0.6386,0.6061,149,66
+6,"Idem, com duplicatas mantidas","LightGBM",0.6711,0.755,0.6386,0.7121,149,66
+7,"Correto","Regressao Logistica",0.6637,0.7585,0.6173,0.7812,113,32
+7,"Correto","Random Forest",0.6991,0.7811,0.7284,0.625,113,32
+7,"Correto","XGBoost",0.6903,0.7398,0.6914,0.6875,113,32
+7,"Correto","LightGBM",0.6903,0.7512,0.6543,0.7812,113,32
+7,"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.6781,0.7561,0.6296,0.7385,146,65
+7,"Pre-processamento e SMOTE antes da divisao","Random Forest",0.7192,0.8321,0.716,0.7231,146,65
+7,"Pre-processamento e SMOTE antes da divisao","XGBoost",0.7123,0.7526,0.679,0.7538,146,65
+7,"Pre-processamento e SMOTE antes da divisao","LightGBM",0.7192,0.7648,0.6667,0.7846,146,65
+7,"Idem, com duplicatas mantidas","Regressao Logistica",0.7248,0.789,0.6867,0.7727,149,66
+7,"Idem, com duplicatas mantidas","Random Forest",0.7852,0.8847,0.747,0.8333,149,66
+7,"Idem, com duplicatas mantidas","XGBoost",0.7248,0.7903,0.6867,0.7727,149,66
+7,"Idem, com duplicatas mantidas","LightGBM",0.7517,0.8055,0.6747,0.8485,149,66
+8,"Correto","Regressao Logistica",0.7257,0.8156,0.7284,0.7188,113,32
+8,"Correto","Random Forest",0.7434,0.8166,0.8025,0.5938,113,32
+8,"Correto","XGBoost",0.7257,0.7922,0.7407,0.6875,113,32
+8,"Correto","LightGBM",0.7434,0.8206,0.7407,0.75,113,32
+8,"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.6849,0.7592,0.6173,0.7692,146,65
+8,"Pre-processamento e SMOTE antes da divisao","Random Forest",0.7397,0.8757,0.6543,0.8462,146,65
+8,"Pre-processamento e SMOTE antes da divisao","XGBoost",0.6986,0.781,0.6667,0.7385,146,65
+8,"Pre-processamento e SMOTE antes da divisao","LightGBM",0.7055,0.7694,0.6049,0.8308,146,65
+8,"Idem, com duplicatas mantidas","Regressao Logistica",0.7517,0.8227,0.7229,0.7879,149,66
+8,"Idem, com duplicatas mantidas","Random Forest",0.7852,0.9073,0.747,0.8333,149,66
+8,"Idem, com duplicatas mantidas","XGBoost",0.7248,0.8283,0.7229,0.7273,149,66
+8,"Idem, com duplicatas mantidas","LightGBM",0.7651,0.8366,0.759,0.7727,149,66
+9,"Correto","Regressao Logistica",0.6637,0.8021,0.5926,0.8438,113,32
+9,"Correto","Random Forest",0.6903,0.7766,0.6667,0.75,113,32
+9,"Correto","XGBoost",0.6814,0.7758,0.6296,0.8125,113,32
+9,"Correto","LightGBM",0.6903,0.7731,0.6543,0.7812,113,32
+9,"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.7123,0.7772,0.6667,0.7692,146,65
+9,"Pre-processamento e SMOTE antes da divisao","Random Forest",0.774,0.8575,0.7407,0.8154,146,65
+9,"Pre-processamento e SMOTE antes da divisao","XGBoost",0.6986,0.7718,0.7284,0.6615,146,65
+9,"Pre-processamento e SMOTE antes da divisao","LightGBM",0.7192,0.7949,0.6914,0.7538,146,65
+9,"Idem, com duplicatas mantidas","Regressao Logistica",0.7181,0.8001,0.6747,0.7727,149,66
+9,"Idem, com duplicatas mantidas","Random Forest",0.7651,0.8798,0.6988,0.8485,149,66
+9,"Idem, com duplicatas mantidas","XGBoost",0.698,0.7723,0.6265,0.7879,149,66
+9,"Idem, com duplicatas mantidas","LightGBM",0.698,0.7862,0.5904,0.8333,149,66
+10,"Correto","Regressao Logistica",0.6903,0.7469,0.679,0.7188,113,32
+10,"Correto","Random Forest",0.6814,0.7338,0.7037,0.625,113,32
+10,"Correto","XGBoost",0.6903,0.7598,0.679,0.7188,113,32
+10,"Correto","LightGBM",0.7345,0.7485,0.716,0.7812,113,32
+10,"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.7123,0.8034,0.6296,0.8154,146,65
+10,"Pre-processamento e SMOTE antes da divisao","Random Forest",0.7329,0.8594,0.6543,0.8308,146,65
+10,"Pre-processamento e SMOTE antes da divisao","XGBoost",0.7055,0.7696,0.6543,0.7692,146,65
+10,"Pre-processamento e SMOTE antes da divisao","LightGBM",0.6781,0.7518,0.6173,0.7538,146,65
+10,"Idem, com duplicatas mantidas","Regressao Logistica",0.698,0.7579,0.5904,0.8333,149,66
+10,"Idem, com duplicatas mantidas","Random Forest",0.7248,0.8534,0.6265,0.8485,149,66
+10,"Idem, com duplicatas mantidas","XGBoost",0.6846,0.7528,0.6024,0.7879,149,66
+10,"Idem, com duplicatas mantidas","LightGBM",0.6846,0.7733,0.5904,0.803,149,66
+11,"Correto","Regressao Logistica",0.6637,0.7546,0.6543,0.6875,113,32
+11,"Correto","Random Forest",0.6283,0.7072,0.716,0.4062,113,32
+11,"Correto","XGBoost",0.646,0.7209,0.6667,0.5938,113,32
+11,"Correto","LightGBM",0.6195,0.6931,0.642,0.5625,113,32
+11,"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.7123,0.7818,0.6667,0.7692,146,65
+11,"Pre-processamento e SMOTE antes da divisao","Random Forest",0.7192,0.8371,0.7037,0.7385,146,65
+11,"Pre-processamento e SMOTE antes da divisao","XGBoost",0.6986,0.7354,0.7407,0.6462,146,65
+11,"Pre-processamento e SMOTE antes da divisao","LightGBM",0.6986,0.7753,0.6914,0.7077,146,65
+11,"Idem, com duplicatas mantidas","Regressao Logistica",0.6779,0.7353,0.6145,0.7576,149,66
+11,"Idem, com duplicatas mantidas","Random Forest",0.7718,0.8595,0.7229,0.8333,149,66
+11,"Idem, com duplicatas mantidas","XGBoost",0.7383,0.7381,0.6988,0.7879,149,66
+11,"Idem, com duplicatas mantidas","LightGBM",0.6913,0.7654,0.6024,0.803,149,66
+12,"Correto","Regressao Logistica",0.7434,0.8353,0.679,0.9062,113,32
+12,"Correto","Random Forest",0.7788,0.8436,0.7901,0.75,113,32
+12,"Correto","XGBoost",0.7345,0.7899,0.716,0.7812,113,32
+12,"Correto","LightGBM",0.7168,0.7787,0.6914,0.7812,113,32
+12,"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.6918,0.7656,0.6049,0.8,146,65
+12,"Pre-processamento e SMOTE antes da divisao","Random Forest",0.8151,0.8634,0.7778,0.8615,146,65
+12,"Pre-processamento e SMOTE antes da divisao","XGBoost",0.6781,0.7368,0.6543,0.7077,146,65
+12,"Pre-processamento e SMOTE antes da divisao","LightGBM",0.7123,0.7759,0.6543,0.7846,146,65
+12,"Idem, com duplicatas mantidas","Regressao Logistica",0.745,0.8105,0.7831,0.697,149,66
+12,"Idem, com duplicatas mantidas","Random Forest",0.8188,0.8818,0.8072,0.8333,149,66
+12,"Idem, com duplicatas mantidas","XGBoost",0.7181,0.7676,0.7711,0.6515,149,66
+12,"Idem, com duplicatas mantidas","LightGBM",0.7718,0.7784,0.7831,0.7576,149,66
+13,"Correto","Regressao Logistica",0.6637,0.7662,0.6543,0.6875,113,32
+13,"Correto","Random Forest",0.6637,0.6437,0.7531,0.4375,113,32
+13,"Correto","XGBoost",0.6549,0.7058,0.6543,0.6562,113,32
+13,"Correto","LightGBM",0.646,0.6883,0.6667,0.5938,113,32
+13,"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.7123,0.7677,0.679,0.7538,146,65
+13,"Pre-processamento e SMOTE antes da divisao","Random Forest",0.7466,0.8618,0.7407,0.7538,146,65
+13,"Pre-processamento e SMOTE antes da divisao","XGBoost",0.6712,0.7651,0.7037,0.6308,146,65
+13,"Pre-processamento e SMOTE antes da divisao","LightGBM",0.7192,0.7546,0.6914,0.7538,146,65
+13,"Idem, com duplicatas mantidas","Regressao Logistica",0.698,0.7751,0.6627,0.7424,149,66
+13,"Idem, com duplicatas mantidas","Random Forest",0.8121,0.8821,0.7711,0.8636,149,66
+13,"Idem, com duplicatas mantidas","XGBoost",0.7114,0.7655,0.7229,0.697,149,66
+13,"Idem, com duplicatas mantidas","LightGBM",0.7181,0.7856,0.6867,0.7576,149,66
+14,"Correto","Regressao Logistica",0.6991,0.7681,0.7037,0.6875,113,32
+14,"Correto","Random Forest",0.6903,0.794,0.7284,0.5938,113,32
+14,"Correto","XGBoost",0.7257,0.773,0.7407,0.6875,113,32
+14,"Correto","LightGBM",0.7168,0.7577,0.716,0.7188,113,32
+14,"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.6575,0.7453,0.6543,0.6615,146,65
+14,"Pre-processamento e SMOTE antes da divisao","Random Forest",0.7397,0.8326,0.7531,0.7231,146,65
+14,"Pre-processamento e SMOTE antes da divisao","XGBoost",0.7055,0.7606,0.7407,0.6615,146,65
+14,"Pre-processamento e SMOTE antes da divisao","LightGBM",0.7329,0.7648,0.716,0.7538,146,65
+14,"Idem, com duplicatas mantidas","Regressao Logistica",0.6846,0.7147,0.6024,0.7879,149,66
+14,"Idem, com duplicatas mantidas","Random Forest",0.7248,0.8117,0.6386,0.8333,149,66
+14,"Idem, com duplicatas mantidas","XGBoost",0.6846,0.697,0.6627,0.7121,149,66
+14,"Idem, com duplicatas mantidas","LightGBM",0.651,0.6939,0.5663,0.7576,149,66
+15,"Correto","Regressao Logistica",0.6814,0.7959,0.679,0.6875,113,32
+15,"Correto","Random Forest",0.7434,0.8056,0.7901,0.625,113,32
+15,"Correto","XGBoost",0.7168,0.7706,0.7654,0.5938,113,32
+15,"Correto","LightGBM",0.6903,0.7774,0.716,0.625,113,32
+15,"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.7055,0.7757,0.6296,0.8,146,65
+15,"Pre-processamento e SMOTE antes da divisao","Random Forest",0.7534,0.8743,0.6667,0.8615,146,65
+15,"Pre-processamento e SMOTE antes da divisao","XGBoost",0.6781,0.7706,0.6543,0.7077,146,65
+15,"Pre-processamento e SMOTE antes da divisao","LightGBM",0.6849,0.7724,0.5926,0.8,146,65
+15,"Idem, com duplicatas mantidas","Regressao Logistica",0.698,0.7921,0.6265,0.7879,149,66
+15,"Idem, com duplicatas mantidas","Random Forest",0.7785,0.9023,0.7229,0.8485,149,66
+15,"Idem, com duplicatas mantidas","XGBoost",0.6913,0.7754,0.6988,0.6818,149,66
+15,"Idem, com duplicatas mantidas","LightGBM",0.6779,0.7813,0.6747,0.6818,149,66
+16,"Correto","Regressao Logistica",0.646,0.7458,0.5802,0.8125,113,32
+16,"Correto","Random Forest",0.6726,0.722,0.6667,0.6875,113,32
+16,"Correto","XGBoost",0.6814,0.7066,0.679,0.6875,113,32
+16,"Correto","LightGBM",0.6726,0.718,0.6667,0.6875,113,32
+16,"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.6986,0.7918,0.6296,0.7846,146,65
+16,"Pre-processamento e SMOTE antes da divisao","Random Forest",0.774,0.8894,0.6914,0.8769,146,65
+16,"Pre-processamento e SMOTE antes da divisao","XGBoost",0.6918,0.7757,0.6667,0.7231,146,65
+16,"Pre-processamento e SMOTE antes da divisao","LightGBM",0.726,0.7818,0.6667,0.8,146,65
+16,"Idem, com duplicatas mantidas","Regressao Logistica",0.6779,0.7599,0.6386,0.7273,149,66
+16,"Idem, com duplicatas mantidas","Random Forest",0.745,0.843,0.6627,0.8485,149,66
+16,"Idem, com duplicatas mantidas","XGBoost",0.6577,0.736,0.6386,0.6818,149,66
+16,"Idem, com duplicatas mantidas","LightGBM",0.6644,0.7716,0.5904,0.7576,149,66
+17,"Correto","Regressao Logistica",0.6372,0.7423,0.6049,0.7188,113,32
+17,"Correto","Random Forest",0.6726,0.7623,0.6543,0.7188,113,32
+17,"Correto","XGBoost",0.708,0.7697,0.6914,0.75,113,32
+17,"Correto","LightGBM",0.6814,0.7463,0.642,0.7812,113,32
+17,"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.7329,0.7687,0.7284,0.7385,146,65
+17,"Pre-processamento e SMOTE antes da divisao","Random Forest",0.7945,0.884,0.7284,0.8769,146,65
+17,"Pre-processamento e SMOTE antes da divisao","XGBoost",0.7123,0.7322,0.7037,0.7231,146,65
+17,"Pre-processamento e SMOTE antes da divisao","LightGBM",0.7397,0.767,0.7037,0.7846,146,65
+17,"Idem, com duplicatas mantidas","Regressao Logistica",0.6913,0.774,0.6747,0.7121,149,66
+17,"Idem, com duplicatas mantidas","Random Forest",0.8255,0.8863,0.7711,0.8939,149,66
+17,"Idem, com duplicatas mantidas","XGBoost",0.6913,0.7616,0.7108,0.6667,149,66
+17,"Idem, com duplicatas mantidas","LightGBM",0.7248,0.7821,0.6506,0.8182,149,66
+18,"Correto","Regressao Logistica",0.7522,0.8461,0.6914,0.9062,113,32
+18,"Correto","Random Forest",0.7611,0.8119,0.7654,0.75,113,32
+18,"Correto","XGBoost",0.6903,0.7926,0.6543,0.7812,113,32
+18,"Correto","LightGBM",0.6726,0.7785,0.642,0.75,113,32
+18,"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.7329,0.763,0.6543,0.8308,146,65
+18,"Pre-processamento e SMOTE antes da divisao","Random Forest",0.7397,0.8568,0.6543,0.8462,146,65
+18,"Pre-processamento e SMOTE antes da divisao","XGBoost",0.6644,0.7274,0.6173,0.7231,146,65
+18,"Pre-processamento e SMOTE antes da divisao","LightGBM",0.6644,0.7488,0.6173,0.7231,146,65
+18,"Idem, com duplicatas mantidas","Regressao Logistica",0.698,0.7583,0.6627,0.7424,149,66
+18,"Idem, com duplicatas mantidas","Random Forest",0.8188,0.8959,0.759,0.8939,149,66
+18,"Idem, com duplicatas mantidas","XGBoost",0.6846,0.7664,0.6627,0.7121,149,66
+18,"Idem, com duplicatas mantidas","LightGBM",0.7114,0.7796,0.6627,0.7727,149,66
+19,"Correto","Regressao Logistica",0.6991,0.809,0.642,0.8438,113,32
+19,"Correto","Random Forest",0.708,0.793,0.7284,0.6562,113,32
+19,"Correto","XGBoost",0.6991,0.7861,0.7037,0.6875,113,32
+19,"Correto","LightGBM",0.6903,0.7961,0.6543,0.7812,113,32
+19,"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.6644,0.759,0.642,0.6923,146,65
+19,"Pre-processamento e SMOTE antes da divisao","Random Forest",0.726,0.8486,0.6914,0.7692,146,65
+19,"Pre-processamento e SMOTE antes da divisao","XGBoost",0.726,0.7664,0.7037,0.7538,146,65
+19,"Pre-processamento e SMOTE antes da divisao","LightGBM",0.6986,0.7846,0.6543,0.7538,146,65
+19,"Idem, com duplicatas mantidas","Regressao Logistica",0.7383,0.7605,0.7108,0.7727,149,66
+19,"Idem, com duplicatas mantidas","Random Forest",0.7651,0.8417,0.759,0.7727,149,66
+19,"Idem, com duplicatas mantidas","XGBoost",0.7114,0.7522,0.6867,0.7424,149,66
+19,"Idem, com duplicatas mantidas","LightGBM",0.7383,0.7762,0.6988,0.7879,149,66
+20,"Correto","Regressao Logistica",0.6814,0.7608,0.716,0.5938,113,32
+20,"Correto","Random Forest",0.7257,0.7776,0.8025,0.5312,113,32
+20,"Correto","XGBoost",0.7257,0.7604,0.7654,0.625,113,32
+20,"Correto","LightGBM",0.6991,0.7643,0.7284,0.625,113,32
+20,"Pre-processamento e SMOTE antes da divisao","Regressao Logistica",0.7534,0.8334,0.679,0.8462,146,65
+20,"Pre-processamento e SMOTE antes da divisao","Random Forest",0.8219,0.9206,0.7654,0.8923,146,65
+20,"Pre-processamento e SMOTE antes da divisao","XGBoost",0.7397,0.8066,0.679,0.8154,146,65
+20,"Pre-processamento e SMOTE antes da divisao","LightGBM",0.7534,0.799,0.716,0.8,146,65
+20,"Idem, com duplicatas mantidas","Regressao Logistica",0.7383,0.8158,0.6988,0.7879,149,66
+20,"Idem, com duplicatas mantidas","Random Forest",0.8322,0.907,0.7711,0.9091,149,66
+20,"Idem, com duplicatas mantidas","XGBoost",0.7181,0.7929,0.7229,0.7121,149,66
+20,"Idem, com duplicatas mantidas","LightGBM",0.7584,0.8253,0.7229,0.803,149,66
