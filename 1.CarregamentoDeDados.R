@@ -171,7 +171,7 @@ if (nrow(pares) > 0) {
              pares_df$Variavel_1[i], pares_df$Variavel_2[i], pares_df$r[i])
   }
   salvar_csv(pares_df, "results/pares_alta_correlacao.csv")
-  log_info("Pares com |r| > 0.7 salvos em results/pares_alta_correlacao.csv (use para preencher [PARES] no cap4-metodologia.tex).")
+  log_info("Pares com |r| > 0.7 salvos em results/pares_alta_correlacao.csv (use para preencher [PARES] no metodologia.tex).")
 } else {
   log_ok("Nenhum par com |r| > 0.7.")
 }
