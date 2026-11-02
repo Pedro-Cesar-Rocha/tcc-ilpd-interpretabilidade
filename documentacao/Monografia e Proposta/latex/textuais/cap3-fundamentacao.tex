@@ -1,19 +1,17 @@
 \chapter{Fundamentação Teórica} \label{cap:fundamentacao}
 
-Este capítulo apresenta os conceitos que fundamentam o trabalho, organizados segundo as etapas do processo de descoberta de conhecimento em bases de dados, a mesma sequência adotada na metodologia.
+Este capítulo apresenta os conceitos que fundamentam o trabalho, organizados segundo as etapas do processo de descoberta de conhecimento em bases de dados, a mesma sequência adotada na metodologia. Inicialmente, descrevem-se esse processo e suas etapas (Seção~\ref{sec:fund_kdd}).
 
-Inicialmente, descrevem-se esse processo e suas etapas (Seção~\ref{sec:fund_kdd}). Em seguida, são abordados os conceitos associados a cada etapa: a compreensão e a exploração dos dados, incluindo o domínio clínico do problema (Seção~\ref{sec:fund_estatistica}); a preparação dos dados (Seção~\ref{sec:fund_preparacao}); os modelos de classificação utilizados (Seção~\ref{sec:fund_modelos}); o treinamento, a validação e a avaliação dos modelos (Seção~\ref{sec:fund_validacao}); e a interpretação dos modelos (Seção~\ref{sec:fund_interpretabilidade}). Por fim, discute-se o viés algorítmico em saúde (Seção~\ref{sec:fund_vies}). Os termos básicos de estatística e aprendizado de máquina estão reunidos no Glossário (página~\pageref{glossario}), e os símbolos matemáticos, na Lista de Símbolos.
+Em seguida, são abordados os conceitos associados a cada etapa: a compreensão e a exploração dos dados, incluindo o domínio clínico do problema (Seção~\ref{sec:fund_estatistica}); a preparação dos dados (Seção~\ref{sec:fund_preparacao}); os modelos de classificação utilizados (Seção~\ref{sec:fund_modelos}); o treinamento, a validação e a avaliação dos modelos (Seção~\ref{sec:fund_validacao}); e a interpretação dos modelos (Seção~\ref{sec:fund_interpretabilidade}). Por fim, discute-se o viés algorítmico em saúde (Seção~\ref{sec:fund_vies}). Os termos básicos de estatística e aprendizado de máquina estão reunidos no Glossário (página~\pageref{glossario}), e os símbolos matemáticos, na Lista de Símbolos.
 
 \section{Mineração de Dados e Descoberta de Conhecimento}
 \label{sec:fund_kdd}
 
 A descoberta de conhecimento em bases de dados (\textit{Knowledge Discovery in Databases}, KDD) é o processo de identificação de padrões válidos, novos e potencialmente úteis em conjuntos de dados \cite{Fayyad1996KDD}. A mineração de dados corresponde à etapa em que algoritmos extraem esses padrões; o resultado, entretanto, depende também da preparação dos dados que a antecede e da interpretação que a sucede, e o processo é iterativo \cite{Fayyad1996KDD}.
 
-Neste trabalho, o processo foi organizado em cinco etapas (Figura~\ref{fig:fund_kdd}), cuja implementação computacional é denominada \textit{pipeline}. Na compreensão e exploração, caracterizam-se o problema e os dados; na preparação, os dados são tratados e transformados; na modelagem, os algoritmos são ajustados aos dados; no treinamento, validação e avaliação, estima-se o desempenho dos modelos; e, na interpretação, analisa-se de que forma os modelos produzem suas previsões. As setas tracejadas indicam que o processo não é linear, podendo um resultado de avaliação motivar a revisão de etapas anteriores. A ordem das operações foi definida de modo a evitar o vazamento de dados (Seção~\ref{sec:fund_vazamento}) \cite{Kaufman2012Leakage, Kapoor2023Leakage}.
+Neste trabalho, o processo foi organizado em cinco etapas (Figura~\ref{fig:fund_kdd}), cuja implementação computacional é denominada \textit{pipeline}. Na compreensão e exploração, caracterizam-se o problema e os dados; na preparação, os dados são tratados e transformados; na modelagem, os algoritmos são ajustados aos dados; no treinamento, validação e avaliação, estima-se o desempenho dos modelos; e, na interpretação, analisa-se de que forma os modelos produzem suas previsões.
 
-Diversas etapas envolvem procedimentos aleatórios, como a divisão entre treino e teste, a validação cruzada e o SMOTE, e os resultados de modelos de aprendizado de máquina podem variar conforme esses sorteios, como ocorre com diferentes inicializações aleatórias dos parâmetros \cite{Pineau2021Improving}. Por essa razão, fixa-se a semente aleatória, isto é, o valor inicial do gerador de números pseudoaleatórios, de modo que os mesmos sorteios sejam repetidos em cada execução. Essa medida contribui para a reprodutibilidade, entendida como a obtenção de resultados semelhantes aos relatados a partir do mesmo código e dos mesmos dados \cite{Pineau2021Improving}.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[
     etapa/.style={rectangle, rounded corners, draw, thick, align=center, text width=2.65cm, minimum height=1.8cm, font=\footnotesize\bfseries},
@@ -41,9 +39,9 @@ Diversas etapas envolvem procedimentos aleatórios, como a divisão entre treino
 {\small Fonte: elaborado pelo autor, com base em \citeonline{Fayyad1996KDD}.}
 \end{figure}
 
-A Tabela~\ref{tab:fund_kdd} apresenta a correspondência entre cada etapa do processo e os procedimentos realizados neste trabalho, detalhados no Capítulo~\ref{metodologia}.
+As setas tracejadas indicam que o processo não é linear, podendo um resultado de avaliação motivar a revisão de etapas anteriores. A ordem das operações foi definida de modo a evitar o vazamento de dados (Seção~\ref{sec:fund_vazamento}) \cite{Kaufman2012Leakage, Kapoor2023Leakage}. A Tabela~\ref{tab:fund_kdd} apresenta a correspondência entre cada etapa do processo e os procedimentos realizados neste trabalho, detalhados no Capítulo~\ref{metodologia}.
 
-\begin{table}[htbp]
+\begin{table}[!ht]
 \centering
 \begin{tabular}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{9.8cm}}
 \hline
@@ -61,6 +59,8 @@ Interpretação dos modelos & Valores SHAP: importância das variáveis, sentido
 \par\vspace{2pt}{\small Fonte: elaborado pelo autor.}
 \end{table}
 
+Diversas etapas envolvem procedimentos aleatórios, como a divisão entre treino e teste, a validação cruzada e o SMOTE, e os resultados de modelos de aprendizado de máquina podem variar conforme esses sorteios, como ocorre com diferentes inicializações aleatórias dos parâmetros \cite{Pineau2021Improving}. Por essa razão, fixa-se a semente aleatória, isto é, o valor inicial do gerador de números pseudoaleatórios, de modo que os mesmos sorteios sejam repetidos em cada execução. Essa medida contribui para a reprodutibilidade, entendida como a obtenção de resultados semelhantes aos relatados a partir do mesmo código e dos mesmos dados \cite{Pineau2021Improving}.
+
 \section{Compreensão e Exploração dos Dados}
 \label{sec:fund_estatistica}
 
@@ -71,7 +71,9 @@ A Análise Exploratória de Dados (AED) reúne resumos numéricos e representaç
 
 O fígado é responsável pela síntese da maior parte das proteínas plasmáticas, como a albumina, e pela eliminação da bilirrubina, pigmento resultante da degradação das hemácias \cite{Kwo2017ACG, Busher1990Albumin}. Doença hepática é o termo geral que designa as condições que lesam o fígado ou comprometem seu funcionamento, como as hepatites e a cirrose \cite{Asrani2019Burden}. Sua investigação inicial recorre a exames laboratoriais, cujos valores podem atingir várias vezes o limite superior da faixa de referência \cite{Giannini2005Liver, Kwo2017ACG}.
 
-Cada marcador reflete um aspecto da função hepática. A alanina aminotransferase (ALT) e a aspartato aminotransferase (AST) são enzimas intracelulares liberadas na circulação quando há lesão dos hepatócitos e, por isso, tendem a elevar-se conjuntamente \cite{Kwo2017ACG, Newsome2018Guidelines}. A fosfatase alcalina eleva-se na obstrução do fluxo biliar, e a bilirrubina, em ambas as situações; a bilirrubina direta corresponde à fração conjugada pelo fígado e integra a bilirrubina total \cite{Kwo2017ACG}. As proteínas totais, a albumina e a razão albumina/globulina estão relacionadas à síntese proteica: a albumina é sintetizada pelo fígado, e sua redução pode decorrer da diminuição dessa síntese, como na doença hepática avançada \cite{Busher1990Albumin}. Em consequência, diversos exames carregam informação parcialmente redundante e são correlacionados, e suas distribuições são assimétricas, com valores extremos que decorrem da própria doença, e não necessariamente de erros de medição.
+Cada marcador reflete um aspecto da função hepática. A alanina aminotransferase (ALT) e a aspartato aminotransferase (AST) são enzimas intracelulares liberadas na circulação quando há lesão dos hepatócitos e, por isso, tendem a elevar-se conjuntamente \cite{Kwo2017ACG, Newsome2018Guidelines}. A fosfatase alcalina eleva-se na obstrução do fluxo biliar, e a bilirrubina, em ambas as situações; a bilirrubina direta corresponde à fração conjugada pelo fígado e integra a bilirrubina total \cite{Kwo2017ACG}.
+
+As proteínas totais, a albumina e a razão albumina/globulina estão relacionadas à síntese proteica: a albumina é sintetizada pelo fígado, e sua redução pode decorrer da diminuição dessa síntese, como na doença hepática avançada \cite{Busher1990Albumin}. Em consequência, diversos exames carregam informação parcialmente redundante e são correlacionados, e suas distribuições são assimétricas, com valores extremos que decorrem da própria doença, e não necessariamente de erros de medição.
 
 \subsection{Conceitos Básicos de Dados e Aprendizado Supervisionado}
 \label{sec:fund_conceitos}
@@ -85,7 +87,9 @@ Em problemas com duas classes, denomina-se positiva a classe que se deseja detec
 
 As estatísticas descritivas resumem a distribuição de uma variável. A média é sensível a valores extremos (\textit{outliers}), e, em distribuições assimétricas, a mediana constitui melhor medida do centro dos dados \cite{Han2012Data}; assim, uma média consideravelmente superior à mediana indica a presença de uma cauda de valores elevados, isto é, de assimetria positiva.
 
-O coeficiente de assimetria (\textit{skewness}) quantifica esse comportamento: assume valores próximos de zero em distribuições simétricas e valores positivos quando poucos valores muito elevados formam uma cauda à direita, situação frequente em exames laboratoriais. A assimetria acentuada distorce estatísticas como a média \cite{Han2012Data} e o coeficiente de correlação de Pearson, sobre o qual valores extremos podem exercer influência excessiva \cite{Schober2018Correlation}. Não há um limite universal para caracterizar a assimetria como excessiva; \citeonline[p.~26]{Curran1996Robustness} identificaram problemas a partir de 2,0, valor adotado neste trabalho como convenção. Valores extremos, por sua vez, costumam conter informação sobre características anormais do processo que gerou os dados, e, em aplicações médicas, padrões incomuns refletem tipicamente a presença de doença \cite[p.~17--18]{Aggarwal2015Data}. No contexto da doença hepática, em que os exames podem atingir várias vezes o limite superior da faixa de referência \cite{Giannini2005Liver, Kwo2017ACG}, esses valores podem constituir o próprio fenômeno de interesse e, portanto, não devem ser descartados.
+O coeficiente de assimetria (\textit{skewness}) quantifica esse comportamento: assume valores próximos de zero em distribuições simétricas e valores positivos quando poucos valores muito elevados formam uma cauda à direita, situação frequente em exames laboratoriais. A assimetria acentuada distorce estatísticas como a média \cite{Han2012Data} e o coeficiente de correlação de Pearson, sobre o qual valores extremos podem exercer influência excessiva \cite{Schober2018Correlation}. Não há um limite universal para caracterizar a assimetria como excessiva; \citeonline[p.~26]{Curran1996Robustness} identificaram problemas a partir de 2,0, valor adotado neste trabalho como convenção.
+
+Valores extremos, por sua vez, costumam conter informação sobre características anormais do processo que gerou os dados, e, em aplicações médicas, padrões incomuns refletem tipicamente a presença de doença \cite[p.~17--18]{Aggarwal2015Data}. No contexto da doença hepática, em que os exames podem atingir várias vezes o limite superior da faixa de referência \cite{Giannini2005Liver, Kwo2017ACG}, esses valores podem constituir o próprio fenômeno de interesse e, portanto, não devem ser descartados.
 
 \subsection{Correlação e Multicolinearidade}
 \label{sec:fund_correlacao}
@@ -125,7 +129,9 @@ Variáveis com distribuição de cauda longa, como os exames hepáticos, podem t
     x' = \ln(1 + x),
     \label{eq:log}
 \end{equation}
-em que $x$ é o valor original e $x'$, o valor transformado. A transformação comprime proporcionalmente mais os valores elevados do que os reduzidos, preservando a ordem entre as observações. No ILPD, a AST apresenta mediana de 42~IU/L e máximo de 4.929~IU/L; após a transformação, esses valores passam a 3,76 e 8,50, respectivamente. A adição de uma unidade evita a indefinição do logaritmo para valores nulos. Como a transformação nem sempre reduz a assimetria, seu efeito deve ser verificado pelo recálculo do coeficiente de assimetria \cite{Feng2014Log}. Por depender apenas do valor de cada observação, e não de parâmetros estimados a partir dos dados, a transformação pode ser aplicada antes da divisão entre treino e teste sem ocasionar vazamento \cite{Kaufman2012Leakage}.
+em que $x$ é o valor original e $x'$, o valor transformado. A adição de uma unidade evita a indefinição do logaritmo para valores nulos. A transformação comprime proporcionalmente mais os valores elevados do que os reduzidos, preservando a ordem entre as observações.
+
+No ILPD, a AST apresenta mediana de 42~IU/L e máximo de 4.929~IU/L; após a transformação, esses valores passam a 3,76 e 8,50, respectivamente. Como a transformação nem sempre reduz a assimetria, seu efeito deve ser verificado pelo recálculo do coeficiente de assimetria \cite{Feng2014Log}. Por depender apenas do valor de cada observação, e não de parâmetros estimados a partir dos dados, a transformação pode ser aplicada antes da divisão entre treino e teste sem ocasionar vazamento \cite{Kaufman2012Leakage}.
 
 A padronização (\textit{z-score}), definida por $z = (x - \bar{x})/s$, expressa cada valor em número de desvios-padrão em relação à média, de modo que todas as variáveis passam a ter média zero e desvio-padrão unitário. Como a média $\bar{x}$ e o desvio-padrão $s$ são estimados a partir dos dados, devem ser calculados apenas no conjunto de treino e, posteriormente, aplicados ao conjunto de teste \cite{Kapoor2023Leakage}.
 
@@ -164,9 +170,7 @@ A principal vantagem do modelo é a interpretação direta de seus coeficientes:
 
 Uma árvore de decisão classifica uma observação por meio de uma sequência de regras sobre as variáveis, organizadas hierarquicamente, até alcançar um nó terminal, denominado folha, que indica a classe prevista \cite{Hastie2009Elements}. A Figura~\ref{fig:fund_arvore} apresenta um exemplo ilustrativo. Árvores individuais são de fácil interpretação, mas instáveis: pequenas alterações no conjunto de treino podem produzir árvores substancialmente diferentes \cite{Hastie2009Elements}.
 
-Os métodos de \textit{ensemble} combinam múltiplas árvores para reduzir essa instabilidade. No \textit{bagging}, as árvores são treinadas de forma independente, cada uma em uma amostra distinta dos dados, e suas previsões são combinadas por votação. No \textit{boosting}, as árvores são treinadas sequencialmente, cada uma buscando corrigir os erros das anteriores \cite{Hastie2009Elements}. Em contrapartida, o modelo resultante perde a interpretabilidade direta \cite{Hastie2009Elements} e passa a ser considerado um modelo de caixa-preta \cite{Rudin2019Stop}.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[
     perg/.style={rectangle, rounded corners, draw, thick, align=center, font=\footnotesize, inner sep=4pt},
@@ -184,6 +188,8 @@ Os métodos de \textit{ensemble} combinam múltiplas árvores para reduzir essa 
 \label{fig:fund_arvore}
 {\small Fonte: elaborado pelo autor.}
 \end{figure}
+
+Os métodos de \textit{ensemble} combinam múltiplas árvores para reduzir essa instabilidade. No \textit{bagging}, as árvores são treinadas de forma independente, cada uma em uma amostra distinta dos dados, e suas previsões são combinadas por votação. No \textit{boosting}, as árvores são treinadas sequencialmente, cada uma buscando corrigir os erros das anteriores \cite{Hastie2009Elements}. Em contrapartida, o modelo resultante perde a interpretabilidade direta \cite{Hastie2009Elements} e passa a ser considerado um modelo de caixa-preta \cite{Rudin2019Stop}.
 
 \subsection{\textit{Random Forest}}
 \label{sec:fund_rf}
@@ -219,7 +225,7 @@ Além do ajuste aos dados de treino, é necessário estimar o desempenho do mode
 
 Na validação cruzada $k$-\textit{fold}, o conjunto de treino é dividido em $k$ partes de tamanhos semelhantes, denominadas \textit{folds}. O modelo é treinado com $k-1$ partes e avaliado na parte restante, procedimento repetido até que cada parte tenha sido utilizada uma vez para avaliação (Figura~\ref{fig:fund_cv}). O desempenho estimado corresponde à média das $k$ avaliações \cite{Hastie2009Elements}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1.9cm, y=0.62cm]
 \foreach \lin in {1,...,5} {
@@ -241,14 +247,16 @@ Na validação cruzada $k$-\textit{fold}, o conjunto de treino é dividido em $k
 {\small Fonte: elaborado pelo autor.}
 \end{figure}
 
-As previsões obtidas para as observações da parte reservada, produzidas por um modelo que não as utilizou no ajuste, são denominadas previsões fora da partição (\textit{out-of-fold}). Ao final das $k$ rodadas, cada observação do treino dispõe de uma previsão desse tipo, o que permite, entre outras aplicações, a escolha do limiar de decisão sem o uso do conjunto de teste (Seção~\ref{sec:fund_limiar}). A estratificação preserva, em cada parte, a proporção de classes da base. Os valores mais utilizados de $k$ são 5 e 10, que representam um compromisso entre o viés e a variância da estimativa \cite{Hastie2009Elements}. Como o resultado depende da alocação das observações entre as partes, o procedimento pode ser repetido com diferentes sorteios, o que reduz a variabilidade da estimativa \cite{Kim2009Estimating}.
+As previsões obtidas para as observações da parte reservada, produzidas por um modelo que não as utilizou no ajuste, são denominadas previsões fora da partição (\textit{out-of-fold}). Ao final das $k$ rodadas, cada observação do treino dispõe de uma previsão desse tipo, o que permite, entre outras aplicações, a escolha do limiar de decisão sem o uso do conjunto de teste (Seção~\ref{sec:fund_limiar}).
+
+A estratificação preserva, em cada parte, a proporção de classes da base. Os valores mais utilizados de $k$ são 5 e 10, que representam um compromisso entre o viés e a variância da estimativa \cite{Hastie2009Elements}. Como o resultado depende da alocação das observações entre as partes, o procedimento pode ser repetido com diferentes sorteios, o que reduz a variabilidade da estimativa \cite{Kim2009Estimating}.
 
 \subsection{Hiperparâmetros e Sua Otimização}
 \label{sec:fund_hiperparametros}
 
-Os parâmetros de um modelo são estimados a partir dos dados durante o treinamento, como os coeficientes da Regressão Logística. Os hiperparâmetros, por sua vez, são definidos antes do treinamento e controlam o processo de aprendizado, como o número de variáveis consideradas em cada divisão do \textit{Random Forest}, a profundidade máxima das árvores e a taxa de aprendizado do XGBoost \cite{Probst2019Hyperparameters}.
+Os parâmetros de um modelo são estimados a partir dos dados durante o treinamento, como os coeficientes da Regressão Logística. Os hiperparâmetros, por sua vez, são definidos antes do treinamento e controlam o processo de aprendizado, como o número de variáveis consideradas em cada divisão do \textit{Random Forest}, a profundidade máxima das árvores e a taxa de aprendizado do XGBoost \cite{Probst2019Hyperparameters}. A otimização de hiperparâmetros consiste em avaliar diferentes combinações, em geral por validação cruzada, e selecionar a de melhor desempenho.
 
-A otimização de hiperparâmetros consiste em avaliar diferentes combinações, em geral por validação cruzada, e selecionar a de melhor desempenho. Na busca em grade, avaliam-se todas as combinações de um conjunto predefinido de valores, cujo número cresce exponencialmente com a quantidade de hiperparâmetros \cite{Bergstra2012Random}. Na busca aleatória, avalia-se um número fixo de combinações sorteadas, estratégia que tende a obter resultados comparáveis aos da busca em grade com custo computacional muito inferior \cite{Bergstra2012Random}. Como a combinação selecionada é justamente a de melhor desempenho na validação cruzada, a estimativa obtida nessa etapa tende a ser otimista \cite{Cawley2010OverFitting}; por isso, o desempenho final deve ser estimado em um conjunto de teste que não tenha participado da seleção.
+Na busca em grade, avaliam-se todas as combinações de um conjunto predefinido de valores, cujo número cresce exponencialmente com a quantidade de hiperparâmetros \cite{Bergstra2012Random}. Na busca aleatória, avalia-se um número fixo de combinações sorteadas, estratégia que tende a obter resultados comparáveis aos da busca em grade com custo computacional muito inferior \cite{Bergstra2012Random}. Como a combinação selecionada é justamente a de melhor desempenho na validação cruzada, a estimativa obtida nessa etapa tende a ser otimista \cite{Cawley2010OverFitting}; por isso, o desempenho final deve ser estimado em um conjunto de teste que não tenha participado da seleção.
 
 \subsection{Métricas de Desempenho}
 \label{sec:fund_metricas}
@@ -256,7 +264,7 @@ A otimização de hiperparâmetros consiste em avaliar diferentes combinações,
 
 Os modelos utilizados neste trabalho estimam a probabilidade de doença. A classe prevista é obtida pela comparação dessa probabilidade com um limiar de decisão, de modo que observações com probabilidade igual ou superior ao limiar são classificadas como positivas. A matriz de confusão (Tabela~\ref{tab:matriz_confusao}) cruza as classes previstas com as classes reais e define quatro resultados: verdadeiros positivos (VP), falsos negativos (FN), verdadeiros negativos (VN) e falsos positivos (FP) \cite{Fawcett2006Introduction}.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \begin{tabular}{llcc}
 \hline
@@ -295,21 +303,25 @@ Por ser estimada a partir de uma amostra, a AUC-ROC está sujeita a incerteza, e
 \subsection{Limiar de Decisão}
 \label{sec:fund_limiar}
 
-O limiar de 0,5 minimiza o custo esperado dos erros apenas quando as probabilidades previstas são bem calibradas, isto é, correspondem às frequências observadas, e quando os dois tipos de erro têm o mesmo custo \cite{Elkan2001Foundations}. Na triagem clínica, avaliação inicial destinada a identificar os pacientes que necessitam de investigação adicional, os custos dos dois tipos de erro são, em geral, distintos: o falso negativo faz com que pacientes doentes deixem de ser identificados, ao passo que o falso positivo conduz à realização de exames diagnósticos subsequentes \cite{Habibzadeh2016Determining}. Nesse contexto, justifica-se a adoção de limiares inferiores a 0,5, que aumentam a sensibilidade à custa da especificidade \cite{Habibzadeh2016Determining}.
+O limiar de 0,5 minimiza o custo esperado dos erros apenas quando as probabilidades previstas são bem calibradas, isto é, correspondem às frequências observadas, e quando os dois tipos de erro têm o mesmo custo \cite{Elkan2001Foundations}. Na triagem clínica, avaliação inicial destinada a identificar os pacientes que necessitam de investigação adicional, os custos dos dois tipos de erro são, em geral, distintos.
+
+O falso negativo faz com que pacientes doentes deixem de ser identificados, ao passo que o falso positivo conduz à realização de exames diagnósticos subsequentes \cite{Habibzadeh2016Determining}. Nesse contexto, justifica-se a adoção de limiares inferiores a 0,5, que aumentam a sensibilidade à custa da especificidade \cite{Habibzadeh2016Determining}.
 
 Uma estratégia para priorizar a sensibilidade consiste em fixar uma meta mínima, como 90\%, e selecionar o maior limiar que a satisfaz, preservando a maior especificidade possível \cite{Habibzadeh2016Determining}. Essa escolha deve ser realizada em dados distintos daqueles utilizados na avaliação, pois o ajuste do limiar nas próprias previsões do conjunto de teste produziria estimativas otimistas \cite{Leeflang2008Bias}. A escolha a partir das previsões fora da partição da validação cruzada (Seção~\ref{sec:fund_cv}) preserva o conjunto de teste como estimativa independente.
 
 \subsection{Calibração}
 \label{sec:fund_calibracao}
 
-A calibração refere-se à confiabilidade das probabilidades previstas \cite{vandenGoorbergh2022Harm}: em um modelo bem calibrado, as probabilidades correspondem às proporções observadas do desfecho, e a curva de calibração, que relaciona umas às outras, acompanha a diagonal \cite{Carriero2025Harms}. A calibração é resumida por dois coeficientes, obtidos por regressão logística no conjunto de avaliação. O intercepto de calibração é o intercepto $a$ do modelo $\mathrm{logit}\,P(Y = 1) = a + \mathrm{LP}$, em que LP é o logito da probabilidade prevista, com coeficiente fixado em 1; valores negativos indicam que as probabilidades são, em média, superestimadas, e positivos, que são subestimadas. A inclinação de calibração é o coeficiente $b$ do modelo $\mathrm{logit}\,P(Y = 1) = a' + b\,\mathrm{LP}$; valores inferiores a 1 indicam probabilidades extremas demais, isto é, próximas de 0 ou de 1, e superiores a 1, probabilidades excessivamente concentradas em torno da proporção de eventos \cite{vandenGoorbergh2022Harm}. A calibração ideal corresponde a intercepto 0 e inclinação 1 \cite{Carriero2025Harms}.
+A calibração refere-se à confiabilidade das probabilidades previstas \cite{vandenGoorbergh2022Harm}: em um modelo bem calibrado, as probabilidades correspondem às proporções observadas do desfecho, e a curva de calibração, que relaciona umas às outras, acompanha a diagonal \cite{Carriero2025Harms}. A calibração é resumida por dois coeficientes, obtidos por regressão logística no conjunto de avaliação. O intercepto de calibração é o intercepto $a$ do modelo $\mathrm{logit}\,P(Y = 1) = a + \mathrm{LP}$, em que LP é o logito da probabilidade prevista, com coeficiente fixado em 1; valores negativos indicam que as probabilidades são, em média, superestimadas, e positivos, que são subestimadas.
 
-O escore de Brier, média dos quadrados das diferenças entre as probabilidades previstas e os desfechos observados, reflete simultaneamente a discriminação e a calibração e é igual a zero em um modelo perfeito \cite{Carriero2025Harms}.
+A inclinação de calibração é o coeficiente $b$ do modelo $\mathrm{logit}\,P(Y = 1) = a' + b\,\mathrm{LP}$; valores inferiores a 1 indicam probabilidades extremas demais, isto é, próximas de 0 ou de 1, e superiores a 1, probabilidades excessivamente concentradas em torno da proporção de eventos \cite{vandenGoorbergh2022Harm}. A calibração ideal corresponde a intercepto 0 e inclinação 1 \cite{Carriero2025Harms}. O escore de Brier, média dos quadrados das diferenças entre as probabilidades previstas e os desfechos observados, reflete simultaneamente a discriminação e a calibração e é igual a zero em um modelo perfeito \cite{Carriero2025Harms}.
 
 \section{Interpretabilidade de Modelos}
 \label{sec:fund_interpretabilidade}
 
-Interpretabilidade é a capacidade de compreender os fatores que levaram um modelo a produzir determinada previsão, isto é, quais variáveis a influenciaram e em que sentido. Em aplicações na área da saúde, a interpretabilidade é necessária para que o profissional possa avaliar a recomendação do modelo, para que os erros possam ser compreendidos e para que se verifique se o modelo se apoia em características que não deveriam influenciar a decisão \cite{Amann2020Explainability}. A Regressão Logística é interpretável por construção, pois seus coeficientes expressam diretamente o efeito de cada variável \cite{Hosmer2013Applied}. Os métodos de \textit{ensemble}, que combinam dezenas ou centenas de árvores, exigem métodos de explicação aplicados após o treinamento (\textit{post-hoc}) \cite{Markus2020Role}. Como essas explicações constituem aproximações do funcionamento do modelo \cite{Rudin2019Stop}, recomenda-se empregá-las como instrumento de desenvolvimento e auditoria dos modelos, e não como justificativa de decisões individuais \cite{Ghassemi2021False}, e preferir modelos interpretáveis quando o desempenho for equivalente \cite{Rudin2019Stop}.
+Interpretabilidade é a capacidade de compreender os fatores que levaram um modelo a produzir determinada previsão, isto é, quais variáveis a influenciaram e em que sentido. Em aplicações na área da saúde, a interpretabilidade é necessária para que o profissional possa avaliar a recomendação do modelo, para que os erros possam ser compreendidos e para que se verifique se o modelo se apoia em características que não deveriam influenciar a decisão \cite{Amann2020Explainability}.
+
+A Regressão Logística é interpretável por construção, pois seus coeficientes expressam diretamente o efeito de cada variável \cite{Hosmer2013Applied}. Os métodos de \textit{ensemble}, que combinam dezenas ou centenas de árvores, exigem métodos de explicação aplicados após o treinamento (\textit{post-hoc}) \cite{Markus2020Role}. Como essas explicações constituem aproximações do funcionamento do modelo \cite{Rudin2019Stop}, recomenda-se empregá-las como instrumento de desenvolvimento e auditoria dos modelos, e não como justificativa de decisões individuais \cite{Ghassemi2021False}, e preferir modelos interpretáveis quando o desempenho for equivalente \cite{Rudin2019Stop}.
 
 As explicações podem ser globais, quando descrevem o comportamento do modelo como um todo, como a importância média de cada variável, ou locais, quando explicam a previsão atribuída a uma observação específica \cite{Markus2020Role}. Os dois tipos são complementares, uma vez que uma variável de baixa importância média pode ser determinante para a previsão de um paciente em particular \cite{Lundberg2020Trees}.
 
@@ -332,11 +344,17 @@ em que $f(\mathbf{x})$ é a previsão do modelo para a observação $\mathbf{x}$
 \label{sec:fund_estimacao}
 \label{sec:fund_dependencia}
 
-O cálculo exato dos valores de Shapley exige a avaliação de um número de subconjuntos de variáveis que cresce exponencialmente, o que o torna inviável para a maioria dos modelos \cite{Lundberg2020Trees}. Para modelos baseados em árvores, o algoritmo TreeSHAP \cite{Lundberg2020Trees} explora a estrutura das árvores para obter os valores de forma exata e eficiente. Para os demais modelos, os valores podem ser estimados por simulação de Monte Carlo \cite{Strumbelj2010Efficient}: a cada repetição, sorteiam-se uma ordem das variáveis e uma instância de referência, e calcula-se a diferença entre as previsões para duas instâncias que combinam valores da observação explicada e da instância sorteada e que diferem apenas no valor da variável analisada; a média dessas diferenças estima o valor de Shapley da variável. A estimativa está sujeita a erro aleatório, que diminui com o número de repetições \cite{Strumbelj2010Efficient, Castro2009Polynomial}, o que exige a fixação da semente aleatória.
+O cálculo exato dos valores de Shapley exige a avaliação de um número de subconjuntos de variáveis que cresce exponencialmente, o que o torna inviável para a maioria dos modelos \cite{Lundberg2020Trees}. Para modelos baseados em árvores, o algoritmo TreeSHAP \cite{Lundberg2020Trees} explora a estrutura das árvores para obter os valores de forma exata e eficiente.
 
-A estimação requer ainda uma escolha conceitual quanto ao tratamento das variáveis não incluídas em cada subconjunto. Na abordagem \textit{marginal}, essas variáveis recebem valores sorteados de outras observações, independentemente das variáveis conhecidas; na abordagem \textit{condicional}, os valores são sorteados respeitando a relação com as variáveis conhecidas \cite{Aas2021Explaining}. A primeira descreve o funcionamento do modelo, e a segunda, a relação entre as variáveis e a previsão nos dados \cite{Chen2020TrueToModel, Chen2023Algorithms}. A simulação de Monte Carlo corresponde à abordagem marginal, ao passo que o TreeSHAP, em sua versão dependente do caminho, que utiliza as informações de cobertura armazenadas nas árvores em lugar de um conjunto de referência, aproxima a condicional \cite{Lundberg2020Trees, Chen2023Algorithms}.
+Para os demais modelos, os valores podem ser estimados por simulação de Monte Carlo \cite{Strumbelj2010Efficient}: a cada repetição, sorteiam-se uma ordem das variáveis e uma instância de referência, e calcula-se a diferença entre as previsões para duas instâncias que combinam valores da observação explicada e da instância sorteada e que diferem apenas no valor da variável analisada; a média dessas diferenças estima o valor de Shapley da variável. A estimativa está sujeita a erro aleatório, que diminui com o número de repetições \cite{Strumbelj2010Efficient, Castro2009Polynomial}, o que exige a fixação da semente aleatória.
 
-A distinção é relevante na presença de variáveis correlacionadas. Na abordagem condicional, a contribuição tende a ser repartida entre as variáveis correlacionadas \cite{Chen2020TrueToModel, Chen2023Algorithms}. Na abordagem marginal, a contribuição é atribuída à variável efetivamente utilizada pelo modelo, mas o modelo é avaliado em combinações de valores pouco plausíveis \cite{Chen2020TrueToModel}. Assim, divergências entre os rankings de importância de diferentes modelos podem refletir tanto padrões distintos aprendidos quanto propriedades do método de estimação. Além disso, valores SHAP calculados em escalas diferentes, como probabilidade e logaritmo da chance, não são comparáveis em magnitude, uma vez que os valores SHAP são expressos na unidade da saída do modelo \cite{Lundberg2020Trees}, devendo a comparação entre modelos basear-se na ordem de importância das variáveis e no sentido de seus efeitos.
+A estimação requer ainda uma escolha conceitual quanto ao tratamento das variáveis não incluídas em cada subconjunto. Na abordagem \textit{marginal}, essas variáveis recebem valores sorteados de outras observações, independentemente das variáveis conhecidas; na abordagem \textit{condicional}, os valores são sorteados respeitando a relação com as variáveis conhecidas \cite{Aas2021Explaining}.
+
+A abordagem marginal descreve o funcionamento do modelo, e a condicional, a relação entre as variáveis e a previsão nos dados \cite{Chen2020TrueToModel, Chen2023Algorithms}. A simulação de Monte Carlo corresponde à abordagem marginal, ao passo que o TreeSHAP, em sua versão dependente do caminho, que utiliza as informações de cobertura armazenadas nas árvores em lugar de um conjunto de referência, aproxima a condicional \cite{Lundberg2020Trees, Chen2023Algorithms}.
+
+A distinção é relevante na presença de variáveis correlacionadas. Na abordagem condicional, a contribuição tende a ser repartida entre as variáveis correlacionadas \cite{Chen2020TrueToModel, Chen2023Algorithms}. Na abordagem marginal, a contribuição é atribuída à variável efetivamente utilizada pelo modelo, mas o modelo é avaliado em combinações de valores pouco plausíveis \cite{Chen2020TrueToModel}.
+
+Assim, divergências entre os rankings de importância de diferentes modelos podem refletir tanto padrões distintos aprendidos quanto propriedades do método de estimação. Além disso, valores SHAP calculados em escalas diferentes, como probabilidade e logaritmo da chance, não são comparáveis em magnitude, uma vez que os valores SHAP são expressos na unidade da saída do modelo \cite{Lundberg2020Trees}, devendo a comparação entre modelos basear-se na ordem de importância das variáveis e no sentido de seus efeitos.
 
 \subsection{Visualizações e Resumos dos Valores SHAP}
 \label{sec:fund_visualizacoes}
@@ -353,13 +371,15 @@ Os valores SHAP de um conjunto de observações compõem uma matriz com uma linh
 \section{Viés Algorítmico e Equidade em Saúde}
 \label{sec:fund_vies}
 
-Viés algorítmico é a tendência de um modelo a apresentar desempenho sistematicamente inferior para determinados grupos de indivíduos \cite{Rajkomar2018Ensuring}. Esse viés pode decorrer da sub-representação de um grupo nos dados, que leva o modelo a aprender predominantemente os padrões do grupo majoritário, ou de diferenças na manifestação da doença entre os grupos \cite{Rajkomar2018Ensuring}. No ILPD, cerca de três quartos dos pacientes são do sexo masculino, e \citeonline{Straw2022Investigating}, ao reproduzir modelos publicados para essa base, observaram maior taxa de falsos negativos entre as pacientes do sexo feminino. Em um contexto de triagem, essa disparidade implicaria menor probabilidade de encaminhamento das mulheres doentes para investigação \cite{Straw2022Investigating}.
+Viés algorítmico é a tendência de um modelo a apresentar desempenho sistematicamente inferior para determinados grupos de indivíduos \cite{Rajkomar2018Ensuring}. Esse viés pode decorrer da sub-representação de um grupo nos dados, que leva o modelo a aprender predominantemente os padrões do grupo majoritário, ou de diferenças na manifestação da doença entre os grupos \cite{Rajkomar2018Ensuring}.
 
-A auditoria de viés consiste em avaliar o desempenho separadamente em cada grupo \cite{Rajkomar2018Ensuring}. As métricas mais adequadas para essa comparação são a sensibilidade, a especificidade e a AUC-ROC, calculadas dentro de cada classe e, portanto, independentes da prevalência; a precisão, ao contrário, tende a ser maior no grupo com maior prevalência, mesmo que o desempenho do modelo seja equivalente \cite{Fawcett2006Introduction}. A identificação de uma disparidade não esclarece sua causa; para investigá-la, a análise de interpretabilidade pode verificar se a relevância das variáveis difere entre os grupos \cite{Straw2022Investigating} e se o modelo depende do atributo sensível, diretamente ou por meio de variáveis correlacionadas \cite{Chen2020TrueToModel}.
+No ILPD, cerca de três quartos dos pacientes são do sexo masculino, e \citeonline{Straw2022Investigating}, ao reproduzir modelos publicados para essa base, observaram maior taxa de falsos negativos entre as pacientes do sexo feminino. Em um contexto de triagem, essa disparidade implicaria menor probabilidade de encaminhamento das mulheres doentes para investigação \cite{Straw2022Investigating}.
+
+A auditoria de viés consiste em avaliar o desempenho separadamente em cada grupo \cite{Rajkomar2018Ensuring}. As métricas mais adequadas para essa comparação são a sensibilidade, a especificidade e a AUC-ROC, calculadas dentro de cada classe e, portanto, independentes da prevalência; a precisão, ao contrário, tende a ser maior no grupo com maior prevalência, mesmo que o desempenho do modelo seja equivalente \cite{Fawcett2006Introduction}.
+
+A identificação de uma disparidade, contudo, não esclarece sua causa. Para investigá-la, a análise de interpretabilidade pode verificar se a relevância das variáveis difere entre os grupos \cite{Straw2022Investigating} e se o modelo depende do atributo sensível, diretamente ou por meio de variáveis correlacionadas \cite{Chen2020TrueToModel}.
 
 \section{Considerações Finais do Capítulo}
 \label{sec:fund_consideracoes}
 
-Este capítulo apresentou os conceitos que fundamentam o trabalho, organizados segundo as etapas do processo de descoberta de conhecimento: as características dos marcadores hepáticos e as técnicas para descrevê-los, os cuidados na preparação dos dados para evitar o vazamento de informação, o funcionamento dos quatro modelos comparados, as formas de estimar e comparar seu desempenho e os métodos de interpretação de suas previsões, com ênfase nos valores SHAP. Discutiu-se, ainda, a possibilidade de desempenho desigual entre grupos de pacientes, que motiva a análise estratificada por sexo.
-
-O capítulo seguinte descreve a aplicação desses conceitos à base ILPD, detalhando as escolhas e os parâmetros adotados em cada etapa.
+Este capítulo apresentou os conceitos que fundamentam o trabalho, organizados segundo as etapas do processo de descoberta de conhecimento: as características dos marcadores hepáticos e as técnicas para descrevê-los, os cuidados na preparação dos dados para evitar o vazamento de informação, o funcionamento dos quatro modelos comparados, as formas de estimar e comparar seu desempenho e os métodos de interpretação de suas previsões, com ênfase nos valores SHAP. Discutiu-se, ainda, a possibilidade de desempenho desigual entre grupos de pacientes, que motiva a análise estratificada por sexo. O capítulo seguinte descreve a aplicação desses conceitos à base ILPD, detalhando as escolhas e os parâmetros adotados em cada etapa.

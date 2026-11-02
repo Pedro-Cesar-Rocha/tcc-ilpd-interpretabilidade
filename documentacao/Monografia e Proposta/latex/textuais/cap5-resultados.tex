@@ -35,14 +35,14 @@ A divisão resultou em 457 pacientes no conjunto de treino e 113 no conjunto de 
 
 No conjunto de treino completo, o SMOTE gerou 132 observações sintéticas da classe minoritária. A razão entre as classes passou de aproximadamente 2,5:1 (325 doentes e 132 saudáveis) para 1,2:1 (325 doentes e 264 saudáveis), conforme a Figura~\ref{fig:res_smote}; o desbalanceamento foi, portanto, reduzido, mas não eliminado.
 
-As médias das observações sintéticas diferiram em menos de 0,05 desvio-padrão das médias dos pacientes saudáveis originais, o que indica que as amostras geradas permanecem na região do espaço ocupada pela classe minoritária. Apenas uma observação sintética apresentou valor intermediário para a variável sexo e foi corrigida.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.75\textwidth]{figuras/cap5-resultados/smote_antes_depois.png}
 \caption{Distribuição das classes no conjunto de treino antes e depois do SMOTE.}
 \label{fig:res_smote}
 \end{figure}
+
+As médias das observações sintéticas diferiram em menos de 0,05 desvio-padrão das médias dos pacientes saudáveis originais, o que indica que as amostras geradas permanecem na região do espaço ocupada pela classe minoritária. Apenas uma observação sintética apresentou valor intermediário para a variável sexo e foi corrigida.
 
 % =============================================================================
 \section{Treinamento e Validação Cruzada}
@@ -53,15 +53,7 @@ As médias das observações sintéticas diferiram em menos de 0,05 desvio-padr�
 
 A Tabela~\ref{tab:res_hiper} apresenta as combinações de hiperparâmetros selecionadas pela busca aleatória, que correspondem, em todos os casos, a modelos de baixa complexidade:
 
-\begin{itemize}
-    \item no \textit{Random Forest}, foi selecionado \texttt{mtry} = 1, de modo que cada divisão considera uma única variável sorteada;
-    \item no XGBoost, foram selecionadas apenas 24 árvores, cada uma com acesso a cerca de um terço das variáveis, e um valor elevado de \texttt{gamma} (7,33), que restringe as divisões àquelas que reduzem substancialmente a função de perda;
-    \item no LightGBM, foram selecionadas 200 árvores com no máximo quatro folhas e taxa de aprendizado reduzida.
-\end{itemize}
-
-Em uma base pequena e com classes sobrepostas, a validação cruzada favoreceu modelos que capturam poucos padrões, mais robustos, em detrimento de modelos capazes de se ajustar a particularidades do conjunto de treino. Essa característica tem implicações para a interpretabilidade, discutidas na Seção~\ref{sec:res_shap_global}.
-
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \begin{tabular}{lll}
 \hline
@@ -89,13 +81,19 @@ LightGBM & \texttt{num\_leaves} & 4 \\
 \label{tab:res_hiper}
 \end{table}
 
+\begin{itemize}
+    \item no \textit{Random Forest}, foi selecionado \texttt{mtry} = 1, de modo que cada divisão considera uma única variável sorteada;
+    \item no XGBoost, foram selecionadas apenas 24 árvores, cada uma com acesso a cerca de um terço das variáveis, e um valor elevado de \texttt{gamma} (7,33), que restringe as divisões àquelas que reduzem substancialmente a função de perda;
+    \item no LightGBM, foram selecionadas 200 árvores com no máximo quatro folhas e taxa de aprendizado reduzida.
+\end{itemize}
+
+Em uma base pequena e com classes sobrepostas, a validação cruzada favoreceu modelos que capturam poucos padrões, mais robustos, em detrimento de modelos capazes de se ajustar a particularidades do conjunto de treino. Essa característica tem implicações para a interpretabilidade, discutidas na Seção~\ref{sec:res_shap_global}.
+
 \subsection{Desempenho na Validação Cruzada}
 
-Na validação cruzada, a Regressão Logística obteve a maior AUC-ROC média (0,753), e os três modelos de \textit{ensemble} apresentaram valores muito próximos entre si, entre 0,720 e 0,725 (Tabela~\ref{tab:res_cv} e Figura~\ref{fig:res_cv}).
+Na validação cruzada, a Regressão Logística obteve a maior AUC-ROC média (0,753), e os três modelos de \textit{ensemble} apresentaram valores muito próximos entre si, entre 0,720 e 0,725 (Tabela~\ref{tab:res_cv} e Figura~\ref{fig:res_cv}). A variabilidade entre as partições, entretanto, foi consideravelmente superior às diferenças entre as médias dos modelos: no \textit{Random Forest}, a AUC-ROC variou de 0,581 a 0,810. Como a ordenação dos modelos pode variar conforme a composição das partições, a comparação estatística foi realizada no conjunto de teste (Seção~\ref{sec:res_teste}).
 
-A variabilidade entre as partições, entretanto, foi consideravelmente superior às diferenças entre as médias dos modelos: no \textit{Random Forest}, a AUC-ROC variou de 0,581 a 0,810. Como a ordenação dos modelos pode variar conforme a composição das partições, a comparação estatística foi realizada no conjunto de teste (Seção~\ref{sec:res_teste}).
-
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \begin{tabular}{lcccccc}
 \hline
@@ -112,7 +110,7 @@ LightGBM               & 0,720 & 0,064 & 0,607 & 0,792 & 0,685 & 0,659 \\
 \label{tab:res_cv}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.9\textwidth]{figuras/cap5-resultados/cv_comparacao_modelos.png}
 \caption{Distribuição da AUC-ROC nas 15 partições de validação. Cada ponto é uma partição, e o losango indica a média.}
@@ -124,13 +122,7 @@ LightGBM               & 0,720 & 0,064 & 0,607 & 0,792 & 0,685 & 0,659 \\
 
 Sete variáveis apresentaram coeficiente significativo ao nível de 5\% (Tabela~\ref{tab:res_coef_lr}). A idade, a fosfatase alcalina e a ALT associaram-se ao aumento da chance de doença; a razão de chances de 1,79 da ALT, por exemplo, indica que o aumento de um desvio-padrão no logaritmo desse exame multiplica a chance de doença por aproximadamente 1,8.
 
-As duas bilirrubinas e a AST, embora estejam entre as variáveis com maiores diferenças de média entre as classes, não apresentaram coeficientes significativos. Esse resultado é característico de preditores fortemente correlacionados: como cada par carrega informação semelhante, o modelo não consegue separar o efeito individual de cada variável, e a variância das estimativas aumenta \cite{Dormann2013Collinearity}.
-
-O mesmo fenômeno explica os coeficientes das proteínas. As proteínas totais e a albumina receberam os maiores coeficientes em valor absoluto, com sinais opostos (razões de chances de 7,85 e 0,058), e a razão albumina/globulina apresentou razão de chances de 3,81, indicando aumento da chance de doença, embora seja menor nos doentes (Tabela~\ref{tab:medias_classe}). Como essas três variáveis são redundantes, seus coeficientes compensam-se mutuamente e somente sua combinação possui interpretação clara. Esse resultado evidencia que mesmo o modelo considerado interpretável exige cautela: a leitura isolada dos coeficientes, sem considerar a estrutura de correlação dos dados, conduziria a conclusões clinicamente incoerentes.
-
-Por fim, o coeficiente do sexo foi negativo (razão de chances de 0,81; $p = 0{,}037$), indicando que, entre pacientes com os mesmos valores de exames, a chance estimada de doença é ligeiramente menor para os homens. Esse resultado não contradiz a maior proporção de doentes entre os homens na base, uma vez que o coeficiente é condicional aos demais preditores, ao passo que a proporção geral não o é \cite[p.~67]{Hosmer2013Applied}.
-
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \begin{tabular}{lrrr}
 \hline
@@ -155,6 +147,12 @@ AG\_Ratio                   & 1,338  & 3,809 & 0,002 \\
 \label{tab:res_coef_lr}
 \end{table}
 
+As duas bilirrubinas e a AST, embora estejam entre as variáveis com maiores diferenças de média entre as classes, não apresentaram coeficientes significativos. Esse resultado é característico de preditores fortemente correlacionados: como cada par carrega informação semelhante, o modelo não consegue separar o efeito individual de cada variável, e a variância das estimativas aumenta \cite{Dormann2013Collinearity}.
+
+O mesmo fenômeno explica os coeficientes das proteínas. As proteínas totais e a albumina receberam os maiores coeficientes em valor absoluto, com sinais opostos (razões de chances de 7,85 e 0,058), e a razão albumina/globulina apresentou razão de chances de 3,81, indicando aumento da chance de doença, embora seja menor nos doentes (Tabela~\ref{tab:medias_classe}). Como essas três variáveis são redundantes, seus coeficientes compensam-se mutuamente e somente sua combinação possui interpretação clara. Esse resultado evidencia que mesmo o modelo considerado interpretável exige cautela: a leitura isolada dos coeficientes, sem considerar a estrutura de correlação dos dados, conduziria a conclusões clinicamente incoerentes.
+
+Por fim, o coeficiente do sexo foi negativo (razão de chances de 0,81; $p = 0{,}037$), indicando que, entre pacientes com os mesmos valores de exames, a chance estimada de doença é ligeiramente menor para os homens. Esse resultado não contradiz a maior proporção de doentes entre os homens na base, uma vez que o coeficiente é condicional aos demais preditores, ao passo que a proporção geral não o é \cite[p.~67]{Hosmer2013Applied}.
+
 % =============================================================================
 \section{Avaliação no Conjunto de Teste}
 \label{sec:res_teste}
@@ -164,13 +162,7 @@ AG\_Ratio                   & 1,338  & 3,809 & 0,002 \\
 
 As Tabelas~\ref{tab:res_teste} e~\ref{tab:res_confusao} apresentam o desempenho dos modelos no conjunto de teste. O \textit{Random Forest} obteve a maior AUC-ROC (0,787), seguido do LightGBM (0,761), do XGBoost (0,745) e da Regressão Logística (0,736). Uma AUC-ROC de 0,79 indica que, em um par formado por um paciente doente e um saudável sorteados ao acaso, o \textit{Random Forest} atribui maior probabilidade de doença ao paciente doente em cerca de 79\% dos casos \cite{Hanley1982Meaning}.
 
-Essa ordenação é praticamente inversa à observada na validação cruzada, na qual a Regressão Logística apresentou o melhor desempenho, o que sugere que as diferenças entre os modelos são pequenas em relação à incerteza das estimativas. De fato, os intervalos de confiança das quatro AUC-ROC sobrepõem-se amplamente e apresentam amplitude de cerca de 0,18, reflexo do reduzido número de pacientes saudáveis no conjunto de teste (32) \cite{Hanley1982Meaning}.
-
-As demais métricas evidenciam as limitações práticas dos modelos. A acurácia, entre 0,68 e 0,73, praticamente não supera a do classificador trivial que atribui a classe ``doente'' a todos os pacientes (0,717), o que confirma sua inadequação como métrica isolada \cite{Fawcett2006Introduction}. Além disso, os modelos deixaram de identificar entre 19 e 25 dos 81 doentes, o que corresponde a aproximadamente um em cada quatro pacientes doentes classificado como saudável.
-
-A acurácia obtida é inferior aos valores entre 91\% e 94\% relatados por estudos que buscam maximizar essa métrica no ILPD \cite{Md2023Enhanced, Mohamed2024Toward, Rani2025Enhancing, Saraf2026Hybrid}, mas próxima da observada por \citeonline{Straw2022Investigating}, que, ao reproduzir modelos publicados com essa base, obtiveram acurácias entre 71\% e 79\%. A diferença deve ser interpretada considerando o protocolo de avaliação adotado. Neste trabalho, a imputação, a padronização e o SMOTE foram ajustados apenas com os dados de treino, e o desempenho foi medido em um conjunto de teste separado desde a divisão inicial. Quando a sobreamostragem ou outras etapas de pré-processamento são aplicadas à base completa antes da divisão, informações do conjunto de teste passam a influenciar o treinamento, o que produz estimativas de desempenho otimistas \cite{Kapoor2023Leakage}. Como não se verificou se esse procedimento ocorreu nos estudos citados, a comparação indica apenas que acurácias obtidas com protocolos de avaliação distintos não são diretamente comparáveis; a magnitude desse efeito nos dados deste trabalho é estimada na Seção~\ref{sec:res_vazamento}.
-
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \begin{tabular}{lccccc}
 \hline
@@ -187,7 +179,7 @@ LightGBM               & 0,681 & 0,691 & 0,656 & 0,836 & 0,761 [0,671; 0,851] \\
 \par\vspace{2pt}{\footnotesize IC: intervalo de confiança pelo método de DeLong. Classificador trivial (todos doentes): acurácia 0,717 e especificidade 0.}
 \end{table}
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \begin{tabular}{lcccc}
 \hline
@@ -204,11 +196,21 @@ LightGBM               & 56 & 25 & 21 & 11 \\
 \label{tab:res_confusao}
 \end{table}
 
-Nenhuma das seis comparações pelo teste de DeLong foi estatisticamente significativa. A maior diferença, de 0,051 entre o \textit{Random Forest} e a Regressão Logística, apresentou valor-$p$ de 0,090, que passou a 0,541 após a correção de Bonferroni. Não há, portanto, evidência de que algum modelo apresente capacidade de discriminação superior à dos demais, e a complexidade adicional dos modelos de \textit{ensemble} não resultou em ganho comprovado em relação à Regressão Logística. Esse resultado é coerente com a revisão sistemática de \citeonline{Christodoulou2019Systematic} e com o estudo de coorte de \citeonline{Nusinovici2020Logistic}, que, em dados clínicos tabulares, não identificaram vantagem de desempenho dos métodos de aprendizado de máquina sobre a regressão logística.
+Essa ordenação é praticamente inversa à observada na validação cruzada, na qual a Regressão Logística apresentou o melhor desempenho, o que sugere que as diferenças entre os modelos são pequenas em relação à incerteza das estimativas. De fato, os intervalos de confiança das quatro AUC-ROC sobrepõem-se amplamente e apresentam amplitude de cerca de 0,18, reflexo do reduzido número de pacientes saudáveis no conjunto de teste (32) \cite{Hanley1982Meaning}.
 
-Esse resultado não deve, contudo, ser interpretado como evidência de equivalência entre os modelos, uma vez que a ausência de diferença estatisticamente significativa não demonstra que a diferença seja nula \cite{Altman1995Absence}. Com 81 doentes e 32 saudáveis, o conjunto de teste está abaixo do mínimo de aproximadamente 100 eventos e 100 não eventos sugerido para amostras de validação externa de modelos de predição, e diferenças de AUC-ROC entre 0,01 e 0,05, como as observadas, dificilmente seriam detectadas, uma vez que mesmo uma redução de 0,10 na AUC-ROC exigiu entre 81 e 106 eventos para ser detectada com poder de 80\% \cite{Vergouwe2005Substantial}. As curvas ROC (Figura~\ref{fig:res_roc}) cruzam-se em diversos pontos, sem que nenhum modelo apresente desempenho superior em toda a faixa de limiares.
+As demais métricas evidenciam as limitações práticas dos modelos. A acurácia, entre 0,68 e 0,73, praticamente não supera a do classificador trivial que atribui a classe ``doente'' a todos os pacientes (0,717), o que confirma sua inadequação como métrica isolada \cite{Fawcett2006Introduction}. Além disso, os modelos deixaram de identificar entre 19 e 25 dos 81 doentes, o que corresponde a aproximadamente um em cada quatro pacientes doentes classificado como saudável.
 
-\begin{figure}[htbp]
+A acurácia obtida é inferior aos valores entre 91\% e 94\% relatados por estudos que buscam maximizar essa métrica no ILPD \cite{Md2023Enhanced, Mohamed2024Toward, Rani2025Enhancing, Saraf2026Hybrid}, mas próxima da observada por \citeonline{Straw2022Investigating}, que, ao reproduzir modelos publicados com essa base, obtiveram acurácias entre 71\% e 79\%. A diferença deve ser interpretada considerando o protocolo de avaliação adotado. Neste trabalho, a imputação, a padronização e o SMOTE foram ajustados apenas com os dados de treino, e o desempenho foi medido em um conjunto de teste separado desde a divisão inicial.
+
+Quando a sobreamostragem ou outras etapas de pré-processamento são aplicadas à base completa antes da divisão, informações do conjunto de teste passam a influenciar o treinamento, o que produz estimativas de desempenho otimistas \cite{Kapoor2023Leakage}. Como não se verificou se esse procedimento ocorreu nos estudos citados, a comparação indica apenas que acurácias obtidas com protocolos de avaliação distintos não são diretamente comparáveis; a magnitude desse efeito nos dados deste trabalho é estimada na Seção~\ref{sec:res_vazamento}.
+
+Nenhuma das seis comparações pelo teste de DeLong foi estatisticamente significativa. A maior diferença, de 0,051 entre o \textit{Random Forest} e a Regressão Logística, apresentou valor-$p$ de 0,090, que passou a 0,541 após a correção de Bonferroni. Não há, portanto, evidência de que algum modelo apresente capacidade de discriminação superior à dos demais, e a complexidade adicional dos modelos de \textit{ensemble} não resultou em ganho comprovado em relação à Regressão Logística.
+
+Esse resultado é coerente com a revisão sistemática de \citeonline{Christodoulou2019Systematic} e com o estudo de coorte de \citeonline{Nusinovici2020Logistic}, que, em dados clínicos tabulares, não identificaram vantagem de desempenho dos métodos de aprendizado de máquina sobre a regressão logística. Ele não deve, contudo, ser interpretado como evidência de equivalência entre os modelos, uma vez que a ausência de diferença estatisticamente significativa não demonstra que a diferença seja nula \cite{Altman1995Absence}.
+
+Com 81 doentes e 32 saudáveis, o conjunto de teste está abaixo do mínimo de aproximadamente 100 eventos e 100 não eventos sugerido para amostras de validação externa de modelos de predição, e diferenças de AUC-ROC entre 0,01 e 0,05, como as observadas, dificilmente seriam detectadas, uma vez que mesmo uma redução de 0,10 na AUC-ROC exigiu entre 81 e 106 eventos para ser detectada com poder de 80\% \cite{Vergouwe2005Substantial}. As curvas ROC (Figura~\ref{fig:res_roc}) cruzam-se em diversos pontos, sem que nenhum modelo apresente desempenho superior em toda a faixa de limiares.
+
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.72\textwidth]{figuras/cap5-resultados/roc_teste.png}
 \caption{Curvas ROC dos quatro modelos no conjunto de teste. A diagonal tracejada representa um classificador aleatório.}
@@ -220,11 +222,7 @@ Esse resultado não deve, contudo, ser interpretado como evidência de equivalê
 
 Os limiares clínicos, definidos na validação cruzada para assegurar sensibilidade mínima de 90\%, situaram-se entre 0,320 e 0,375 (Tabela~\ref{tab:res_limiares}), valores consideravelmente inferiores a 0,5. Isso indica que a priorização da sensibilidade exige classificar como doentes pacientes com probabilidade prevista relativamente baixa.
 
-A meta de 90\% de sensibilidade manteve-se no conjunto de teste para a Regressão Logística, o \textit{Random Forest} e o LightGBM, que identificaram 73 dos 81 doentes, mas não para o XGBoost, cuja sensibilidade foi de 0,840. O custo dessa sensibilidade, entretanto, é elevado: a especificidade reduziu-se para valores entre 0,19 e 0,31, o que corresponde ao reconhecimento de apenas 6 a 10 dos 32 pacientes saudáveis.
-
-Nesse regime de alta sensibilidade, característico da triagem, os modelos acrescentam pouca informação em relação ao encaminhamento de todos os pacientes para investigação, alternativa com a qual o uso de um modelo de predição deve ser comparado \cite{Vickers2006Decision}. A precisão, entre 0,74 e 0,77, supera em apenas 2 a 5 pontos percentuais a prevalência de 0,717, que corresponderia à precisão do classificador trivial. Essa constatação, não evidenciada pelas métricas resumidas da Tabela~\ref{tab:res_teste}, reforça que a avaliação de modelos clínicos não deve restringir-se à AUC-ROC ou à acurácia \cite{VanCalster2025Evaluation}.
-
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \begin{tabular}{lcccc}
 \hline
@@ -240,18 +238,18 @@ LightGBM               & 0,360 & 0,901 & 0,281 & 0,760 \\
 \label{tab:res_limiares}
 \end{table}
 
+A meta de 90\% de sensibilidade manteve-se no conjunto de teste para a Regressão Logística, o \textit{Random Forest} e o LightGBM, que identificaram 73 dos 81 doentes, mas não para o XGBoost, cuja sensibilidade foi de 0,840. O custo dessa sensibilidade, entretanto, é elevado: a especificidade reduziu-se para valores entre 0,19 e 0,31, o que corresponde ao reconhecimento de apenas 6 a 10 dos 32 pacientes saudáveis.
+
+Nesse regime de alta sensibilidade, característico da triagem, os modelos acrescentam pouca informação em relação ao encaminhamento de todos os pacientes para investigação, alternativa com a qual o uso de um modelo de predição deve ser comparado \cite{Vickers2006Decision}. A precisão, entre 0,74 e 0,77, supera em apenas 2 a 5 pontos percentuais a prevalência de 0,717, que corresponderia à precisão do classificador trivial. Essa constatação, não evidenciada pelas métricas resumidas da Tabela~\ref{tab:res_teste}, reforça que a avaliação de modelos clínicos não deve restringir-se à AUC-ROC ou à acurácia \cite{VanCalster2025Evaluation}.
+
 As probabilidades produzidas pelos modelos também não devem ser interpretadas como riscos reais de doença. Estudos de simulação indicam que o balanceamento por reamostragem leva os modelos a superestimar a probabilidade de pertencer à classe minoritária, o que compromete a calibração, sem melhorar a capacidade de discriminação \cite{vandenGoorbergh2022Harm, Carriero2025Harms}. Como, neste trabalho, a classe minoritária é a dos pacientes saudáveis, as probabilidades tendem a subestimar a chance de doença: no \textit{Random Forest}, a probabilidade média prevista no conjunto de teste foi de 0,654, inferior à proporção real de doentes, de 0,717. A calibração é avaliada na Seção~\ref{sec:res_sem_smote}, na comparação com modelos treinados sem SMOTE.
 
 \subsection{Efeito do SMOTE}
 \label{sec:res_sem_smote}
 
-Os modelos treinados sem SMOTE apresentaram AUC-ROC praticamente igual à dos modelos com SMOTE na validação cruzada, com diferenças inferiores a 0,006, e, no conjunto de teste, diferenças entre $-0{,}027$ e $+0{,}030$, nenhuma estatisticamente significativa pelo teste de DeLong pareado (valores-$p$ entre 0,128 e 0,913) (Tabela~\ref{tab:res_sem_smote}).
+Os modelos treinados sem SMOTE apresentaram AUC-ROC praticamente igual à dos modelos com SMOTE na validação cruzada, com diferenças inferiores a 0,006. No conjunto de teste, as diferenças situaram-se entre $-0{,}027$ e $+0{,}030$, nenhuma estatisticamente significativa pelo teste de DeLong pareado (valores-$p$ entre 0,128 e 0,913) (Tabela~\ref{tab:res_sem_smote}).
 
-A calibração, por outro lado, diferiu entre as duas versões (Figura~\ref{fig:res_calibracao}). Com SMOTE, a probabilidade média prevista situou-se entre 0,59 e 0,65, abaixo da prevalência de 0,717, e o intercepto de calibração foi positivo nos quatro modelos, entre 0,38 e 0,69, o que indica subestimação sistemática da probabilidade de doença (Seção~\ref{sec:fund_calibracao}), como esperado quando a classe minoritária é a dos pacientes saudáveis (Seção~\ref{sec:res_limiar}). Sem SMOTE, a probabilidade média aproximou-se da prevalência, com valores entre 0,65 e 0,75, o intercepto aproximou-se de zero em todos os modelos, com valores entre $-0{,}23$ e 0,34, e o escore de Brier foi menor em três dos quatro modelos. A inclinação de calibração, contudo, não melhorou de forma consistente: no XGBoost sem SMOTE, cuja configuração selecionada combina 932 árvores com taxa de aprendizado de 0,0011, as probabilidades concentraram-se em uma faixa estreita, o que resultou em inclinação de 2,75.
-
-Essas comparações devem, contudo, ser interpretadas como indicativas. As medidas de calibração foram estimadas sem intervalos de confiança, e a curva de calibração baseia-se em cerca de 23 pacientes por quintil. Além disso, o poder para detectar problemas de calibração depende do número de pacientes da classe menos frequente \cite{Vergouwe2005Substantial}, aqui os 32 saudáveis do conjunto de teste, e mesmo probabilidades superestimadas, em média, em 1,5 vez na escala da chance exigiram 111 eventos para serem detectadas com poder de 80\% \cite{Vergouwe2005Substantial}.
-
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
@@ -274,23 +272,31 @@ LightGBM               & Com SMOTE & 0,761 [0,671; 0,851] & 0,62 & 0,542      & 
 \label{tab:res_sem_smote}
 \end{table}
 
-Sem balanceamento, a regra de decisão padrão deixou de ser adequada: com probabilidades próximas da prevalência, a maior parte dos pacientes foi classificada como doente, com sensibilidade entre 0,88 e 0,96 e especificidade entre 0 e 0,31, e o XGBoost classificou todos os pacientes saudáveis como doentes. No limiar de triagem, escolhido nas previsões fora da partição, os dois conjuntos de modelos apresentaram desempenho semelhante. A Regressão Logística obteve exatamente os mesmos valores nas duas versões (sensibilidade de 0,901 e especificidade de 0,188); nos demais modelos, a especificidade variou de 0,28 a 0,31 com SMOTE e de 0,09 a 0,28 sem SMOTE, e, sem SMOTE, a meta de 90\% de sensibilidade foi atingida também pelo XGBoost.
+A calibração, por outro lado, diferiu entre as duas versões (Figura~\ref{fig:res_calibracao}). Com SMOTE, a probabilidade média prevista situou-se entre 0,59 e 0,65, abaixo da prevalência de 0,717, e o intercepto de calibração foi positivo nos quatro modelos, entre 0,38 e 0,69, o que indica subestimação sistemática da probabilidade de doença (Seção~\ref{sec:fund_calibracao}), como esperado quando a classe minoritária é a dos pacientes saudáveis (Seção~\ref{sec:res_limiar}).
 
-Esses resultados são coerentes com o padrão descrito em estudos de simulação \cite{vandenGoorbergh2022Harm, Carriero2025Harms}: o SMOTE não alterou a capacidade de discriminação dos modelos e tendeu a comprometer a calibração geral das probabilidades. Como o limiar de triagem foi escolhido nas previsões de modelos treinados com SMOTE, o deslocamento das probabilidades foi incorporado a essa escolha, e as conclusões sobre o desempenho dos modelos não dependem do balanceamento.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.8\textwidth]{figuras/cap5-resultados/calibracao_com_sem_smote.png}
 \caption{Calibração no conjunto de teste dos modelos treinados com e sem SMOTE: proporção observada de doentes em cada quintil da probabilidade prevista (cerca de 23 pacientes por quintil). A diagonal tracejada corresponde à calibração perfeita.}
 \label{fig:res_calibracao}
 \end{figure}
 
+Sem SMOTE, a probabilidade média aproximou-se da prevalência, com valores entre 0,65 e 0,75, o intercepto aproximou-se de zero em todos os modelos, com valores entre $-0{,}23$ e 0,34, e o escore de Brier foi menor em três dos quatro modelos. A inclinação de calibração, contudo, não melhorou de forma consistente: no XGBoost sem SMOTE, cuja configuração selecionada combina 932 árvores com taxa de aprendizado de 0,0011, as probabilidades concentraram-se em uma faixa estreita, o que resultou em inclinação de 2,75.
+
+Essas comparações devem, contudo, ser interpretadas como indicativas. As medidas de calibração foram estimadas sem intervalos de confiança, e a curva de calibração baseia-se em cerca de 23 pacientes por quintil. Além disso, o poder para detectar problemas de calibração depende do número de pacientes da classe menos frequente \cite{Vergouwe2005Substantial}, aqui os 32 saudáveis do conjunto de teste, e mesmo probabilidades superestimadas, em média, em 1,5 vez na escala da chance exigiram 111 eventos para serem detectadas com poder de 80\% \cite{Vergouwe2005Substantial}.
+
+Sem balanceamento, a regra de decisão padrão deixou de ser adequada: com probabilidades próximas da prevalência, a maior parte dos pacientes foi classificada como doente, com sensibilidade entre 0,88 e 0,96 e especificidade entre 0 e 0,31. O XGBoost chegou a classificar todos os pacientes saudáveis como doentes.
+
+No limiar de triagem, escolhido nas previsões fora da partição, os dois conjuntos de modelos apresentaram desempenho semelhante. A Regressão Logística obteve exatamente os mesmos valores nas duas versões (sensibilidade de 0,901 e especificidade de 0,188); nos demais modelos, a especificidade variou de 0,28 a 0,31 com SMOTE e de 0,09 a 0,28 sem SMOTE, e, sem SMOTE, a meta de 90\% de sensibilidade foi atingida também pelo XGBoost.
+
+Esses resultados são coerentes com o padrão descrito em estudos de simulação \cite{vandenGoorbergh2022Harm, Carriero2025Harms}: o SMOTE não alterou a capacidade de discriminação dos modelos e tendeu a comprometer a calibração geral das probabilidades. Como o limiar de triagem foi escolhido nas previsões de modelos treinados com SMOTE, o deslocamento das probabilidades foi incorporado a essa escolha, e as conclusões sobre o desempenho dos modelos não dependem do balanceamento.
+
 \subsection{Efeito do Protocolo de Avaliação}
 \label{sec:res_vazamento}
 
-Sob o protocolo adotado neste trabalho, a acurácia média nas 20 divisões variou de 0,68 a 0,70, e a AUC-ROC média, de 0,76 a 0,78, valores próximos aos obtidos na divisão principal (Tabela~\ref{tab:res_teste}), com desvios-padrão entre 0,03 e 0,05 (Tabela~\ref{tab:res_vazamento}). A ordenação dos modelos variou entre as divisões: a maior AUC-ROC coube à Regressão Logística e ao \textit{Random Forest} em sete divisões cada, ao XGBoost em quatro e ao LightGBM em duas, e a diferença de AUC-ROC entre a Regressão Logística e o \textit{Random Forest} variou de $-0{,}07$ a $+0{,}12$. A ordenação observada na divisão principal, em que o \textit{Random Forest} obteve a maior AUC-ROC e a Regressão Logística a menor, é, portanto, uma entre várias possíveis \cite{An2021Radiomics}, o que reforça a ausência de um modelo sistematicamente superior.
+Sob o protocolo adotado neste trabalho, a acurácia média nas 20 divisões variou de 0,68 a 0,70, e a AUC-ROC média, de 0,76 a 0,78, valores próximos aos obtidos na divisão principal (Tabela~\ref{tab:res_teste}), com desvios-padrão entre 0,03 e 0,05 (Tabela~\ref{tab:res_vazamento}). A ordenação dos modelos variou entre as divisões: a maior AUC-ROC coube à Regressão Logística e ao \textit{Random Forest} em sete divisões cada, ao XGBoost em quatro e ao LightGBM em duas.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
@@ -311,16 +317,20 @@ LightGBM               & 0,69 (0,03) & 0,76 (0,03) & 0,71 (0,03) & 0,77 (0,03) &
 \label{tab:res_vazamento}
 \end{table}
 
-Quando a imputação, a padronização e o SMOTE foram aplicados à base completa antes da divisão, o conjunto de teste passou a conter, em média, 146 pacientes, dos quais 65 saudáveis, parte deles observações sintéticas geradas a partir de pacientes alocados no treino, o que compromete a separação entre os dois conjuntos \cite{Kapoor2023Leakage}. Como a proporção de saudáveis no teste também se altera, a comparação mais adequada é a da AUC-ROC, que independe da proporção entre as classes \cite{Fawcett2006Introduction}. Nessa condição, a AUC-ROC média do \textit{Random Forest} aumentou de 0,77 para 0,86 e, com as duplicatas mantidas, para 0,88, e sua acurácia média passou de 0,70 para 0,76 e 0,78, respectivamente. Nos demais modelos, as variações foram pequenas, de até 0,03 na AUC-ROC e de cerca de 0,02 na acurácia (Figura~\ref{fig:res_vazamento}).
+A diferença de AUC-ROC entre a Regressão Logística e o \textit{Random Forest} variou de $-0{,}07$ a $+0{,}12$. A ordenação observada na divisão principal, em que o \textit{Random Forest} obteve a maior AUC-ROC e a Regressão Logística a menor, é, portanto, uma entre várias possíveis \cite{An2021Radiomics}, o que reforça a ausência de um modelo sistematicamente superior.
 
-Mesmo com vazamento, a maior acurácia observada em uma divisão foi de 0,85, no \textit{Random Forest}, e as médias não ultrapassaram 0,78, valores inferiores aos de 91\% a 94\% relatados para essa base \cite{Md2023Enhanced, Mohamed2024Toward, Rani2025Enhancing, Saraf2026Hybrid}. O vazamento simulado eleva as métricas, sobretudo no \textit{Random Forest}, mas não explica, isoladamente, essas acurácias, que podem depender de outros aspectos dos protocolos desses estudos, não reproduzidos nesta simulação.
+Quando a imputação, a padronização e o SMOTE foram aplicados à base completa antes da divisão, o conjunto de teste passou a conter, em média, 146 pacientes, dos quais 65 saudáveis, parte deles observações sintéticas geradas a partir de pacientes alocados no treino, o que compromete a separação entre os dois conjuntos \cite{Kapoor2023Leakage}. Como a proporção de saudáveis no teste também se altera, a comparação mais adequada é a da AUC-ROC, que independe da proporção entre as classes \cite{Fawcett2006Introduction}.
 
-\begin{figure}[htbp]
+Nessa condição, a AUC-ROC média do \textit{Random Forest} aumentou de 0,77 para 0,86 e, com as duplicatas mantidas, para 0,88, e sua acurácia média passou de 0,70 para 0,76 e 0,78, respectivamente. Nos demais modelos, as variações foram pequenas, de até 0,03 na AUC-ROC e de cerca de 0,02 na acurácia (Figura~\ref{fig:res_vazamento}).
+
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figuras/cap5-resultados/simulacao_vazamento.png}
 \caption{Acurácia no conjunto de teste em 20 divisões aleatórias, sob o protocolo deste trabalho e sob dois protocolos com vazamento de dados. A faixa cinza indica as acurácias de 91\% a 94\% relatadas na literatura para o ILPD.}
 \label{fig:res_vazamento}
 \end{figure}
+
+Mesmo com vazamento, a maior acurácia observada em uma divisão foi de 0,85, no \textit{Random Forest}, e as médias não ultrapassaram 0,78, valores inferiores aos de 91\% a 94\% relatados para essa base \cite{Md2023Enhanced, Mohamed2024Toward, Rani2025Enhancing, Saraf2026Hybrid}. O vazamento simulado eleva as métricas, sobretudo no \textit{Random Forest}, mas não explica, isoladamente, essas acurácias, que podem depender de outros aspectos dos protocolos desses estudos, não reproduzidos nesta simulação.
 
 % =============================================================================
 \section{Avaliação Estratificada por Sexo}
@@ -329,11 +339,7 @@ Mesmo com vazamento, a maior acurácia observada em uma divisão foi de 0,85, no
 
 No conjunto de teste, a prevalência de doença diferiu substancialmente entre os sexos: 17 das 32 mulheres (53,1\%) e 64 dos 81 homens (79,0\%) eram doentes. A Tabela~\ref{tab:res_sexo} apresenta o desempenho de cada modelo em cada grupo.
 
-As diferenças de AUC-ROC entre os sexos foram pequenas, variando de $-0{,}043$ a $+0{,}019$. Os intervalos de confiança das AUC-ROC no grupo feminino, contudo, apresentam amplitude aproximadamente duas vezes maior que no conjunto completo, o que evidencia a baixa precisão das estimativas em um subgrupo de 32 pacientes.
-
-A taxa de falsos negativos foi maior entre as mulheres apenas no XGBoost (0,353 contra 0,266), diferença correspondente a cerca de dois pacientes, e menor entre elas nos demais modelos. No limiar clínico, a meta de 90\% de sensibilidade não foi atingida em ambos os grupos simultaneamente: na Regressão Logística e no LightGBM, todas as mulheres doentes foram identificadas, mas a sensibilidade entre os homens foi de 0,875. Assim, o cumprimento da meta no conjunto completo não assegura seu cumprimento em cada subgrupo.
-
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{llcccccc}
@@ -356,23 +362,27 @@ LightGBM               & F & 0,780 [0,618; 0,943] & 0,706 & 0,800 & 0,294 & 1,00
 \label{tab:res_sexo}
 \end{table}
 
-Esses resultados não reproduzem a disparidade relatada por \citeonline{Straw2022Investigating}, que, na mesma base, observaram taxas de falsos negativos maiores entre as mulheres em todos os classificadores avaliados, com diferenças de 21 e 24 pontos percentuais no \textit{Random Forest} e na Regressão Logística, respectivamente, em média sobre 100 divisões aleatórias dos dados. A divergência pode decorrer tanto das diferenças de protocolo entre os estudos quanto do tamanho amostral: com apenas 17 mulheres doentes no conjunto de teste, cada uma delas classificada incorretamente altera em cerca de 6 pontos percentuais a taxa de falsos negativos do grupo feminino, o que torna as estimativas desse grupo pouco precisas. Por essa razão, a ausência de disparidades consistentes não deve ser interpretada como evidência de equidade entre os sexos \cite{Altman1995Absence}.
+As diferenças de AUC-ROC entre os sexos foram pequenas, variando de $-0{,}043$ a $+0{,}019$. Os intervalos de confiança das AUC-ROC no grupo feminino, contudo, apresentam amplitude aproximadamente duas vezes maior que no conjunto completo, o que evidencia a baixa precisão das estimativas em um subgrupo de 32 pacientes.
+
+A taxa de falsos negativos foi maior entre as mulheres apenas no XGBoost (0,353 contra 0,266), diferença correspondente a cerca de dois pacientes, e menor entre elas nos demais modelos. No limiar clínico, a meta de 90\% de sensibilidade não foi atingida em ambos os grupos simultaneamente: na Regressão Logística e no LightGBM, todas as mulheres doentes foram identificadas, mas a sensibilidade entre os homens foi de 0,875. Assim, o cumprimento da meta no conjunto completo não assegura seu cumprimento em cada subgrupo.
+
+Esses resultados não reproduzem a disparidade relatada por \citeonline{Straw2022Investigating}, que, na mesma base, observaram taxas de falsos negativos maiores entre as mulheres em todos os classificadores avaliados, com diferenças de 21 e 24 pontos percentuais no \textit{Random Forest} e na Regressão Logística, respectivamente, em média sobre 100 divisões aleatórias dos dados. A divergência pode decorrer tanto das diferenças de protocolo entre os estudos quanto do tamanho amostral.
+
+Com apenas 17 mulheres doentes no conjunto de teste, cada uma delas classificada incorretamente altera em cerca de 6 pontos percentuais a taxa de falsos negativos do grupo feminino, o que torna as estimativas desse grupo pouco precisas. Por essa razão, a ausência de disparidades consistentes não deve ser interpretada como evidência de equidade entre os sexos \cite{Altman1995Absence}.
 
 % =============================================================================
 \section{Interpretabilidade com SHAP}
 \label{sec:res_shap}
 % =============================================================================
 
-Esta seção apresenta os resultados da análise de interpretabilidade dos três modelos de caixa-preta, organizados do nível global ao individual: a importância das variáveis, o sentido e a forma de seus efeitos, as explicações de pacientes específicos e, por fim, as comparações entre sexos e entre modelos.
-
-O valor base, correspondente à previsão média de cada modelo no conjunto de teste, foi de 0,167 na escala do logaritmo da chance no XGBoost (probabilidade de aproximadamente 0,54), de 0,304 no LightGBM (aproximadamente 0,58) e de 0,654, na escala de probabilidade, no \textit{Random Forest}.
+Esta seção apresenta os resultados da análise de interpretabilidade dos três modelos de caixa-preta, organizados do nível global ao individual: a importância das variáveis, o sentido e a forma de seus efeitos, as explicações de pacientes específicos e, por fim, as comparações entre sexos e entre modelos. O valor base, correspondente à previsão média de cada modelo no conjunto de teste, foi de 0,167 na escala do logaritmo da chance no XGBoost (probabilidade de aproximadamente 0,54), de 0,304 no LightGBM (aproximadamente 0,58) e de 0,654, na escala de probabilidade, no \textit{Random Forest}.
 
 \subsection{Importância Global}
 \label{sec:res_shap_global}
 
 A Tabela~\ref{tab:res_shap_imp} apresenta a importância global das variáveis nos três modelos. Os modelos concordam quanto à relevância das bilirrubinas, da fosfatase alcalina e das aminotransferases e quanto à baixa relevância do sexo, mas diferem substancialmente na distribuição da importância entre as variáveis.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \begin{tabular}{lcccccc}
 \hline
@@ -409,9 +419,7 @@ A comparação com as médias por classe (Tabela~\ref{tab:medias_classe}) contri
 
 Os gráficos \textit{beeswarm} (Figura~\ref{fig:res_beeswarm}) e as correlações entre o valor de cada variável e seu valor SHAP (Tabela~\ref{tab:res_direcao}) indicam efeitos no mesmo sentido nos três modelos. Valores elevados de bilirrubinas, fosfatase alcalina, aminotransferases e idade aumentam a probabilidade prevista de doença, enquanto valores elevados da razão albumina/globulina, e da albumina no \textit{Random Forest}, a reduzem.
 
-Esses sentidos são coerentes com o conhecimento clínico: a elevação das aminotransferases indica lesão hepatocelular, a elevação da fosfatase alcalina indica colestase, a bilirrubina pode elevar-se em ambas as situações, e a redução da albumina indica comprometimento da função de síntese hepática \cite{Kwo2017ACG, Trebicka2025Controversies}. Essa coerência não demonstra que os modelos tenham aprendido relações causais, uma vez que os valores SHAP descrevem a relação entre as variáveis e as previsões do modelo, e não entre as variáveis e o desfecho \cite{Wang2024Model}; constitui, contudo, indício de que os modelos não se apoiam em padrões espúrios.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{minipage}{0.49\textwidth}
 \centering
@@ -436,7 +444,7 @@ Esses sentidos são coerentes com o conhecimento clínico: a elevação das amin
 \label{fig:res_beeswarm}
 \end{figure}
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \begin{tabular}{lccc}
 \hline
@@ -459,13 +467,11 @@ Gender                      & ---        & ---        & $-0{,}153$ \\
 \label{tab:res_direcao}
 \end{table}
 
+Esses sentidos são coerentes com o conhecimento clínico: a elevação das aminotransferases indica lesão hepatocelular, a elevação da fosfatase alcalina indica colestase, a bilirrubina pode elevar-se em ambas as situações, e a redução da albumina indica comprometimento da função de síntese hepática \cite{Kwo2017ACG, Trebicka2025Controversies}. Essa coerência não demonstra que os modelos tenham aprendido relações causais, uma vez que os valores SHAP descrevem a relação entre as variáveis e as previsões do modelo, e não entre as variáveis e o desfecho \cite{Wang2024Model}; constitui, contudo, indício de que os modelos não se apoiam em padrões espúrios.
+
 A forma dos efeitos, entretanto, difere entre os modelos, como evidenciam os gráficos de dependência (Figura~\ref{fig:res_dependencia}). No XGBoost, como cada variável participa de poucas divisões, os efeitos assumem a forma de degraus. Na bilirrubina total, todos os pacientes com valores a partir de aproximadamente 1,8~mg/dL recebem a mesma contribuição positiva ($+0{,}86$ na escala do logaritmo da chance), enquanto um paciente com 1,6~mg/dL recebe a contribuição mais negativa ($-0{,}45$), de modo que pequenas diferenças próximas ao ponto de corte alteram substancialmente a previsão.
 
-Nas proteínas totais, o efeito estimado pelo XGBoost não é monotônico: valores intermediários aumentam a previsão de doença, e valores inferiores ou superiores a reduzem. É provável que esse comportamento funcione como substituto da informação da albumina, não utilizada pelo modelo, mas uma forma tão irregular dificilmente se traduz em uma regra clinicamente interpretável.
-
-No LightGBM e no \textit{Random Forest}, cuja variável mais importante é a fosfatase alcalina, a relação apresenta forma sigmoide: valores inferiores à média contribuem para a classe ``saudável'', a contribuição aumenta rapidamente nas proximidades da média e estabiliza-se nos valores mais elevados. No LightGBM, a transição aproxima-se de um degrau, ao passo que, no \textit{Random Forest}, é mais gradual.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{minipage}{0.49\textwidth}
 \centering
@@ -490,6 +496,10 @@ No LightGBM e no \textit{Random Forest}, cuja variável mais importante é a fos
 \label{fig:res_dependencia}
 \end{figure}
 
+Nas proteínas totais, o efeito estimado pelo XGBoost não é monotônico: valores intermediários aumentam a previsão de doença, e valores inferiores ou superiores a reduzem. É provável que esse comportamento funcione como substituto da informação da albumina, não utilizada pelo modelo, mas uma forma tão irregular dificilmente se traduz em uma regra clinicamente interpretável.
+
+No LightGBM e no \textit{Random Forest}, cuja variável mais importante é a fosfatase alcalina, a relação apresenta forma sigmoide: valores inferiores à média contribuem para a classe ``saudável'', a contribuição aumenta rapidamente nas proximidades da média e estabiliza-se nos valores mais elevados. No LightGBM, a transição aproxima-se de um degrau, ao passo que, no \textit{Random Forest}, é mais gradual.
+
 \subsection{Explicações Locais}
 \label{sec:res_shap_local}
 
@@ -499,9 +509,7 @@ Nos verdadeiros positivos de maior confiança, os três modelos apoiaram-se no m
 
 Os falsos negativos de pior erro, isto é, os pacientes doentes classificados com maior confiança como saudáveis (Figura~\ref{fig:res_waterfall_fn}), são mais informativos. No XGBoost, o paciente correspondente, do sexo masculino e com 35 anos, recebeu probabilidade de doença de apenas 0,224. Sua bilirrubina total, de 1,6~mg/dL, situava-se imediatamente abaixo do ponto de corte de aproximadamente 1,8~mg/dL descrito anteriormente e produziu a maior contribuição para a classe ``saudável''. Sua albumina, de 2,5~g/dL, inferior ao primeiro quartil da base, constituía possível indicativo de doença, mas não teve efeito sobre a previsão, uma vez que o XGBoost não utiliza essa variável.
 
-No LightGBM, o falso negativo de pior erro, do sexo masculino e com 30 anos, recebeu probabilidade de 0,334 e também apresentava albumina (2,3~g/dL) e proteínas totais (4,6~g/dL) reduzidas, variáveis praticamente não utilizadas por esse modelo. Os dois casos ilustram uma consequência da concentração da importância em poucas variáveis: um modelo que deixa de utilizar uma variável \emph{em média} pode desconsiderar justamente a informação determinante para um paciente específico.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{minipage}{0.49\textwidth}
 \centering
@@ -526,6 +534,8 @@ No LightGBM, o falso negativo de pior erro, do sexo masculino e com 30 anos, rec
 \label{fig:res_waterfall_fn}
 \end{figure}
 
+No LightGBM, o falso negativo de pior erro, do sexo masculino e com 30 anos, recebeu probabilidade de 0,334 e também apresentava albumina (2,3~g/dL) e proteínas totais (4,6~g/dL) reduzidas, variáveis praticamente não utilizadas por esse modelo. Os dois casos ilustram uma consequência da concentração da importância em poucas variáveis: um modelo que deixa de utilizar uma variável \emph{em média} pode desconsiderar justamente a informação determinante para um paciente específico.
+
 No \textit{Random Forest}, o falso negativo de pior erro, do sexo masculino e com 31 anos, recebeu probabilidade de 0,248 e apresentava exames compatíveis com os de um indivíduo saudável, como ALT de 29~IU/L, inferior ao limite superior de 42~IU/L proposto para homens por \citeonline{Valenti2021Definition}. Nesse caso, o erro decorre aparentemente da própria informação disponível, uma vez que a doença hepática pode estar presente mesmo com aminotransferases dentro da faixa de normalidade \cite{Giannini2005Liver, Harris2017Prevalence}, e dificilmente um modelo baseado exclusivamente nesses atributos identificaria esse paciente.
 
 As explicações locais permitem, assim, distinguir erros decorrentes das escolhas do modelo, como no XGBoost e no LightGBM, de erros que dificilmente seriam evitados com os atributos disponíveis, como no \textit{Random Forest}, distinção que as métricas de desempenho não possibilitam. Cabe ressaltar que, como os valores SHAP do \textit{Random Forest} foram estimados por amostragem, realizada separadamente para cada variável, cada valor está sujeito a erro aleatório \cite{Strumbelj2010Efficient}. O ajuste da soma assegura que as contribuições reproduzam a previsão do modelo, de 0,248 no paciente citado, mas não elimina esse erro, de modo que contribuições de pequena magnitude devem ser interpretadas com cautela.
@@ -535,11 +545,7 @@ As explicações locais permitem, assim, distinguir erros decorrentes das escolh
 
 A importância das variáveis foi muito semelhante entre os sexos (Figura~\ref{fig:res_shap_sexo}). A correlação de Spearman entre os rankings de homens e mulheres foi de 0,988 nos três modelos, e as diferenças limitaram-se a trocas de posição entre variáveis adjacentes, o que indica que os modelos se apoiam essencialmente nas mesmas variáveis para ambos os sexos. Essa concordância deve ser interpretada considerando que um mesmo modelo é aplicado aos dois grupos: ela mostra que o modelo utiliza as mesmas variáveis para homens e mulheres, mas não que a relevância dos exames para o diagnóstico seja a mesma nos dois sexos, questão que exigiria modelos ajustados separadamente para cada grupo, como os desenvolvidos por \citeonline{Saraf2026Hybrid} para o ILPD.
 
-Quanto à própria variável sexo, o XGBoost e o LightGBM não a utilizam, de modo que o sexo do paciente não tem efeito direto sobre suas previsões. No \textit{Random Forest}, o sexo é a variável menos importante, e sua contribuição média foi de $+0{,}0032$ entre as mulheres e de $-0{,}0016$ entre os homens (Figura~\ref{fig:res_shap_gender}). O sentido é o mesmo do coeficiente da Regressão Logística, mas a magnitude é inferior a meio ponto percentual de probabilidade, muito menor que as contribuições dos exames laboratoriais.
-
-A auditoria não identificou, portanto, indícios de que os modelos utilizem o sexo como determinante direto da previsão ou se apoiem em variáveis distintas para cada grupo. Essa conclusão refere-se ao conjunto de teste deste trabalho e está sujeita às mesmas limitações de tamanho amostral discutidas anteriormente.
-
-\begin{figure}[htbp]
+\begin{figure}[!ht]
 \centering
 \begin{minipage}{0.49\textwidth}
 \centering
@@ -564,25 +570,23 @@ A auditoria não identificou, portanto, indícios de que os modelos utilizem o s
 \label{fig:res_shap_sexo}
 \end{figure}
 
-\begin{figure}[htbp]
+Quanto à própria variável sexo, o XGBoost e o LightGBM não a utilizam, de modo que o sexo do paciente não tem efeito direto sobre suas previsões. No \textit{Random Forest}, o sexo é a variável menos importante, e sua contribuição média foi de $+0{,}0032$ entre as mulheres e de $-0{,}0016$ entre os homens (Figura~\ref{fig:res_shap_gender}). O sentido é o mesmo do coeficiente da Regressão Logística, mas a magnitude é inferior a meio ponto percentual de probabilidade, muito menor que as contribuições dos exames laboratoriais.
+
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.7\textwidth]{figuras/cap5-resultados/shap_gender_por_sexo_rf.png}
+\includegraphics[width=0.55\textwidth]{figuras/cap5-resultados/shap_gender_por_sexo_rf.png}
 \caption{Contribuição SHAP da variável \textit{Gender} no \textit{Random Forest}, por sexo e classe real. Valores positivos aumentam a probabilidade prevista de doença.}
 \label{fig:res_shap_gender}
 \end{figure}
+
+A auditoria não identificou, portanto, indícios de que os modelos utilizem o sexo como determinante direto da previsão ou se apoiem em variáveis distintas para cada grupo. Essa conclusão refere-se ao conjunto de teste deste trabalho e está sujeita às mesmas limitações de tamanho amostral discutidas anteriormente.
 
 \subsection{Comparação das Importâncias entre os Modelos}
 \label{sec:res_comparacao_importancias}
 
 A Tabela~\ref{tab:res_rankings} reúne os quatro rankings de importância SHAP e, como referência, o ranking pelo valor absoluto dos coeficientes da Regressão Logística, praticamente igual ao ranking SHAP desse modelo (correlação de Spearman de 0,976). Os rankings do LightGBM e do \textit{Random Forest} foram praticamente idênticos (0,96), embora o primeiro utilize \textit{boosting} e o segundo, \textit{bagging}. O ranking do XGBoost apresentou baixa concordância com ambos (0,36), e o da Regressão Logística apresentou correlação negativa com todos, entre $-0{,}22$ e $-0{,}15$.
 
-Os intervalos de confiança obtidos por \textit{bootstrap} indicam que essas diferenças não decorrem da amostra de pacientes explicada: a correlação entre o LightGBM e o \textit{Random Forest} variou de 0,92 a 1,00; as correlações entre o XGBoost e esses dois modelos, de 0,29 a 0,47; e as correlações com a Regressão Logística permaneceram negativas em todo o intervalo, de $-0{,}31$ a $-0{,}04$. Da mesma forma, a fosfatase alcalina figurou entre as três variáveis mais importantes dos três modelos de \textit{ensemble} em todas as reamostras; a bilirrubina total, em todas as do XGBoost e em 93\% das do \textit{Random Forest}; e a bilirrubina direta, em todas as do LightGBM e em 99\% das do \textit{Random Forest}.
-
-As discordâncias têm causas identificáveis. O ranking da Regressão Logística é dominado pelas proteínas, cujos coeficientes são elevados por se compensarem mutuamente (Seção~\ref{sec:res_coef_lr}), e não por serem as variáveis mais informativas. Como os valores SHAP de um modelo linear são proporcionais aos coeficientes \cite{Lundberg2017Unified}, a instabilidade dos coeficientes na presença de multicolinearidade \cite{Dormann2013Collinearity} transmite-se à importância SHAP, de modo que a mudança da medida de importância não altera esse resultado. O XGBoost diverge dos demais modelos de \textit{ensemble} por ter utilizado a bilirrubina total em detrimento da direta e as proteínas totais em lugar da albumina, enquanto o LightGBM e o \textit{Random Forest} repartiram a importância entre as variáveis correlacionadas. A distribuição da importância depende, portanto, mais da configuração de cada modelo do que da estratégia de \textit{ensemble}.
-
-A diferença entre os métodos de estimação dos valores SHAP (Seção~\ref{sec:estimacao_shap}) não explica esse padrão. O XGBoost e o LightGBM, explicados pelo mesmo método, o TreeSHAP dependente do caminho, apresentaram baixa concordância, ao passo que o LightGBM e o \textit{Random Forest}, explicados por métodos distintos, apresentaram rankings praticamente idênticos. Além disso, quando os valores SHAP dos quatro modelos foram reestimados pelo mesmo método de Monte Carlo, cada ranking manteve-se praticamente inalterado, com correlação de 0,988 em relação ao original nos três modelos reestimados, e a concordância entre os modelos repetiu o padrão observado: 0,99 entre o LightGBM e o \textit{Random Forest}, 0,46 e 0,41 entre o XGBoost e esses dois modelos e valores entre $-0{,}20$ e $-0{,}14$ com a Regressão Logística. Assim, embora o método de estimação possa influenciar a repartição da importância entre variáveis correlacionadas (Seção~\ref{sec:fund_estimacao}), a divergência entre os rankings decorreu das configurações dos modelos.
-
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \begin{tabular}{lccccc}
 \hline
@@ -605,6 +609,16 @@ Gender                      & 9 & 10 & 10 & 10 & 10 \\
 \label{tab:res_rankings}
 \par\vspace{2pt}{\footnotesize XGB: XGBoost; LGB: LightGBM; RF: \textit{Random Forest}; RL: Regressão Logística. Empates recebem o posto médio. Spearman entre os rankings SHAP [IC 95\% por \textit{bootstrap}]: XGB--LGB $= 0{,}362$ [0,325; 0,460]; XGB--RF $= 0{,}362$ [0,288; 0,472]; LGB--RF $= 0{,}964$ [0,915; 1,000]; XGB--RL $= -0{,}190$ [$-0{,}276$; $-0{,}055$]; LGB--RL $= -0{,}224$ [$-0{,}309$; $-0{,}139$]; RF--RL $= -0{,}152$ [$-0{,}248$; $-0{,}042$].}
 \end{table}
+
+Os intervalos de confiança obtidos por \textit{bootstrap} indicam que essas diferenças não decorrem da amostra de pacientes explicada: a correlação entre o LightGBM e o \textit{Random Forest} variou de 0,92 a 1,00; as correlações entre o XGBoost e esses dois modelos, de 0,29 a 0,47; e as correlações com a Regressão Logística permaneceram negativas em todo o intervalo, de $-0{,}31$ a $-0{,}04$. Da mesma forma, a fosfatase alcalina figurou entre as três variáveis mais importantes dos três modelos de \textit{ensemble} em todas as reamostras; a bilirrubina total, em todas as do XGBoost e em 93\% das do \textit{Random Forest}; e a bilirrubina direta, em todas as do LightGBM e em 99\% das do \textit{Random Forest}.
+
+As discordâncias têm causas identificáveis. O ranking da Regressão Logística é dominado pelas proteínas, cujos coeficientes são elevados por se compensarem mutuamente (Seção~\ref{sec:res_coef_lr}), e não por serem as variáveis mais informativas. Como os valores SHAP de um modelo linear são proporcionais aos coeficientes \cite{Lundberg2017Unified}, a instabilidade dos coeficientes na presença de multicolinearidade \cite{Dormann2013Collinearity} transmite-se à importância SHAP, de modo que a mudança da medida de importância não altera esse resultado.
+
+O XGBoost diverge dos demais modelos de \textit{ensemble} por ter utilizado a bilirrubina total em detrimento da direta e as proteínas totais em lugar da albumina, enquanto o LightGBM e o \textit{Random Forest} repartiram a importância entre as variáveis correlacionadas. A distribuição da importância depende, portanto, mais da configuração de cada modelo do que da estratégia de \textit{ensemble}.
+
+A diferença entre os métodos de estimação dos valores SHAP (Seção~\ref{sec:estimacao_shap}) não explica esse padrão. O XGBoost e o LightGBM, explicados pelo mesmo método, o TreeSHAP dependente do caminho, apresentaram baixa concordância, ao passo que o LightGBM e o \textit{Random Forest}, explicados por métodos distintos, apresentaram rankings praticamente idênticos.
+
+Além disso, quando os valores SHAP dos quatro modelos foram reestimados pelo mesmo método de Monte Carlo, cada ranking manteve-se praticamente inalterado, com correlação de 0,988 em relação ao original nos três modelos reestimados, e a concordância entre os modelos repetiu o padrão observado: 0,99 entre o LightGBM e o \textit{Random Forest}, 0,46 e 0,41 entre o XGBoost e esses dois modelos e valores entre $-0{,}20$ e $-0{,}14$ com a Regressão Logística. Assim, embora o método de estimação possa influenciar a repartição da importância entre variáveis correlacionadas (Seção~\ref{sec:fund_estimacao}), a divergência entre os rankings decorreu das configurações dos modelos.
 
 Apesar das diferenças, alguns resultados repetem-se em todos os modelos: ao menos uma das bilirrubinas e a fosfatase alcalina figuram entre as variáveis mais importantes nos três modelos de \textit{ensemble}, e o sexo ocupa as últimas posições nos quatro rankings. São esses resultados estáveis, e não a posição exata de cada variável, que podem ser afirmados com maior segurança.
 
@@ -631,6 +645,6 @@ A interpretação desses resultados deve considerar as seguintes limitações. O
 \section{Considerações Finais do Capítulo}
 \label{sec:res_consideracoes}
 
-Este capítulo mostrou que, no ILPD, a complexidade dos modelos de caixa-preta não se traduziu em ganho de desempenho comprovado em relação à Regressão Logística e que, no regime de alta sensibilidade exigido pela triagem, todos os modelos apresentam utilidade limitada. A análise de interpretabilidade evidenciou que os modelos se apoiam em variáveis clinicamente coerentes, mas que a importância atribuída a cada variável varia conforme o algoritmo e sua configuração, e que a explicação de casos individuais contribui para a compreensão da origem dos erros mais graves. As análises de sensibilidade indicaram que essas conclusões não dependem do uso do SMOTE nem do método de estimação dos valores SHAP.
+Este capítulo mostrou que, no ILPD, a complexidade dos modelos de caixa-preta não se traduziu em ganho de desempenho comprovado em relação à Regressão Logística e que, no regime de alta sensibilidade exigido pela triagem, todos os modelos apresentam utilidade limitada. A análise de interpretabilidade evidenciou que os modelos se apoiam em variáveis clinicamente coerentes, mas que a importância atribuída a cada variável varia conforme o algoritmo e sua configuração, e que a explicação de casos individuais contribui para a compreensão da origem dos erros mais graves.
 
-A Conclusão relaciona esses resultados aos objetivos do trabalho, discute suas limitações e aponta possibilidades de trabalhos futuros.
+As análises de sensibilidade indicaram que essas conclusões não dependem do uso do SMOTE nem do método de estimação dos valores SHAP. A Conclusão relaciona esses resultados aos objetivos do trabalho, discute suas limitações e aponta possibilidades de trabalhos futuros.

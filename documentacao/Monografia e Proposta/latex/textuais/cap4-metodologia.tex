@@ -12,7 +12,7 @@ Inicialmente, descrevem-se a base de dados (Seção~\ref{sec:base_dados}) e a an
 
 Foi utilizada a base \textit{Indian Liver Patient Dataset} (ILPD) \cite{Ramana2022ILPD}, disponível publicamente no repositório de aprendizado de máquina da Universidade da Califórnia em Irvine (UCI). A base reúne 583 pacientes, descritos por dez atributos preditores, que correspondem à idade, ao sexo e a oito exames laboratoriais relacionados à função hepática, e por uma variável-alvo que indica a presença ou a ausência de diagnóstico de doença hepática. As variáveis estão descritas na Tabela~\ref{tab:variaveis}.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \begin{tabular}{llp{8cm}}
 \hline
@@ -63,21 +63,21 @@ Em seguida, verificou-se a correspondência entre o número de observações e d
 
 Calculou-se a frequência de cada classe da variável-alvo (Figura~\ref{fig:eda_distribuicao_alvo}). O desbalanceamento observado fundamentou três decisões: a divisão estratificada entre treino e teste (Seção~\ref{sec:divisao_treino_teste}), o balanceamento das classes apenas no conjunto de treino (Seção~\ref{sec:balanceamento}) e o uso de métricas menos sensíveis ao desbalanceamento do que a acurácia, como a AUC-ROC, a sensibilidade e a especificidade \cite{Fawcett2006Introduction}.
 
-Construiu-se também uma tabela de contingência entre o sexo e o diagnóstico. Cerca de 76\% dos pacientes são do sexo masculino, e a sub-representação de um grupo pode resultar em desempenho inferior do modelo para esse grupo \cite{Rajkomar2018Ensuring, Straw2022Investigating} (Seção~\ref{sec:fund_vies}). Por esse motivo, a avaliação de desempenho e a análise de interpretabilidade foram realizadas também de forma estratificada por sexo.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.7\textwidth]{figuras/cap4-metodologia/eda_distribuicao_alvo.png}
 \caption{Distribuição da variável-alvo (doentes \textit{vs.} saudáveis).}
 \label{fig:eda_distribuicao_alvo}
 \end{figure}
 
+Construiu-se também uma tabela de contingência entre o sexo e o diagnóstico. Cerca de 76\% dos pacientes são do sexo masculino, e a sub-representação de um grupo pode resultar em desempenho inferior do modelo para esse grupo \cite{Rajkomar2018Ensuring, Straw2022Investigating} (Seção~\ref{sec:fund_vies}). Por esse motivo, a avaliação de desempenho e a análise de interpretabilidade foram realizadas também de forma estratificada por sexo.
+
 \subsection{Estatísticas Descritivas e Assimetria}
 \label{sec:estatisticas_descritivas_assimetria}
 
-Para cada uma das nove variáveis numéricas, calcularam-se a média, o desvio-padrão, o mínimo, a mediana, o máximo e o coeficiente de assimetria (Tabela~\ref{tab:descritivas}; Seção~\ref{sec:fund_assimetria}).
+Para cada uma das nove variáveis numéricas, calcularam-se a média, o desvio-padrão, o mínimo, a mediana, o máximo e o coeficiente de assimetria (Tabela~\ref{tab:descritivas}; Seção~\ref{sec:fund_assimetria}). Adotou-se como critério de assimetria acentuada um coeficiente superior a 2 em valor absoluto, convenção utilizada na literatura \cite[p.~26]{Curran1996Robustness}. Cinco variáveis ultrapassaram esse valor: as duas bilirrubinas, a fosfatase alcalina e as duas aminotransferases, com coeficientes entre 3,20 e 10,49. As demais apresentaram coeficientes inferiores a 1,0 em valor absoluto, de modo que a seleção das variáveis a serem transformadas não depende do valor exato do critério.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \begin{tabular}{lrrrrrr}
 \hline
@@ -100,18 +100,14 @@ AG\_Ratio\textsuperscript{a} & 0,95  & 0,32   & 0,3  & 0,93 & 2,8   & 0,99 \\
 \label{tab:descritivas}
 \end{table}
 
-Adotou-se como critério de assimetria acentuada um coeficiente superior a 2 em valor absoluto, convenção utilizada na literatura \cite[p.~26]{Curran1996Robustness}. Cinco variáveis ultrapassaram esse valor: as duas bilirrubinas, a fosfatase alcalina e as duas aminotransferases, com coeficientes entre 3,20 e 10,49. As demais apresentaram coeficientes inferiores a 1,0 em valor absoluto, de modo que a seleção das variáveis a serem transformadas não depende do valor exato do critério.
-
 Os valores extremos (\textit{outliers}) dessas variáveis não foram removidos. Eles são compatíveis com a manifestação laboratorial da doença (Seção~\ref{sec:fund_figado}), e sua exclusão implicaria descartar justamente os casos clinicamente mais informativos \cite[p.~17--18]{Aggarwal2015Data}.
 
 \subsection{Comparação entre Classes}
 \label{sec:comparacao_classes}
 
-Para uma avaliação inicial das diferenças entre os grupos, compararam-se as médias de cada variável entre pacientes doentes e saudáveis (Tabela~\ref{tab:medias_classe}) e suas distribuições por meio de \textit{boxplots} (Figura~\ref{fig:eda_boxplots}). Nos gráficos, as cinco variáveis assimétricas são apresentadas em escala logarítmica apenas para fins de visualização.
+Para uma avaliação inicial das diferenças entre os grupos, compararam-se as médias de cada variável entre pacientes doentes e saudáveis (Tabela~\ref{tab:medias_classe}) e suas distribuições por meio de \textit{boxplots} (Figura~\ref{fig:eda_boxplots}). Nos gráficos, as cinco variáveis assimétricas são apresentadas em escala logarítmica apenas para fins de visualização. Essa comparação considera uma variável por vez e tem finalidade apenas descritiva, uma vez que os modelos consideram simultaneamente todas as variáveis e podem captar efeitos combinados não observáveis em análises univariadas.
 
-Essa comparação considera uma variável por vez e tem finalidade apenas descritiva, uma vez que os modelos consideram simultaneamente todas as variáveis e podem captar efeitos combinados não observáveis em análises univariadas.
-
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \begin{tabular}{lrr}
 \hline
@@ -132,7 +128,7 @@ AG\_Ratio                   & 0,91   & 1,03  \\
 \label{tab:medias_classe}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{figuras/cap4-metodologia/eda_boxplots_por_classe.png}
 \caption{Boxplots das variáveis numéricas, separados por classe (doente \textit{vs.} saudável). As variáveis com forte assimetria estão em escala logarítmica (base 10) apenas para visualização.}
@@ -144,19 +140,19 @@ AG\_Ratio                   & 0,91   & 1,03  \\
 
 Para identificar variáveis com informação redundante, calculou-se a matriz de correlação de Pearson entre as variáveis numéricas (Figura~\ref{fig:eda_correlacao}). Coeficientes superiores a 0,7 em valor absoluto foram considerados indicativos de correlação forte \cite{Dormann2013Collinearity, Mukaka2012Statistics} (Seção~\ref{sec:fund_correlacao}).
 
-Apesar da presença de pares fortemente correlacionados, todas as variáveis foram mantidas, por três motivos. Primeiro, a colinearidade compromete sobretudo a predição quando a estrutura de correlação difere entre os dados usados no ajuste e aqueles em que o modelo é aplicado \cite{Dormann2013Collinearity}, situação que não se espera na divisão aleatória entre treino e teste adotada neste trabalho. Segundo, a exclusão de exames contrariaria o objetivo do trabalho, que é compreender como os modelos utilizam as variáveis disponíveis. Terceiro, o principal efeito da multicolinearidade recai sobre a interpretação, e não sobre a capacidade preditiva \cite{Strobl2008Conditional}, aspecto considerado na discussão dos resultados (Seção~\ref{sec:fund_dependencia}).
-
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.85\textwidth, trim=50 35 55 12, clip]{figuras/cap4-metodologia/eda_correlacao.png}
 \caption{Matriz de correlação de Pearson entre as variáveis numéricas.}
 \label{fig:eda_correlacao}
 \end{figure}
 
+Apesar da presença de pares fortemente correlacionados, todas as variáveis foram mantidas, por três motivos. Primeiro, a colinearidade compromete sobretudo a predição quando a estrutura de correlação difere entre os dados usados no ajuste e aqueles em que o modelo é aplicado \cite{Dormann2013Collinearity}, situação que não se espera na divisão aleatória entre treino e teste adotada neste trabalho. Segundo, a exclusão de exames contrariaria o objetivo do trabalho, que é compreender como os modelos utilizam as variáveis disponíveis. Terceiro, o principal efeito da multicolinearidade recai sobre a interpretação, e não sobre a capacidade preditiva \cite{Strobl2008Conditional}, aspecto considerado na discussão dos resultados (Seção~\ref{sec:fund_dependencia}).
+
 \section{Pré-processamento}
 \label{sec:preprocessamento}
 
-O pré-processamento seguiu o princípio de que toda operação dependente de parâmetros estimados a partir dos dados deve ser realizada após a divisão entre treino e teste, com parâmetros estimados exclusivamente no conjunto de treino \cite{Kapoor2023Leakage}.
+O pré-processamento seguiu o princípio de que toda operação dependente de parâmetros estimados a partir dos dados deve ser realizada após a divisão entre treino e teste, com parâmetros estimados exclusivamente no conjunto de treino \cite{Kapoor2023Leakage}. As operações que não dependem de parâmetros estimados, como a remoção de duplicatas e a transformação logarítmica, foram realizadas antes da divisão (Seção~\ref{sec:preproc_duplicatas}).
 
 \subsection{Remoção de Duplicatas e Transformação Logarítmica}
 \label{sec:preproc_duplicatas}
@@ -165,7 +161,7 @@ Os 13 registros duplicados identificados na AED foram removidos, e a base passou
 
 Às cinco variáveis assimétricas aplicou-se a transformação logarítmica $x' = \ln(1 + x)$ \cite{Feng2014Log} (Seção~\ref{sec:fund_log}), cujo efeito foi verificado pelo recálculo do coeficiente de assimetria (Tabela~\ref{tab:assimetria_log}). Por depender apenas do valor de cada observação, sem utilizar informações de outras observações nem da variável-alvo, a transformação foi aplicada antes da divisão sem ocasionar vazamento \cite{Kaufman2012Leakage}, e de forma idêntica para os quatro modelos.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \begin{tabular}{lrr}
 \hline
@@ -185,9 +181,9 @@ Aspartate\_Aminotransferase & 10,50 & 1,24 \\
 \subsection{Divisão Treino/Teste}
 \label{sec:divisao_treino_teste}
 
-Os 570 pacientes foram divididos em um conjunto de treino, com 80\% dos dados (457 pacientes), utilizado no ajuste dos modelos, e um conjunto de teste, com 20\% (113 pacientes), reservado para a avaliação final. A divisão foi estratificada pela variável-alvo, de modo a preservar a proporção de doentes nos dois conjuntos, e realizada com a função \texttt{createDataPartition} do pacote \texttt{caret} \cite{Kuhn2008Building}. A semente aleatória foi fixada em 42, de modo que a mesma partição seja obtida em cada execução, uma vez que a aleatoriedade inerente ao procedimento de análise é um dos obstáculos à reprodutibilidade de modelos de aprendizado de máquina em saúde \cite{Beam2020Challenges} e que, em amostras pequenas, diferentes divisões aleatórias entre treino e teste podem produzir estimativas de desempenho distintas \cite{An2021Radiomics}.
+Os 570 pacientes foram divididos em um conjunto de treino, com 80\% dos dados (457 pacientes), utilizado no ajuste dos modelos, e um conjunto de teste, com 20\% (113 pacientes), reservado para a avaliação final. A divisão foi estratificada pela variável-alvo, de modo a preservar a proporção de doentes nos dois conjuntos, e realizada com a função \texttt{createDataPartition} do pacote \texttt{caret} \cite{Kuhn2008Building}. A divisão foi realizada antes da imputação e da padronização, pois essas etapas dependem de parâmetros que devem ser estimados exclusivamente no conjunto de treino \cite{Kapoor2023Leakage}.
 
-A divisão foi realizada antes da imputação e da padronização, pois essas etapas dependem de parâmetros que devem ser estimados exclusivamente no conjunto de treino \cite{Kapoor2023Leakage}.
+A semente aleatória foi fixada em 42, de modo que a mesma partição seja obtida em cada execução. Essa medida considerou que a aleatoriedade inerente ao procedimento de análise é um dos obstáculos à reprodutibilidade de modelos de aprendizado de máquina em saúde \cite{Beam2020Challenges} e que, em amostras pequenas, diferentes divisões aleatórias entre treino e teste podem produzir estimativas de desempenho distintas \cite{An2021Radiomics}.
 
 \subsection{Imputação e Padronização}
 \label{sec:padronizacao}
@@ -205,7 +201,9 @@ A reamostragem foi aplicada exclusivamente aos dados de treino. Durante a valida
 
 Como a interpolação pode produzir valores intermediários para a variável binária sexo, cada observação sintética recebeu a categoria da observação de origem mais próxima. A solução é análoga à da variante SMOTE-NC, que atribui às variáveis nominais o valor mais frequente entre os $k$ vizinhos mais próximos, em vez de interpolá-las \cite{Chawla2002SMOTE}.
 
-A adoção do SMOTE seguiu a prática dos estudos com o ILPD, nos quais a técnica ou suas variantes são frequentemente empregadas \cite{Mohamed2024Toward, Rani2025Enhancing, Saraf2026Hybrid}, inclusive na reprodução de modelos publicados para essa base realizada por \citeonline{Straw2022Investigating}. Desse modo, os modelos foram avaliados nas condições usuais dessa literatura, porém sob um protocolo sem vazamento. Estudos de simulação indicam, contudo, que o balanceamento por reamostragem compromete a calibração das probabilidades sem melhorar a capacidade de discriminação \cite{vandenGoorbergh2022Harm, Carriero2025Harms}. Esse efeito foi considerado em três decisões: a seleção e a comparação dos modelos pela AUC-ROC, que depende apenas da ordenação das previsões (Seção~\ref{sec:metrica_selecao}); a definição do limiar de triagem nas previsões fora da partição de modelos treinados com SMOTE, de modo que o deslocamento das probabilidades seja incorporado à escolha do limiar (Seção~\ref{sec:limiar_decisao}); e a não interpretação das probabilidades previstas como riscos de doença (Seção~\ref{sec:res_limiar}). Além disso, os modelos foram treinados também sem SMOTE, em análise de sensibilidade (Seção~\ref{sec:sensibilidade}).
+A adoção do SMOTE seguiu a prática dos estudos com o ILPD, nos quais a técnica ou suas variantes são frequentemente empregadas \cite{Mohamed2024Toward, Rani2025Enhancing, Saraf2026Hybrid}, inclusive na reprodução de modelos publicados para essa base realizada por \citeonline{Straw2022Investigating}. Desse modo, os modelos foram avaliados nas condições usuais dessa literatura, porém sob um protocolo sem vazamento. Estudos de simulação indicam, contudo, que o balanceamento por reamostragem compromete a calibração das probabilidades sem melhorar a capacidade de discriminação \cite{vandenGoorbergh2022Harm, Carriero2025Harms}.
+
+O efeito do balanceamento sobre a calibração foi considerado em três decisões: a seleção e a comparação dos modelos pela AUC-ROC, que depende apenas da ordenação das previsões (Seção~\ref{sec:metrica_selecao}); a definição do limiar de triagem nas previsões fora da partição de modelos treinados com SMOTE, de modo que o deslocamento das probabilidades seja incorporado à escolha do limiar (Seção~\ref{sec:limiar_decisao}); e a não interpretação das probabilidades previstas como riscos de doença (Seção~\ref{sec:res_limiar}). Além disso, os modelos foram treinados também sem SMOTE, em análise de sensibilidade (Seção~\ref{sec:sensibilidade}).
 
 \section{Modelos Preditivos}
 \label{sec:modelos_preditivos}
@@ -231,47 +229,7 @@ Utilizou-se o pacote \texttt{randomForest} \cite{Liaw2002Classification}, com 50
 
 No XGBoost, foram otimizados sete hiperparâmetros (Tabela~\ref{tab:espaco_busca}; Seção~\ref{sec:fund_xgb}):
 
-\begin{itemize}
-    \item \texttt{nrounds}: número de árvores construídas sequencialmente;
-    \item \texttt{max\_depth}: profundidade máxima de cada árvore;
-    \item \texttt{eta}: taxa de aprendizado, que define a fração da correção aplicada por cada árvore;
-    \item \texttt{gamma}: redução mínima da função de perda exigida para a realização de uma nova divisão;
-    \item \texttt{colsample\_bytree}: fração das variáveis disponível para cada árvore;
-    \item \texttt{min\_child\_weight}: soma mínima dos pesos das observações exigida em cada nó-filho;
-    \item \texttt{subsample}: fração das observações sorteada para a construção de cada árvore.
-\end{itemize}
-
-\subsection{LightGBM}
-\label{sec:lightgbm}
-
-Utilizou-se o modo de \textit{boosting} padrão da biblioteca \cite{Ke2017LightGBM}. Como o crescimento das árvores por folha pode favorecer o sobreajuste em bases pequenas (Seção~\ref{sec:fund_lgbm}), a busca incluiu os hiperparâmetros que limitam a complexidade das árvores, o número máximo de folhas (\texttt{num\_leaves}) e o número mínimo de observações por folha (\texttt{min\_data\_in\_leaf}), além da taxa de aprendizado (\texttt{learning\_rate}), do número de iterações (\texttt{nrounds}) e da fração de variáveis por árvore (\texttt{feature\_fraction}) (Tabela~\ref{tab:espaco_busca}).
-
-Como o pacote \texttt{caret} não oferece suporte nativo ao LightGBM, implementou-se uma especificação de modelo customizada, que permitiu treiná-lo com as mesmas partições, a mesma métrica de seleção e o mesmo procedimento de reamostragem dos demais modelos. Para que o treinamento produzisse os mesmos resultados em cada execução, ele foi executado com uma única linha de execução (\textit{thread}) e semente aleatória 42, uma vez que, em computação paralela, a ordem das operações de soma em ponto flutuante pode variar entre execuções e, como essas operações não são associativas, o mesmo programa pode produzir resultados diferentes \cite{Demmel2015Parallel}.
-
-\section{Treinamento e Validação Cruzada}
-\label{sec:treinamento_validacao}
-
-Os quatro modelos foram treinados com o pacote \texttt{caret} \cite{Kuhn2008Building}, sob o mesmo protocolo e utilizando exclusivamente os 457 pacientes do conjunto de treino. Em todos os casos, a classe positiva é ``doente''. O conjunto de teste não foi utilizado em nenhuma etapa descrita nesta seção.
-
-\subsection{Validação Cruzada Repetida}
-\label{sec:validacao_cruzada}
-
-Adotou-se a validação cruzada estratificada com $k = 5$, repetida três vezes com partições distintas (Seção~\ref{sec:fund_cv}) \cite{Hastie2009Elements, Kim2009Estimating}, totalizando 15 ajustes e avaliações para cada combinação de hiperparâmetros. O desempenho de cada combinação corresponde à média dessas 15 avaliações.
-
-A escolha de $k = 5$ em detrimento de $k = 10$ considerou o reduzido número de pacientes saudáveis: com cinco partições, cada partição de validação contém cerca de 26 pacientes saudáveis, ao passo que, com dez, conteria cerca de 13, o que tornaria a estimativa de AUC-ROC em cada partição mais instável.
-
-A semente aleatória foi redefinida para 42 antes do treinamento de cada modelo, de modo que os quatro modelos fossem avaliados exatamente nas mesmas 15 partições. Desse modo, as diferenças de desempenho entre os modelos são observadas sobre os mesmos conjuntos de treino e validação, de modo que não decorrem de partições distintas \cite{Dietterich1998Approximate}. Em cada iteração, o SMOTE foi aplicado apenas à partição de treino correspondente (Seção~\ref{sec:balanceamento}).
-
-\subsection{Otimização de Hiperparâmetros}
-\label{sec:otimizacao_hiperparametros}
-
-Os hiperparâmetros foram selecionados por busca aleatória \cite{Bergstra2012Random} (Seção~\ref{sec:fund_hiperparametros}). Para cada modelo, foram sorteadas 30 combinações dentro do espaço de busca apresentado na Tabela~\ref{tab:espaco_busca}, e cada combinação foi avaliada pela validação cruzada descrita na seção anterior. Selecionou-se a combinação com maior AUC-ROC média, e o modelo final foi reajustado com essa combinação sobre todo o conjunto de treino.
-
-No \textit{Random Forest}, cujo hiperparâmetro \texttt{mtry} assume no máximo dez valores distintos, os sorteios repetidos foram descartados, resultando em no máximo dez combinações avaliadas. A Regressão Logística, por não possuir hiperparâmetros, foi avaliada uma única vez.
-
-Como a mesma validação cruzada foi utilizada para selecionar a combinação de hiperparâmetros e para estimar seu desempenho, essa estimativa tende a ser otimista \cite{Cawley2010OverFitting}, o que reforça a necessidade de avaliação final em um conjunto de teste independente.
-
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 % Faixas do XGBoost e do Random Forest: função interna de busca aleatória do caret
 % (métodos "xgbTree" e "rf"), conferidas no código-fonte da versão 7.0-1; o log da
@@ -308,6 +266,42 @@ modelo).}
 \label{tab:espaco_busca}
 \end{table}
 
+\begin{itemize}
+    \item \texttt{nrounds}: número de árvores construídas sequencialmente;
+    \item \texttt{max\_depth}: profundidade máxima de cada árvore;
+    \item \texttt{eta}: taxa de aprendizado, que define a fração da correção aplicada por cada árvore;
+    \item \texttt{gamma}: redução mínima da função de perda exigida para a realização de uma nova divisão;
+    \item \texttt{colsample\_bytree}: fração das variáveis disponível para cada árvore;
+    \item \texttt{min\_child\_weight}: soma mínima dos pesos das observações exigida em cada nó-filho;
+    \item \texttt{subsample}: fração das observações sorteada para a construção de cada árvore.
+\end{itemize}
+
+\subsection{LightGBM}
+\label{sec:lightgbm}
+
+Utilizou-se o modo de \textit{boosting} padrão da biblioteca \cite{Ke2017LightGBM}. Como o crescimento das árvores por folha pode favorecer o sobreajuste em bases pequenas (Seção~\ref{sec:fund_lgbm}), a busca incluiu os hiperparâmetros que limitam a complexidade das árvores, o número máximo de folhas (\texttt{num\_leaves}) e o número mínimo de observações por folha (\texttt{min\_data\_in\_leaf}), além da taxa de aprendizado (\texttt{learning\_rate}), do número de iterações (\texttt{nrounds}) e da fração de variáveis por árvore (\texttt{feature\_fraction}) (Tabela~\ref{tab:espaco_busca}).
+
+Como o pacote \texttt{caret} não oferece suporte nativo ao LightGBM, implementou-se uma especificação de modelo customizada, que permitiu treiná-lo com as mesmas partições, a mesma métrica de seleção e o mesmo procedimento de reamostragem dos demais modelos. Para que o treinamento produzisse os mesmos resultados em cada execução, ele foi executado com uma única linha de execução (\textit{thread}) e semente aleatória 42, uma vez que, em computação paralela, a ordem das operações de soma em ponto flutuante pode variar entre execuções e, como essas operações não são associativas, o mesmo programa pode produzir resultados diferentes \cite{Demmel2015Parallel}.
+
+\section{Treinamento e Validação Cruzada}
+\label{sec:treinamento_validacao}
+
+Os quatro modelos foram treinados com o pacote \texttt{caret} \cite{Kuhn2008Building}, sob o mesmo protocolo e utilizando exclusivamente os 457 pacientes do conjunto de treino. Em todos os casos, a classe positiva é ``doente''. O conjunto de teste não foi utilizado em nenhuma etapa descrita nesta seção.
+
+\subsection{Validação Cruzada Repetida}
+\label{sec:validacao_cruzada}
+
+Adotou-se a validação cruzada estratificada com $k = 5$, repetida três vezes com partições distintas (Seção~\ref{sec:fund_cv}) \cite{Hastie2009Elements, Kim2009Estimating}, totalizando 15 ajustes e avaliações para cada combinação de hiperparâmetros. O desempenho de cada combinação corresponde à média dessas 15 avaliações. A escolha de $k = 5$ em detrimento de $k = 10$ considerou o reduzido número de pacientes saudáveis: com cinco partições, cada partição de validação contém cerca de 26 pacientes saudáveis, ao passo que, com dez, conteria cerca de 13, o que tornaria a estimativa de AUC-ROC em cada partição mais instável.
+
+A semente aleatória foi redefinida para 42 antes do treinamento de cada modelo, de modo que os quatro modelos fossem avaliados exatamente nas mesmas 15 partições. Desse modo, as diferenças de desempenho entre os modelos são observadas sobre os mesmos conjuntos de treino e validação, de modo que não decorrem de partições distintas \cite{Dietterich1998Approximate}. Em cada iteração, o SMOTE foi aplicado apenas à partição de treino correspondente (Seção~\ref{sec:balanceamento}).
+
+\subsection{Otimização de Hiperparâmetros}
+\label{sec:otimizacao_hiperparametros}
+
+Os hiperparâmetros foram selecionados por busca aleatória \cite{Bergstra2012Random} (Seção~\ref{sec:fund_hiperparametros}). Para cada modelo, foram sorteadas 30 combinações dentro do espaço de busca apresentado na Tabela~\ref{tab:espaco_busca}, e cada combinação foi avaliada pela validação cruzada descrita na seção anterior. Selecionou-se a combinação com maior AUC-ROC média, e o modelo final foi reajustado com essa combinação sobre todo o conjunto de treino.
+
+No \textit{Random Forest}, cujo hiperparâmetro \texttt{mtry} assume no máximo dez valores distintos, os sorteios repetidos foram descartados, resultando em no máximo dez combinações avaliadas. A Regressão Logística, por não possuir hiperparâmetros, foi avaliada uma única vez. Como a mesma validação cruzada foi utilizada para selecionar a combinação de hiperparâmetros e para estimar seu desempenho, essa estimativa tende a ser otimista \cite{Cawley2010OverFitting}, o que reforça a necessidade de avaliação final em um conjunto de teste independente.
+
 \subsection{Seleção e Comparação dos Modelos}
 \label{sec:metrica_selecao}
 \label{sec:comparacao_cv}
@@ -343,25 +337,29 @@ Para verificar se as diferenças de AUC-ROC observadas no conjunto de teste são
 \subsection{Avaliação Estratificada por Sexo}
 \label{sec:avaliacao_sexo}
 
-Para verificar se o desempenho dos modelos difere entre os sexos (Seção~\ref{sec:fund_vies}), as métricas foram recalculadas separadamente para as 32 pacientes do sexo feminino e os 81 do sexo masculino do conjunto de teste. Para cada grupo, calcularam-se a prevalência, a AUC-ROC com intervalo de confiança de 95\% e, nos limiares padrão e clínico, a sensibilidade, a especificidade e a taxa de falsos negativos.
-
-Em razão do tamanho reduzido dos subgrupos, especialmente o feminino, não foram aplicados testes estatísticos, e a comparação entre os sexos tem caráter descritivo.
+Para verificar se o desempenho dos modelos difere entre os sexos (Seção~\ref{sec:fund_vies}), as métricas foram recalculadas separadamente para as 32 pacientes do sexo feminino e os 81 do sexo masculino do conjunto de teste. Para cada grupo, calcularam-se a prevalência, a AUC-ROC com intervalo de confiança de 95\% e, nos limiares padrão e clínico, a sensibilidade, a especificidade e a taxa de falsos negativos. Em razão do tamanho reduzido dos subgrupos, especialmente o feminino, não foram aplicados testes estatísticos, e a comparação entre os sexos tem caráter descritivo.
 
 \subsection{Análises de Sensibilidade}
 \label{sec:sensibilidade}
 
-Duas análises de sensibilidade verificaram se os resultados dependem de decisões metodológicas. A primeira avaliou o efeito do SMOTE. Os quatro modelos foram treinados novamente sem balanceamento, com as mesmas partições de validação cruzada e as mesmas combinações sorteadas de hiperparâmetros, e comparados aos modelos com SMOTE no conjunto de teste quanto à AUC-ROC, pelo teste de DeLong pareado \cite{DeLong1988Comparing}; quanto ao desempenho no limiar de triagem, definido da mesma forma (Seção~\ref{sec:limiar_decisao}); e quanto à calibração (Seção~\ref{sec:fund_calibracao}), medida pela probabilidade média prevista, comparada à prevalência, pelo intercepto e pela inclinação de calibração e pelo escore de Brier. Para o cálculo do logito, as probabilidades foram limitadas ao intervalo $[0{,}001;\ 0{,}999]$.
+Duas análises de sensibilidade verificaram se os resultados dependem de decisões metodológicas. A primeira avaliou o efeito do SMOTE. Os quatro modelos foram treinados novamente sem balanceamento, com as mesmas partições de validação cruzada e as mesmas combinações sorteadas de hiperparâmetros, e comparados aos modelos com SMOTE no conjunto de teste quanto à AUC-ROC, pelo teste de DeLong pareado \cite{DeLong1988Comparing}, e quanto ao desempenho no limiar de triagem, definido da mesma forma (Seção~\ref{sec:limiar_decisao}).
 
-A segunda análise estimou o efeito do protocolo de avaliação sobre as métricas. Os quatro modelos, com os hiperparâmetros selecionados (Seção~\ref{sec:otimizacao_hiperparametros}) e sem nova busca, foram ajustados e avaliados em 20 divisões aleatórias estratificadas entre treino (80\%) e teste (20\%), sob três protocolos: o adotado neste trabalho; a imputação, a padronização e o SMOTE aplicados à base completa antes da divisão, procedimento que provoca vazamento de dados \cite{Kapoor2023Leakage, Santos2018CrossValidation}; e o mesmo procedimento sem a remoção dos registros duplicados \cite{Kapoor2023Leakage}. Em cada divisão, calcularam-se a acurácia e a AUC-ROC no conjunto de teste correspondente. Como os hiperparâmetros foram mantidos fixos, as diferenças entre os protocolos decorrem apenas da ordem das operações. As divisões realizadas sob o protocolo correto permitem, ainda, avaliar a variabilidade das métricas e da ordenação dos modelos entre diferentes divisões dos dados \cite{An2021Radiomics}.
+A calibração (Seção~\ref{sec:fund_calibracao}) foi medida pela probabilidade média prevista, comparada à prevalência, pelo intercepto e pela inclinação de calibração e pelo escore de Brier. Para o cálculo do logito, as probabilidades foram limitadas ao intervalo $[0{,}001;\ 0{,}999]$.
+
+A segunda análise estimou o efeito do protocolo de avaliação sobre as métricas. Os quatro modelos, com os hiperparâmetros selecionados (Seção~\ref{sec:otimizacao_hiperparametros}) e sem nova busca, foram ajustados e avaliados em 20 divisões aleatórias estratificadas entre treino (80\%) e teste (20\%), sob três protocolos: o adotado neste trabalho; a imputação, a padronização e o SMOTE aplicados à base completa antes da divisão, procedimento que provoca vazamento de dados \cite{Kapoor2023Leakage, Santos2018CrossValidation}; e o mesmo procedimento sem a remoção dos registros duplicados \cite{Kapoor2023Leakage}.
+
+Em cada divisão, calcularam-se a acurácia e a AUC-ROC no conjunto de teste correspondente. Como os hiperparâmetros foram mantidos fixos, as diferenças entre os protocolos decorrem apenas da ordem das operações. As divisões realizadas sob o protocolo correto permitem, ainda, avaliar a variabilidade das métricas e da ordenação dos modelos entre diferentes divisões dos dados \cite{An2021Radiomics}.
 
 \section{Interpretabilidade com SHAP}
 \label{sec:shap}\label{sec:estimacao_shap}
 
-Para analisar a forma como os modelos produzem suas previsões, foram calculados os valores SHAP \cite{Lundberg2017Unified} de cada variável para os 113 pacientes do conjunto de teste, de modo que as explicações se referem a observações não utilizadas no treinamento.
+Para analisar a forma como os modelos produzem suas previsões, foram calculados os valores SHAP \cite{Lundberg2017Unified} de cada variável para os 113 pacientes do conjunto de teste, de modo que as explicações se referem a observações não utilizadas no treinamento. O método de estimação variou conforme o modelo (Seção~\ref{sec:fund_estimacao}).
 
-O método de estimação variou conforme o modelo (Seção~\ref{sec:fund_estimacao}). No XGBoost e no LightGBM, utilizou-se o TreeSHAP \cite{Lundberg2020Trees}, em sua versão dependente do caminho, por meio das funções nativas das respectivas bibliotecas, com valores na escala do logaritmo da chance. No XGBoost, a interface do pacote \texttt{caret} define como positiva a classe ``saudável''; por isso, os valores foram multiplicados por $-1$, para que se refiram à classe ``doente''. No \textit{Random Forest}, utilizou-se a estimação por Monte Carlo \cite{Strumbelj2010Efficient}, implementada no pacote \texttt{fastshap} \cite{Greenwell2024fastshap}, com 100 repetições, os pacientes de teste como conjunto de referência e valores na escala de probabilidade. Aplicou-se, ainda, o ajuste da soma das estimativas oferecido pelo pacote, que faz com que as contribuições somem exatamente a diferença entre a previsão do paciente e a previsão média \cite{Greenwell2024fastshap}, de modo que a decomposição aditiva (Equação~\ref{eq:shap_aditivo}) seja satisfeita. Na Regressão Logística, os valores SHAP foram calculados diretamente a partir dos coeficientes, $\phi_j = \hat{\beta}_j (x_j - \bar{x}_j)$, em que $\bar{x}_j$ é a média da variável no conjunto de treino, expressão que corresponde à abordagem marginal \cite{Lundberg2017Unified}, na escala do logaritmo da chance.
+No XGBoost e no LightGBM, utilizou-se o TreeSHAP \cite{Lundberg2020Trees}, em sua versão dependente do caminho, por meio das funções nativas das respectivas bibliotecas, com valores na escala do logaritmo da chance. No XGBoost, a interface do pacote \texttt{caret} define como positiva a classe ``saudável''; por isso, os valores foram multiplicados por $-1$, para que se refiram à classe ``doente''.
 
-Como as escalas diferem entre os modelos, as magnitudes dos valores SHAP não são diretamente comparáveis, e as comparações entre modelos baseiam-se na ordem de importância das variáveis e no sentido de seus efeitos.
+No \textit{Random Forest}, os valores SHAP foram estimados por simulação de Monte Carlo \cite{Strumbelj2010Efficient}, implementada no pacote \texttt{fastshap} \cite{Greenwell2024fastshap}, com 100 repetições, os pacientes de teste como conjunto de referência e valores na escala de probabilidade. Aplicou-se, ainda, o ajuste da soma das estimativas oferecido pelo pacote, que faz com que as contribuições somem exatamente a diferença entre a previsão do paciente e a previsão média \cite{Greenwell2024fastshap}, de modo que a decomposição aditiva (Equação~\ref{eq:shap_aditivo}) seja satisfeita.
+
+Na Regressão Logística, os valores SHAP foram calculados diretamente a partir dos coeficientes, $\phi_j = \hat{\beta}_j (x_j - \bar{x}_j)$, em que $\bar{x}_j$ é a média da variável no conjunto de treino, expressão que corresponde à abordagem marginal \cite{Lundberg2017Unified}, na escala do logaritmo da chance. Como as escalas diferem entre os modelos, as magnitudes dos valores SHAP não são diretamente comparáveis, e as comparações entre modelos baseiam-se na ordem de importância das variáveis e no sentido de seus efeitos.
 
 \subsection{Modelos Explicados}
 \label{sec:modelos_explicados}
@@ -391,13 +389,11 @@ Calculou-se, ainda, a contribuição média da variável sexo para as previsões
 \subsection{Comparação das Importâncias entre os Modelos}
 \label{sec:comparacao_importancias}
 
-Por fim, verificou-se a concordância entre os modelos quanto à importância das variáveis, por meio da comparação de quatro rankings de importância SHAP global: os do XGBoost, do LightGBM, do \textit{Random Forest} e da Regressão Logística. O ranking pelo valor absoluto dos coeficientes da Regressão Logística foi mantido como referência. A concordância entre cada par de rankings foi medida pela correlação de postos de Spearman (Seção~\ref{sec:fund_correlacao}), e variáveis empatadas receberam o posto médio.
+Por fim, verificou-se a concordância entre os modelos quanto à importância das variáveis, por meio da comparação de quatro rankings de importância SHAP global: os do XGBoost, do LightGBM, do \textit{Random Forest} e da Regressão Logística. O ranking pelo valor absoluto dos coeficientes da Regressão Logística foi mantido como referência. A concordância entre cada par de rankings foi medida pela correlação de postos de Spearman (Seção~\ref{sec:fund_correlacao}), e variáveis empatadas receberam o posto médio. Os rankings também foram confrontados com as médias por classe (Tabela~\ref{tab:medias_classe}), a fim de verificar se as variáveis mais importantes para os modelos coincidem com as que mais diferem entre doentes e saudáveis.
 
 Para avaliar a incerteza dessas comparações, os 113 pacientes do conjunto de teste foram reamostrados com reposição 1.000 vezes (\textit{bootstrap}); em cada reamostra, recalcularam-se as importâncias, os postos e as correlações entre os pares de modelos, e os percentis de 2,5\% e 97,5\% definiram intervalos de confiança de 95\% (Seção~\ref{sec:fund_bonferroni}) \cite{Hastie2009Elements}. Registrou-se também a frequência com que cada variável figurou entre as três mais importantes de cada modelo. Como os modelos e os valores SHAP de cada paciente foram mantidos fixos, esses intervalos refletem a variabilidade associada à amostra de pacientes explicada, e não a decorrente do treinamento dos modelos.
 
-Para separar o efeito do algoritmo do efeito do método de estimação (Seção~\ref{sec:fund_estimacao}), os valores SHAP do XGBoost, do LightGBM e da Regressão Logística foram reestimados pelo mesmo método de Monte Carlo empregado no \textit{Random Forest}, com os mesmos parâmetros, e os rankings foram novamente comparados.
-
-Discordâncias entre os rankings podem refletir tanto diferenças nos padrões aprendidos quanto propriedades das medidas de importância na presença de variáveis correlacionadas, entre as quais a importância SHAP pode ser repartida \cite{Chen2023Algorithms} e os coeficientes da Regressão Logística se tornam instáveis \cite{Dormann2013Collinearity}. Os rankings também foram confrontados com as médias por classe (Tabela~\ref{tab:medias_classe}), a fim de verificar se as variáveis mais importantes para os modelos coincidem com as que mais diferem entre doentes e saudáveis.
+Discordâncias entre os rankings podem refletir tanto diferenças nos padrões aprendidos quanto propriedades das medidas de importância na presença de variáveis correlacionadas, entre as quais a importância SHAP pode ser repartida \cite{Chen2023Algorithms} e os coeficientes da Regressão Logística se tornam instáveis \cite{Dormann2013Collinearity}. Para separar o efeito do algoritmo do efeito do método de estimação (Seção~\ref{sec:fund_estimacao}), os valores SHAP do XGBoost, do LightGBM e da Regressão Logística foram reestimados pelo mesmo método de Monte Carlo empregado no \textit{Random Forest}, com os mesmos parâmetros, e os rankings foram novamente comparados.
 
 \section{Ferramentas Computacionais}
 \label{sec:ferramentas}\label{sec:fund_ferramentas}
@@ -414,6 +410,6 @@ O \textit{pipeline} foi implementado na linguagem R \cite{RCoreTeam2025R}, volta
 \section{Considerações Finais do Capítulo}
 \label{sec:met_consideracoes}
 
-Este capítulo descreveu o percurso metodológico do trabalho, da análise exploratória do ILPD à interpretação dos modelos com SHAP. Os dados foram preparados de modo a evitar o vazamento de informação do conjunto de teste; os quatro modelos foram treinados e comparados sob o mesmo protocolo de validação cruzada; e o desempenho final foi estimado em pacientes não utilizados em nenhuma etapa de seleção, tanto no limiar padrão quanto em um limiar orientado à triagem. Duas análises de sensibilidade verificaram o efeito do SMOTE e do protocolo de avaliação sobre os resultados. A análise de interpretabilidade foi planejada para identificar as variáveis utilizadas pelos modelos e verificar se as explicações variam entre os modelos e entre os sexos.
+Este capítulo descreveu o percurso metodológico do trabalho, da análise exploratória do ILPD à interpretação dos modelos com SHAP. Os dados foram preparados de modo a evitar o vazamento de informação do conjunto de teste; os quatro modelos foram treinados e comparados sob o mesmo protocolo de validação cruzada; e o desempenho final foi estimado em pacientes não utilizados em nenhuma etapa de seleção, tanto no limiar padrão quanto em um limiar orientado à triagem.
 
-O capítulo seguinte apresenta os resultados obtidos com a aplicação dessa metodologia e os discute com base nos conceitos apresentados no Capítulo~\ref{cap:fundamentacao}.
+Duas análises de sensibilidade verificaram o efeito do SMOTE e do protocolo de avaliação sobre os resultados. A análise de interpretabilidade foi planejada para identificar as variáveis utilizadas pelos modelos e verificar se as explicações variam entre os modelos e entre os sexos. O capítulo seguinte apresenta os resultados obtidos com a aplicação dessa metodologia e os discute com base nos conceitos apresentados no Capítulo~\ref{cap:fundamentacao}.
