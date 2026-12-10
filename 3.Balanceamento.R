@@ -77,7 +77,8 @@ log_info("Gender nas sinteticas: %d Feminino, %d Masculino | apenas categorias v
 df_plot <- bind_rows(
   data.frame(Momento = "Antes",  Classe = names(tab_antes),  n = as.vector(tab_antes)),
   data.frame(Momento = "Depois", Classe = names(tab_depois), n = as.vector(tab_depois))
-) %>% mutate(Momento = factor(Momento, levels = c("Antes", "Depois")))
+) %>% mutate(Momento = factor(Momento, levels = c("Antes", "Depois")),
+         Classe  = recode(Classe, doente = "Doente", saudavel = "Sem doen\u00e7a\nhep\u00e1tica"))
 
 p <- ggplot(df_plot, aes(x = Classe, y = n, fill = Classe)) +
   geom_col(show.legend = FALSE, width = 0.6) +

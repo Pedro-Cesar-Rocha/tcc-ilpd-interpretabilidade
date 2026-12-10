@@ -187,7 +187,7 @@ log_ok("Grafico salvo: plots/eda_correlacao.png")
 # --- Graficos exploratorios -------------------------------------------------
 # [Metodologia - 3.2.2] Figura fig:eda_distribuicao_alvo (p_alvo) e
 # [Metodologia - 3.2.4] Figura fig:eda_boxplots (p_box).
-p_alvo <- ggplot(df, aes(x = factor(Diagnostico, labels = c("Doente", "Saud\u00e1vel")), fill = factor(Diagnostico))) +
+p_alvo <- ggplot(df, aes(x = factor(Diagnostico, labels = c("Doente", "Sem doen\u00e7a\nhep\u00e1tica")), fill = factor(Diagnostico))) +
   geom_bar(show.legend = FALSE, width = 0.6) +
   geom_text(stat = "count", aes(label = after_stat(count)), vjust = -0.4, size = 3) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
@@ -200,7 +200,7 @@ salvar_plot(p_alvo, "plots/eda_distribuicao_alvo.png", width = 11, height = 7)
 # caixa contra o zero e so os valores extremos aparecem; por isso elas sao
 # mostradas em escala log10 (apenas no grafico; o modelo usa ln(1 + x)).
 p_box <- df %>%
-  mutate(Classe = factor(Diagnostico, labels = c("Doente", "Saud\u00e1vel"))) %>%
+  mutate(Classe = factor(Diagnostico, labels = c("Doente", "Sem doen\u00e7a\nhep\u00e1tica"))) %>%
   select(all_of(num_cols), Classe) %>%
   pivot_longer(-Classe, names_to = "Variavel", values_to = "Valor") %>%
   filter(!is.na(Valor)) %>%
